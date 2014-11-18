@@ -64,3 +64,31 @@ chmod +x greys
 
 ### 重要命令
 
+ * **sc：**查看JVM已加载的类信息
+ * **sm：**查看已加载的方法信息
+ * **monitor：**
+ * **profiler：**
+ * **watch：**
+ * **record：**
+ * **jstack：**
+ * **shutdown：**
+ * **quit：**
+ * **javascript：**
+ * **help：**
+ * **version：**
+
+### 重要类结构
+
+```java
+Advice
+   |-Target target (探测目标)
+   |     |-String targetClassName (探测目标类)
+   |     |
+   |     |-String targetBehaviorName   (探测方法/构造器)
+   |     |
+   |     |-Object targetThis  (探测目标实例)
+   |              |-String name
+   |-Object[] params   (调用参数)
+   |-Object returnObj      (返回值)
+   |-Throwable throwException   (抛出异常)
+```
