@@ -79,7 +79,8 @@ chmod +x greys
 
 ### 重要类结构
 
-```java
+* 用于watch命令(express中的p入参)，javascript命令的重要数据结构
+```
 Advice
    |-Target target (探测目标)
    |     |-String targetClassName (探测目标类)
@@ -92,3 +93,19 @@ Advice
    |-Object returnObj      (返回值)
    |-Throwable throwException   (抛出异常)
 ```
+
+ * 用于javascript、普通AdviceListener回调时的时候数据信息的数据结构
+OutPut：输出器
+```java
+OutPut 输出器
+   |-println(String msg)   (打印)
+```
+
+ * TLS（threadlocal），用户兵法环境下Thread的沟通问题。
+```java
+ TLS  (threadLocal)
+  |-put(String key,Object value)
+  |
+  |-get(String key)
+```
+
