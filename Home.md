@@ -39,13 +39,13 @@ Greys是一个java进程执行过程中的异常诊断工具。 在不中断程�
 
 Greys有两种安装方式，安装即可用，推荐使用命令行安装。
 
- * 命令行安装（推荐）。请复制以下内容，并粘贴到命令行中。
+#### 命令行安装（推荐）。请复制以下内容，并粘贴到命令行中。
 
  ```shell
 curl -sLk http://ompc.oss.aliyuncs.com/greys/install.sh|ksh
 ```
 
- * 手动下载安装
+#### 手动下载安装
   * [下载地址](http://ompc.oss.aliyuncs.com/greys/greys.zip)
   * 执行命令
   ```shell
@@ -61,9 +61,9 @@ chmod +x greys
 启动范例
 ./greys \<PID\>[@IP:PORT]
 
- *  PID：目标Java进程ID（请确保执行当前执行命令的用户必须有足够的权限操作对应的Java进程）
- *   IP: 目标服务器IP地址，当远程服务开启之后，其他人可以通过指定IP的形式加载到对应目标机器的Java进程中，从而实现远程协助。专门用于解决目标主机账号没有权限，但对方兄弟却非常需要你支援的时候。Greys允许多个用户同时访问，并且各自的命令不会相互干扰执行。
- * PORT: 目标服务器端口号，同一个Java进程能通过不同的端口号挂载不同版本的Greys（虽然我挺怀疑这样做的目的），但设计端口号的初心则是希望解决同台机器上存在多个Java进程需要被Greys分析的情况，默认的端口号是3658，如果不做区分则会引起端口冲突。
+#### PID：目标Java进程ID（请确保执行当前执行命令的用户必须有足够的权限操作对应的Java进程）
+#### IP: 目标服务器IP地址，当远程服务开启之后，其他人可以通过指定IP的形式加载到对应目标机器的Java进程中，从而实现远程协助。专门用于解决目标主机账号没有权限，但对方兄弟却非常需要你支援的时候。Greys允许多个用户同时访问，并且各自的命令不会相互干扰执行。
+#### PORT: 目标服务器端口号，同一个Java进程能通过不同的端口号挂载不同版本的Greys（虽然我挺怀疑这样做的目的），但设计端口号的初心则是希望解决同台机器上存在多个Java进程需要被Greys分析的情况，默认的端口号是3658，如果不做区分则会引起端口冲突。
 
 ### 重要命令
 
@@ -85,7 +85,7 @@ chmod +x greys
 
 ### 重要类结构
 
-* 用于watch/tt命令(express中的p入参)，javascript命令的重要数据结构
+#### 用于watch/tt命令(express中的p入参)，javascript命令的重要数据结构
 ```
 Advice
    |-Target target (探测目标)
@@ -100,14 +100,14 @@ Advice
    |-Throwable throwException   (抛出异常)
 ```
 
- * 用于javascript、普通AdviceListener回调时的时候数据信息的数据结构
+#### 用于javascript、普通AdviceListener回调时的时候数据信息的数据结构
 OutPut：输出器
 ```java
 OutPut (PrintWriter)
    |-println(String msg)   (打印)
 ```
 
- * TLS（threadlocal），用户并发环境下Thread的沟通问题。
+#### TLS（threadlocal），用户并发环境下Thread的沟通问题。
 ```java
  TLS  (threadLocal)
   |-put(String key,Object value)
