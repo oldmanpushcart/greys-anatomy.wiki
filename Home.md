@@ -64,18 +64,21 @@ chmod +x greys
 
 ### 重要命令
 
- * **help：**查看命令的帮助文档，每个命令和参数都有很详细的说明。
- * **sc：**查看JVM已加载的类信息
- * **sm：**查看已加载的方法信息
- * **monitor：**方法执行监控
- * **javascript：**JavaScript脚本增强
- * **profiler：**渲染调用链路，并输出链路以及链路上每个节点上的耗时
- * **watch：**方法执行数据观测
- * **tt：**方法执行数据的时空隧道，记录下指定方法每次调用的入参和返回信息，并能对这些不同的时间下调用进行观测。
- * **jstack：**输出当前方法被调用的调用路径
- * **shutdown：**关闭greys服务端
- * **quit：**退出greys客户端
- * **version：**输出当前目标Java进程所加载的Greys版本号
+<table>
+<tr><th>命令</th><th>命令说明</th></tr>
+<tr><td>help</td><td>查看命令的帮助文档，每个命令和参数都有很详细的说明。</td></tr>
+<tr><td>sc</td><td>查看JVM已加载的类信息</td></tr>
+<tr><td>sm</td><td>查看已加载的方法信息</td></tr>
+<tr><td>monitor</td><td>方法执行监控</td></tr>
+<tr><td>javascript</td><td>JavaScript脚本增强</td></tr>
+<tr><td>profiler</td><td>渲染调用链路，并输出链路以及链路上每个节点上的耗时</td></tr>
+<tr><td>watch</td><td>方法执行数据观测</td></tr>
+<tr><td>tt</td><td>方法执行数据的时空隧道，记录下指定方法每次调用的入参和返回信息，并能对这些不同的时间下调用进行观测。</td></tr>
+<tr><td>jstack</td><td>输出当前方法被调用的调用路径</td></tr>
+<tr><td>shutdown</td><td>关闭greys服务端</td></tr>
+<tr><td>quit</td><td>退出greys客户端</td></tr>
+<tr><td>version</td><td>输出当前目标Java进程所加载的Greys版本号</td></tr>
+</table>
 
 ### 重要类结构
 
