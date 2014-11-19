@@ -259,7 +259,7 @@ o.println(java.lang.String);
 
 ### **profiler**
 
-```shell
+```
 ga?>profiler -c 5 .*ibatis.* .* .*ibatis.*SqlMapClientImpl openSession
 rendering:   0%[                                                                                                    ]
 rendering:  10%[##########                                                                                          ]
