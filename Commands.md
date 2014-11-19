@@ -252,13 +252,45 @@ function finish(p,o);    // 每次方法调用完成（成功／失败均算完�
 
 参数`p`说明：参考watch命令的p格式
 参数`o`说明：参数o只拥有两个方法，主要的工作还是输出对应的文本信息
-```
+```javascript
 o.print(java.lang.String);
 o.println(java.lang.String);
 ```
 
-
 ### **profiler**
+
+```shell
+ga?>profiler -c 5 .*ibatis.* .* .*ibatis.*SqlMapClientImpl openSession
+rendering:   0%[                                                                                                    ]
+rendering:  10%[##########                                                                                          ]
+rendering:  20%[####################                                                                                ]
+rendering:  30%[##############################                                                                      ]
+rendering:  40%[########################################                                                            ]
+rendering:  50%[##################################################                                                  ]
+rendering:  60%[############################################################                                        ]
+rendering:  70%[######################################################################                              ]
+rendering:  80%[################################################################################                    ]
+rendering:  90%[##########################################################################################          ]
+rendering: 100%[####################################################################################################]
+---------------------------------------------------------------
+done. probe:c-Cnt=255,m-Cnt=1852
+Press Ctrl+D to abort this job.
+
+Thread Info:HSFBizProcessor-6-thread-48
+0  - 
+`---0 [1,708ms] - com.ibatis.sqlmap.engine.impl.SqlMapClientImpl$openSession
+    `---0 [1,708ms, 100%] - com.ibatis.sqlmap.engine.impl.SqlMapClientImpl$openSession
+        +---0 [0ms] - com.ibatis.sqlmap.engine.impl.SqlMapClientImpl$getDelegate
+        +---0 [0ms] - com.ibatis.sqlmap.engine.impl.SqlMapExecutorDelegate$beginSessionScope
+        |   +---0 [0ms] - com.ibatis.sqlmap.engine.scope.SessionScope$getNextId
+        |   `---0 [0ms] - com.ibatis.sqlmap.engine.scope.SessionScope$<init>
+        +---1,708 [0ms] - com.ibatis.sqlmap.engine.scope.SessionScope$setSqlMapClient
+        +---1,708 [0ms] - com.ibatis.sqlmap.engine.scope.SessionScope$setSqlMapExecutor
+        +---1,708 [0ms] - com.ibatis.sqlmap.engine.scope.SessionScope$setSqlMapTxMgr
+        +---1,708 [0ms] - com.ibatis.sqlmap.engine.impl.SqlMapSessionImpl$<init>
+        `---1,708 [0ms] - com.ibatis.sqlmap.engine.impl.SqlMapSessionImpl$open
+            `---1,708 [0ms] - com.ibatis.sqlmap.engine.scope.SessionScope$setSqlMapTxMgr
+```
 
 ### **watch**
 
