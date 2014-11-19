@@ -76,7 +76,34 @@ BTW：我的英语不怎么好，所以这里的解释我都尽量用baidu翻译
 
 ### **sc**
 
+“Search-Class”的简写，这个命令能搜索出所有已经加载到JVM中的Class信息，这个命令有两个参数`s`和`d`，
 
+ * -s : 如果当前被搜索中的类是接口、普通类等，sc命令会将其下所有的子类全部搜素出来。默认无
+ * -d : 输出当前类的详细信息，详细的信息会包括这个类所加载的原始文件来源、类的声明、加载的ClassLoader等详细信息，如果一个类被多个ClassLoader所加载，则会出现多次。
+ ```
+class info : com.ibatis.sqlmap.engine.config.ResultMapConfig
+---------------------------------------------------------------
+     code-source : /home/admin/project/.default/deploy/project.war/WEB-INF/lib/ibatis-x.x.x.xxx.jar
+            name : com.ibatis.sqlmap.engine.config.ResultMapConfig
+     isInterface : false
+    isAnnotation : false
+          isEnum : false
+isAnonymousClass : false
+         isArray : false
+    isLocalClass : false
+   isMemberClass : false
+     isPrimitive : false
+     isSynthetic : false
+     simple-name : ResultMapConfig
+        modifier : public
+      annotation : 
+      interfaces : 
+     super-class : java.lang.Object
+    class-loader : org.jboss.mx.loading.UnifiedClassLoader3@7d3598c3{ url=file:/home/admin/project/.default/deploy/project.war/ ,addedOrder=44}
+                    `-->org.jboss.system.server.NoAnnotationURLClassLoader@42e020c9
+                      `-->sun.misc.Launcher$AppClassLoader@4aad3ba4
+                        `-->sun.misc.Launcher$ExtClassLoader@3326b249
+```
 
 ### **sm**
 
