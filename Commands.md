@@ -74,12 +74,40 @@ help命令会是你第一个在Greys中使用的命令，也会是今后使用�
 
 BTW：我的英语不怎么好，所以这里的解释我都尽量用baidu翻译过了，如果不是考虑软件可能用于非中文环境，我真想所有的提示文案都切换成中文的
 
+
+这里说明帮助文档的格式说明。
+```
+ga?>help monitor 
+
+Useage of monitor :
+
+	-[c:] class-regex method-regex 
+	Buried point method for monitoring the operation.
+
+
+Options :
+
+          [c:] : the cycle of output
+   class-regex : regex match of classpath.classname
+  method-regex : regex match of methodname
+
+ga?>
+```
+
+ * Options 说明
+
+  * []中的参数为选填项，比如[d]
+  * [:]中的参数则为选填，但有值的参数，比如[c:]的
+  * class-regex/method-regex，这两个参数为隐性参数，即在输入的时候不需要特意声明参数。**class-regex**为`类路径.类名称`的正则表达式匹配，**method-regex**则为方法名的正则表达式匹配。
+
 ### **sc**
 
 “Search-Class”的简写，这个命令能搜索出所有已经加载到JVM中的Class信息，这个命令有两个参数`s`和`d`，
 
  * -s : 如果当前被搜索中的类是接口、普通类等，sc命令会将其下所有的子类全部搜素出来。默认无
  * -d : 输出当前类的详细信息，详细的信息会包括这个类所加载的原始文件来源、类的声明、加载的ClassLoader等详细信息，如果一个类被多个ClassLoader所加载，则会出现多次。
+
+命令使用参考：`sc -sd .*ibatis.*`
 
  ```
 class info : com.ibatis.sqlmap.engine.config.ResultMapConfig
@@ -107,6 +135,59 @@ isAnonymousClass : false
 ```
 
 ### **sm**
+
+“Search-Method”的简写，这个命令能搜索出所有已经加载了Class信息的方法信息，这个命令只有一个参数`d`。
+命令使用参考：`sm -d .*ibatis.*ResultMapConfig .*`
+
+```
+ga?>sm -d .*ibatis.*ResultMapConfig .*
+method info : com.ibatis.sqlmap.engine.config.ResultMapConfig->addResultMapping
+---------------------------------------------------------------
+ declaring-class : com.ibatis.sqlmap.engine.config.ResultMapConfig
+        modifier : public
+            name : addResultMapping
+      annotation : 
+     return-type : void
+          params : java.lang.String
+                  java.lang.String
+                  java.lang.Integer
+                  java.lang.Class
+                  java.lang.String
+                  java.lang.String
+                  java.lang.String
+                  java.lang.String
+                  java.lang.String
+                  java.lang.Object
+
+method info : com.ibatis.sqlmap.engine.config.ResultMapConfig->addDiscriminatorSubMap
+---------------------------------------------------------------
+ declaring-class : com.ibatis.sqlmap.engine.config.ResultMapConfig
+        modifier : public
+            name : addDiscriminatorSubMap
+      annotation : 
+     return-type : void
+          params : java.lang.Object
+                  java.lang.String
+
+method info : com.ibatis.sqlmap.engine.config.ResultMapConfig->setDiscriminator
+---------------------------------------------------------------
+ declaring-class : com.ibatis.sqlmap.engine.config.ResultMapConfig
+        modifier : public
+            name : setDiscriminator
+      annotation : 
+     return-type : void
+          params : java.lang.String
+                  java.lang.Integer
+                  java.lang.Class
+                  java.lang.String
+                  java.lang.String
+                  java.lang.Object
+
+---------------------------------------------------------------
+done. method result: match-class=1; match-method=3
+
+ga?>
+```
 
 ### **monitor**
 
