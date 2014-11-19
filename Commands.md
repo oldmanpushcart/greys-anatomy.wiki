@@ -218,7 +218,7 @@ Press Ctrl+D to abort this job.
 
 `monitor`命令是介绍到的第一个非实时返回命令，实时返回命令是输入之后立即返回，而非实时返回的命令，则是不断的等待目标Java进程返回信息，直到用户输入`Ctrl+D`为止。服务端是以任务的形式在后台跑任务，植入的代码随着任务的中止而被不会被执行，所以任务关闭后，不会对原有性能产生太大影响，而且原则上，任何Greys的命令也不会引起任何原有业务逻辑的改变。
 
-### 监控的纬度说明
+### 监控的维度说明
 <table>
 <tr>
 <th>timestamp</th>
@@ -284,8 +284,23 @@ o.println(java.lang.String);
 ## **profiler**
 
 ### 命令解释
+
+命令能根据`rendering-class-regex`/`rendering-method-regex`所渲染的路径进行埋点，然后以`class-regex`/`method-regex`作为入口，渲染和统计整个调用链路上的所有性能开销和追踪调用链路。
+
 ### 参数说明
+
+命令有以下参数
+
+ * `rendering-class-regex`：渲染类名匹配正则表达式
+ * `rendering-method-regex`：渲染方法名匹配正则表达式
+ * `class-regex`：入口类名正则表达式匹配
+ * `method-regex`：入口方法名正则表达式匹配
+ * `[c:]`：cost，只有整体消耗cost(ms)的方法调用才会被输出，默认值`0`
+
 ### 注意事项
+
+profiler能方便的帮助你定位和发现因RT高而导致的性能问题缺陷，但其本身对所经历过的类路径进行了大量的埋点，会导致无谓的性能开销，所以在问题分析完之后，建议对被分析的机器进行一次重启，尽量避免对线上性能造成开销。
+
 ### 使用例子
 
 ```
@@ -322,12 +337,74 @@ Thread Info:HSFBizProcessor-6-thread-48
             `---1,708 [0ms] - com.ibatis.sqlmap.engine.scope.SessionScope$setSqlMapTxMgr
 ```
 
+是不是很眼熟，没错，在JProfiler等收费软件中你曾经见识类似的功能，这里你将可以通过命令就能打印出指定调用路径。 友情提醒下，profiler在执行的过程中本身是会有一定的性能开销，在统计的报告中并未像jprofiler一样预先减去其自身的统计开销。所以这统计出来有些许的不准，渲染路径上调用的类、方法越多，性能偏差越大。但还是能让你看清一些事情的。
+
 ## **watch**
 
 ### 命令解释
+
+`watch`命令能方便的让你观察到指定方法的调用情况。能观察到的范围为：`返回值`、`抛出异常`、`入参`，通过编写javascript表达式进行对应变量的查看。
+
 ### 参数说明
+
+watch的参数比较多，主要是因为它能在4个不同的场景观察对象
+
+ * `[b]`：在`before`环节观察
+ * `[f]`：在`finish`环节观察
+ * `[e]`：在`exception`环节观察
+ * `[s]`：在`success`环节观察
+ 
+watch同是需要输入3个隐性参数
+
+ * `class-regex`：类匹配正则表达式
+ * `method-regex`：方法匹配正则表达式
+ * `express`：观察表达式
+ 
+这里重点要说明的是观察表达式，观察表达式的构成主要由JavaScript组成，所以你可以这样写`p.params[0]+"$"+p.params[1]`，只要是一个合法的JavaScript语句，都能被正常支持。
+
+观察的维度也比较多，主要体现在参数`p`的数据结构上
+
+```
+The structure of 'p'
+    p.
+    \+- params[0..n] : the parameters of methods
+    \+- returnObj    : the return object of methods
+    \+- throwExp     : the throw exception of methods
+    \+- target
+        \+- targetThis  : the object entity
+        \+- targetClassName : the object's class
+        \+- targetBehaviorName : the object's class
+```
+
+ * `params[0..n]`：入参列表，有几个参数就有`n-1`个值，如果方法没有参数，则为`null`
+ * `returnObj`：返回值，这个值只有在`f`或`s`的参数下才有效，其他场景为`null`，在`f`场景下，若方法返回值为`void`或抛出异常，则为`null`；在`s`场景下，若方法返回值为`void`，则为`null`
+ * `throwExp`：抛出异常，只有在`f`或`e`参数下有效，而且只有方法真正抛出异常情况下有值，其他情况下为`null`
+ * `target.targetThis`：当前执行类的引用，同普通java中的`this`
+ * `targetClassName`：当前执行类的类名称（含包路径）
+ * `targetBehaviorName`：当前执行动作名称，动作，包含构造函数和普通方法。构造函数分普通构造函数`<init>`和静态构造函数`<cinit>`
+
 ### 注意事项
+
+ * watch命令的使用有一个不经意就会出错的坑，就是`express`，细心的人会注意到表达式的所有引用都必须带上神秘的前缀`p`，这主要是和代码的实现有关，大家就先忍着吧，习惯就好了 :)
+
 ### 使用例子
+
+```
+ga?>watch -b .*StringUtils isBlank p.params[0]
+---------------------------------------------------------------
+done. probe:c-Cnt=18,m-Cnt=14
+Press Ctrl+D to abort this job.
+vsp
+setConsumerIp~S
+queryLogisticsOrderById~LLL
+null
+lcdb05
+null
+lcdb05
+abort it.
+ga?>
+```
+
 
 ## **tt**
 
@@ -339,27 +416,49 @@ Thread Info:HSFBizProcessor-6-thread-48
 ## **jstack**
 
 ### 命令解释
+
+很多时候我们都知道一个方法被执行，但这个方法被执行的路径非常多。或者你根本就不知道这个方法是从那里被执行了，正在郁闷，正在彷徨。此时你需要的是jstack命令。
+
 ### 参数说明
-### 注意事项
+
+ * `class-regex`：类匹配正则表达式
+ * `method-regex`：方法匹配正则表达式
+
 ### 使用例子
+
+```
+ga?>jstack .*StringUtils isBlank
+
+---------------------------------------------------------------
+done. probe:c-Cnt=18,m-Cnt=14
+Press Ctrl+D to abort this job.
+Thread Info:HSFBizProcessor-6-thread-49
+    at com.taobao.common.sentinel.hsf.util.common.StringUtils.isBlank(StringUtils.java:-1)
+    at com.taobao.common.sentinel.hsf.manager.HsfSphManager.verify(HsfSphManager.java:244)
+    at com.taobao.common.sentinel.hsf.manager.HsfSphManager.verifybySentinel(HsfSphManager.java:124)
+    at com.taobao.hsf.remoting.provider.ProviderProcessor.handleRequest0(ProviderProcessor.java:426)
+    at com.taobao.hsf.remoting.provider.ProviderProcessor.handleRequest(ProviderProcessor.java:218)
+    at com.taobao.hsf.remoting.server.RPCServerHandler.handleRequest(RPCServerHandler.java:42)
+    at com.taobao.hsf.remoting.server.RPCServerHandler.handleRequest(RPCServerHandler.java:20)
+    at com.taobao.hsf.remoting.netty.server.NettyServerHandler$HandlerRunnable.run(NettyServerHandler.java:131)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.runTask(ThreadPoolExecutor.java:886)
+    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:908)
+    at java.lang.Thread.run(Thread.java:662)
+
+abort it.
+ga?>
+```
 
 ## **shutdown**
 
-### 命令解释
-### 参数说明
-### 注意事项
-### 使用例子
+关闭Greys在目标Java所加载的RMI服务，所占用的端口将会被释放，同时，本地的Greys控制台也因为远程RMI关闭而主动退出。
 
 ## **quit**
 
-### 命令解释
-### 参数说明
-### 注意事项
-### 使用例子
+这里说明下与`shutdown`命令的区别，`quit`命令仅仅是将客户端关闭，而不会将目标Java进程中的Greys'RMI关闭。所以如果仅仅是希望简单的推出Greys控制台，则使用`quit`命令足矣。
+
+一旦Greys控制台退出，控制台所绑定的Session将会被关闭，Session上所有存活的Jobs也都会被kill掉并释放。
 
 ## **version**
 
-### 命令解释
-### 参数说明
-### 注意事项
-### 使用例子
+这估计是最好理解的一个命令了，输出当前Greys的版本号，这里输出的版本号不是Client的版本，而是当前加载到目标Java进程中的Greys版本。
