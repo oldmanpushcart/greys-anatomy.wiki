@@ -228,7 +228,35 @@ Press Ctrl+D to abort this job.
 </tr>
 </table>
 
+方法拥有一个命名参数`c`，意思是统计周期（cycle of output），拥有一个整形的参数值
+* -c : 统计周期，默认值为120秒
+
 ### **javascript**
+
+Greys支持JavaScript脚本增强，允许像BTrace一样编写脚本来解决问题，可以在javascript脚本中进行if/for/switch/while等控制语句，不受限制，但相比BTrace而言拥有更多的限制范围。
+
+限制内容
+ 1. 禁止改变原有逻辑，与watch等命令一样，重点保证的是监听和观察。
+ 1. 只允许在方法的before/success/exception/finish四个环节进行监听。
+
+参数说明
+ * -f : 输入的是脚本的绝对路径，比如`/tmp/test.js`，不建议输入相对路径，比如`./test.js`
+ 
+四个关键函数
+```javascript
+function before(p,o);    // 每次方法调用之前
+function success(p,o);   // 每次方法调用成功之后
+function exception(p,o); // 每次方法调用抛出异常之后
+function finish(p,o);    // 每次方法调用完成（成功／失败均算完成）
+```
+
+参数`p`说明：参考watch命令的p格式
+参数`o`说明：参数o只拥有两个方法，主要的工作还是输出对应的文本信息
+```
+o.print(java.lang.String);
+o.println(java.lang.String);
+```
+
 
 ### **profiler**
 
