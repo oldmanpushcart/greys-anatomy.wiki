@@ -43,24 +43,7 @@ Greys是一个java进程执行过程中的异常诊断工具。 在不中断程�
  * 多人并行协作
  * 纯Java实现的开源项目
 
-## **安装：**
-
-Greys有两种安装方式，安装即可用，推荐使用命令行安装。
-
- 1. **命令行安装（推荐）**。请复制以下内容，并粘贴到命令行中。
-
- ```shell
-curl -sLk http://ompc.oss.aliyuncs.com/greys/install.sh|ksh
-```
-
- 1. **手动下载安装**
-  * [下载地址](http://ompc.oss.aliyuncs.com/greys/greys.zip)
-  * 执行命令
-  ```shell
-unzip greys.zip
-cd greys
-chmod +x greys
-```
+## ** [安装](https://github.com/oldmanpushcart/greys-anatomy/wiki/Installing) **
 
 ## **入门**
 
