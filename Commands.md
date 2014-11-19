@@ -1,8 +1,9 @@
-## 命令详细用法
+# 命令详细用法
 
-### **help**
+## **help**
 
 进入Greys的欢迎界面后，所有命令都可以通过`help`获取帮助。此时你直接输入一个help，Greys则会返回所有命令的大概用途介绍
+
 ```
 ga?>help
 
@@ -25,6 +26,7 @@ ga?>
 ```
 
 help命令同时也支持对其他命令的一个解释说明，比如我们键入`help watch`，返回信息
+
 ```
 ga?>help watch
 
@@ -70,12 +72,15 @@ Example :
 ga?>
 ```
 
-help命令会是你第一个在Greys中使用的命令，也会是今后使用最频繁的命令之一，当你在使用的过程中有任何不熟悉的疑问，请直接help吧～
+`help`命令会是你第一个在Greys中使用的命令，也会是今后使用最频繁的命令之一，当你在使用的过程中有任何不熟悉的疑问，请直接`help`吧～
 
 BTW：我的英语不怎么好，所以这里的解释我都尽量用baidu翻译过了，如果不是考虑软件可能用于非中文环境，我真想所有的提示文案都切换成中文的
 
 
-这里说明帮助文档的格式说明。
+### 格式说明
+
+帮助文档分成`Useage`、`Options`、`Example`三个区域，分别是"用途说明"、“参数列表”、“实际例子”
+
 ```
 ga?>help monitor 
 
@@ -94,22 +99,25 @@ Options :
 ga?>
 ```
 
- * Options 说明
+### Options 说明
 
-  * []中的参数为选填项，比如[d]
-  * [:]中的参数则为选填，但有值的参数，比如[c:]的
-  * class-regex/method-regex，这两个参数为隐性参数，即在输入的时候不需要特意声明参数。**class-regex**为`类路径.类名称`的正则表达式匹配，**method-regex**则为方法名的正则表达式匹配。
+   * `[]`中的参数为选填项，比如`[d]`，意思是该命令可接受一个名称为d的选填参数，且不用参数值。
+   * `[:]`中的参数则为选填，但有值的参数，比如`[c:]`
+   * `class-regex`/`method-regex`，这两个参数为隐性参数，即在输入的时候不需要特意声明参数。**class-regex**为`类路径.类名称`的正则表达式匹配，**method-regex**则为方法名的正则表达式匹配。
 
-### **sc**
 
-“Search-Class”的简写，这个命令能搜索出所有已经加载到JVM中的Class信息，这个命令有两个参数`s`和`d`，
+## **sc**
+
+“Search-Class”的简写，这个命令能搜索出所有已经加载到JVM中的Class信息，这个命令有两个参数`[s]`和`[d]`，
 
  * -s : 如果当前被搜索中的类是接口、普通类等，sc命令会将其下所有的子类全部搜素出来。默认无
  * -d : 输出当前类的详细信息，详细的信息会包括这个类所加载的原始文件来源、类的声明、加载的ClassLoader等详细信息，如果一个类被多个ClassLoader所加载，则会出现多次。
 
-命令使用参考：`sc -sd .*ibatis.*`
+### 命令使用参考
 
- ```
+`sc -sd .*ibatis.*`
+
+```
 class info : com.ibatis.sqlmap.engine.config.ResultMapConfig
 ---------------------------------------------------------------
      code-source : /home/admin/project/.default/deploy/project.war/WEB-INF/lib/ibatis-x.x.x.xxx.jar
@@ -134,10 +142,13 @@ isAnonymousClass : false
                         `-->sun.misc.Launcher$ExtClassLoader@3326b249
 ```
 
-### **sm**
+## **sm**
 
 “Search-Method”的简写，这个命令能搜索出所有已经加载了Class信息的方法信息，这个命令只有一个参数`d`。
-命令使用参考：`sm -d .*ibatis.*ResultMapConfig .*`
+
+### 命令使用参考
+
+`sm -d .*ibatis.*ResultMapConfig .*`
 
 ```
 ga?>sm -d .*ibatis.*ResultMapConfig .*
@@ -189,9 +200,10 @@ done. method result: match-class=1; match-method=3
 ga?>
 ```
 
-### **monitor**
+## **monitor**
 
-对匹配class-regex/method-regex的类.方法的调用进行监控。
+对匹配`class-regex`/`method-regex`的类.方法的调用进行监控。
+
 ```
 ga?>monitor -c 5 org\.apache\.commons\.lang\.StringUtils isBlank
 ---------------------------------------------------------------
@@ -204,9 +216,9 @@ Press Ctrl+D to abort this job.
 +---------------------+-------------------------------------+----------+-------+---------+------+------+-----------+
 ```
 
-这里提下，`monitor`命令是介绍到的第一个非实时返回命令，实时返回命令是输入之后立即返回，而非实时返回的命令，则是不断的等待目标Java进程返回信息，直到用户输入`Ctrl+D`为止。服务端是以任务的形式在后台跑任务，植入的代码随着任务的中止而被不会被执行，所以任务关闭后，不会对原有性能产生太大影响，而且原则上，任何Greys的命令也不会引起任何原有业务逻辑的改变。
+`monitor`命令是介绍到的第一个非实时返回命令，实时返回命令是输入之后立即返回，而非实时返回的命令，则是不断的等待目标Java进程返回信息，直到用户输入`Ctrl+D`为止。服务端是以任务的形式在后台跑任务，植入的代码随着任务的中止而被不会被执行，所以任务关闭后，不会对原有性能产生太大影响，而且原则上，任何Greys的命令也不会引起任何原有业务逻辑的改变。
 
-监控的纬度说明：
+### 监控的纬度说明
 <table>
 <tr>
 <th>timestamp</th>
@@ -228,36 +240,53 @@ Press Ctrl+D to abort this job.
 </tr>
 </table>
 
-方法拥有一个命名参数`c`，意思是统计周期（cycle of output），拥有一个整形的参数值
-* -c : 统计周期，默认值为120秒
+### 参数说明
 
-### **javascript**
+方法拥有一个命名参数`[c:]`，意思是统计周期（cycle of output），拥有一个整形的参数值
+
+ * -c : 统计周期，默认值为120秒
+
+## **javascript**
 
 Greys支持JavaScript脚本增强，允许像BTrace一样编写脚本来解决问题，可以在javascript脚本中进行if/for/switch/while等控制语句，不受限制，但相比BTrace而言拥有更多的限制范围。
 
-限制内容
+### 限制内容
+
  1. 禁止改变原有逻辑，与watch等命令一样，重点保证的是监听和观察。
  1. 只允许在方法的before/success/exception/finish四个环节进行监听。
 
-参数说明
+### 参数说明
+
  * -f : 输入的是脚本的绝对路径，比如`/tmp/test.js`，不建议输入相对路径，比如`./test.js`
  
-四个关键函数
-```javascript
+### 四个关键函数声明
+
+```
 function before(p,o);    // 每次方法调用之前
 function success(p,o);   // 每次方法调用成功之后
 function exception(p,o); // 每次方法调用抛出异常之后
 function finish(p,o);    // 每次方法调用完成（成功／失败均算完成）
 ```
 
-参数`p`说明：参考watch命令的p格式
-参数`o`说明：参数o只拥有两个方法，主要的工作还是输出对应的文本信息
-```javascript
+### 参数`p`说明
+
+参考watch命令的p格式
+
+### 参数`o`说明
+
+参数o只拥有两个方法，主要的工作还是输出对应的文本信息
+
+```
 o.print(java.lang.String);
 o.println(java.lang.String);
 ```
 
-### **profiler**
+## **profiler**
+
+### 命令解释
+### 参数说明
+### 注意事项
+### 使用例子
 
 ```
 ga?>profiler -c 5 .*ibatis.* .* .*ibatis.*SqlMapClientImpl openSession
@@ -272,6 +301,7 @@ rendering:  70%[################################################################
 rendering:  80%[################################################################################                    ]
 rendering:  90%[##########################################################################################          ]
 rendering: 100%[####################################################################################################]
+
 ---------------------------------------------------------------
 done. probe:c-Cnt=255,m-Cnt=1852
 Press Ctrl+D to abort this job.
@@ -292,14 +322,44 @@ Thread Info:HSFBizProcessor-6-thread-48
             `---1,708 [0ms] - com.ibatis.sqlmap.engine.scope.SessionScope$setSqlMapTxMgr
 ```
 
-### **watch**
+## **watch**
 
-### **tt**
+### 命令解释
+### 参数说明
+### 注意事项
+### 使用例子
 
-### **jstack**
+## **tt**
 
-### **shutdown**
+### 命令解释
+### 参数说明
+### 注意事项
+### 使用例子
 
-### **quit**
+## **jstack**
 
-### **version**
+### 命令解释
+### 参数说明
+### 注意事项
+### 使用例子
+
+## **shutdown**
+
+### 命令解释
+### 参数说明
+### 注意事项
+### 使用例子
+
+## **quit**
+
+### 命令解释
+### 参数说明
+### 注意事项
+### 使用例子
+
+## **version**
+
+### 命令解释
+### 参数说明
+### 注意事项
+### 使用例子
