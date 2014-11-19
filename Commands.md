@@ -446,42 +446,68 @@ The structure of 'p'
  * 记录时间片段
  
 ```
-ga?>tt -t .*StringUtils isEmpty
+ga?>tt -t .*StringUtils isBlank
+
 ---------------------------------------------------------------
-done. probe:c-Cnt=18,m-Cnt=12
+done. probe:c-Cnt=18,m-Cnt=14
 Press Ctrl+D to abort this job.
-|2053    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
-|2060    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
-|2052    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
-|2068    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
-|2075    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
-|2067    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
-|2051    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
-|2084    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
-|2091    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
-|2083    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
-|2099    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
++--------+--------------------+--------+--------+---------------+------------------------------+------------------------------+
+|   INDEX|           TIMESTAMP|  IS-RET|  IS-EXP|         OBJECT|                         CLASS|                        METHOD|
++--------+--------------------+--------+--------+---------------+------------------------------+------------------------------+
+|2394    |2014-11-20 01:12:45 |true    |false   |NULL           |StringUtils                   |isBlank                       |
+|2395    |2014-11-20 01:12:45 |true    |false   |NULL           |StringUtils                   |isBlank                       |
+|2396    |2014-11-20 01:12:45 |true    |false   |NULL           |StringUtils                   |isBlank                       |
+|2397    |2014-11-20 01:12:45 |true    |false   |NULL           |StringUtils                   |isBlank                       |
+|2398    |2014-11-20 01:12:45 |true    |false   |NULL           |StringUtils                   |isBlank                       |
+|2399    |2014-11-20 01:12:45 |true    |false   |NULL           |StringUtils                   |isBlank                       |
+|2400    |2014-11-20 01:12:45 |true    |false   |NULL           |StringUtils                   |isBlank                       |
+abort it.
+ga?>
+
 ```
  
  * 查看某个时间片段下的方法调用信息
  
 ```
- ga?>tt -i 2226
+ga?>tt -i 2395
 +--------------------+--------------------------------------------------+
-|             INDEX: |2226                                              |
-|        GMT-CREATE: |2014-11-20 01:08:40                               |
+|             INDEX: |2395                                              |
+|        GMT-CREATE: |2014-11-20 01:12:45                               |
 |         IS-RETURN: |true                                              |
 |      IS-EXCEPTION: |false                                             |
 |            OBJECT: |NULL                                              |
 |             CLASS: |org.apache.commons.lang.StringUtils               |
-|            METHOD: |isEmpty                                           |
+|            METHOD: |isBlank                                           |
 +--------------------+--------------------------------------------------+
 
 PARAMETERS[0]:
-org.apache.commons.lang.StringUtils
+setConsumerIp~S
 
 RETURN-OBJ:
 false
+
+
+ga?>
+```
+
+ * 列出时间隧道中所有的时间片段
+
+```
+ga?>tt -l
++--------+--------------------+--------+--------+---------------+------------------------------+------------------------------+
+|   INDEX|           TIMESTAMP|  IS-RET|  IS-EXP|         OBJECT|                         CLASS|                        METHOD|
++--------+--------------------+--------+--------+---------------+------------------------------+------------------------------+
+|2401    |2014-11-20 01:14:05 |true    |false   |NULL           |StringUtils                   |isBlank                       |
+|2402    |2014-11-20 01:14:05 |true    |false   |NULL           |StringUtils                   |isBlank                       |
+|2403    |2014-11-20 01:14:05 |true    |false   |NULL           |StringUtils                   |isBlank                       |
+|2404    |2014-11-20 01:14:10 |true    |false   |NULL           |StringUtils                   |isBlank                       |
+|2405    |2014-11-20 01:14:10 |true    |false   |NULL           |StringUtils                   |isBlank                       |
+|2406    |2014-11-20 01:14:10 |true    |false   |NULL           |StringUtils                   |isBlank                       |
+|2407    |2014-11-20 01:14:10 |true    |false   |NULL           |StringUtils                   |isBlank                       |
+|2408    |2014-11-20 01:14:10 |true    |false   |NULL           |StringUtils                   |isBlank                       |
+|2409    |2014-11-20 01:14:10 |true    |false   |NULL           |StringUtils                   |isBlank                       |
+|2410    |2014-11-20 01:14:10 |true    |false   |NULL           |StringUtils                   |isBlank                       |
++--------+--------------------+--------+--------+---------------+------------------------------+------------------------------+
 
 ga?>
 ``` 
