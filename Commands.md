@@ -409,9 +409,83 @@ ga?>
 ## **tt**
 
 ### 命令解释
+
+`tt`命令的全称是`TimeTunnel`，时间隧道。在星际穿越中，男主进入黑洞后，被保护进入了超立方体，在五纬空间中时间成为了一个可衡量的指标。`tt`可以看成是拥有了时间维度的`watch`命令。
+
 ### 参数说明
+
+ * `[t]`：记录下`class-regex`.`method-regex`所匹配到的方法调用
+ * `[l]`：列出在时空隧道中的所有方法调用记录
+ * `[d]`：删除指定的时间片段，需要配合`[i:]`参数适用
+ * `[D]`：清空时空隧道
+ * `[i:]`：指定调用记录，若单独使用时，则会输出指定时间片段内的方法调用信息。一般与`[d]`、`[w:]`命令共同使用
+ * `[w:]`：查看当前时间片段下的方法调用，其所承载的是一个javascript表达式，表达式的拼接内容同`watch`命令中的`p`参数
+ 
+     ```
+The structure of 'p'
+    p.
+    \+- params[0..n] : the parameters of methods
+    \+- returnObj    : the return object of methods
+    \+- throwExp     : the throw exception of methods
+    \+- target
+        \+- targetThis  : the object entity
+        \+- targetClassName : the object's class
+        \+- targetBehaviorName : the object's class
+```
+
+ * `class-regex`：类匹配正则表达式
+ * `method-regex`：方法匹配正则表达式
+
 ### 注意事项
+
+ * 首先需要声明的是，这里的时间隧道并不是真正意义上的时间片段，所以他也不可能100%的保存现场信息，遇到引用的情况，一样会被修改掉存放在时空隧道中的值（因为时空隧道中存放的是对象的引用）。
+ * 时空隧道占用的是Heap空间，所以不要随便往隧道中扔东西，如果仍入的时间片段太多，会引起不必要的GC。
+
 ### 使用例子
+
+ * 记录时间片段
+ 
+```
+ga?>tt -t .*StringUtils isEmpty
+---------------------------------------------------------------
+done. probe:c-Cnt=18,m-Cnt=12
+Press Ctrl+D to abort this job.
+|2053    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
+|2060    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
+|2052    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
+|2068    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
+|2075    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
+|2067    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
+|2051    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
+|2084    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
+|2091    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
+|2083    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
+|2099    |2014-11-20 01:08:40 |true    |false   |NULL           |StringUtils                   |isEmpty                       |
+```
+ 
+ * 查看某个时间片段下的方法调用信息
+ 
+```
+ ga?>tt -i 2226
++--------------------+--------------------------------------------------+
+|             INDEX: |2226                                              |
+|        GMT-CREATE: |2014-11-20 01:08:40                               |
+|         IS-RETURN: |true                                              |
+|      IS-EXCEPTION: |false                                             |
+|            OBJECT: |NULL                                              |
+|             CLASS: |org.apache.commons.lang.StringUtils               |
+|            METHOD: |isEmpty                                           |
++--------------------+--------------------------------------------------+
+
+PARAMETERS[0]:
+org.apache.commons.lang.StringUtils
+
+RETURN-OBJ:
+false
+
+ga?>
+``` 
+ 
 
 ## **jstack**
 
