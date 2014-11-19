@@ -57,29 +57,29 @@ chmod +x greys
 ### 启动Greys
 
 启动范例
-./greys <PID>[@IP]
+./greys \<PID\>[@IP]
 
  * PID：目标Java进程ID（请确保执行当前执行命令的用户必须有足够的权限操作对应的PID进程）
  *  IP: 目标服务器IP地址，当远程服务开启之后，其他人可以通过指定IP的形式加载到对应目标机器的Java进程中，从而实现远程协助。专门用于解决目标主机账号没有权限，但对方兄弟却非常需要你支援的时候。Greys允许多个用户同时访问，并且各自的命令不会相互干扰执行。
 
 ### 重要命令
 
+ * **help：**查看命令的帮助文档，每个命令和参数都有很详细的说明。
  * **sc：**查看JVM已加载的类信息
  * **sm：**查看已加载的方法信息
- * **monitor：**
- * **profiler：**
- * **watch：**
- * **record：**
- * **jstack：**
- * **shutdown：**
- * **quit：**
- * **javascript：**
- * **help：**
- * **version：**
+ * **monitor：**方法执行监控
+ * **javascript：**JavaScript脚本增强
+ * **profiler：**渲染调用链路，并输出链路以及链路上每个节点上的耗时
+ * **watch：**方法执行数据观测
+ * **tt：**方法执行数据的时空隧道，记录下指定方法每次调用的入参和返回信息，并能对这些不同的时间下调用进行观测。
+ * **jstack：**输出当前方法被调用的调用路径
+ * **shutdown：**关闭greys服务端
+ * **quit：**退出greys客户端
+ * **version：**输出当前目标Java进程所加载的Greys版本号
 
 ### 重要类结构
 
-* 用于watch命令(express中的p入参)，javascript命令的重要数据结构
+* 用于watch/tt命令(express中的p入参)，javascript命令的重要数据结构
 ```
 Advice
    |-Target target (探测目标)
@@ -97,15 +97,14 @@ Advice
  * 用于javascript、普通AdviceListener回调时的时候数据信息的数据结构
 OutPut：输出器
 ```java
-OutPut 输出器
+OutPut (PrintWriter)
    |-println(String msg)   (打印)
 ```
 
- * TLS（threadlocal），用户兵法环境下Thread的沟通问题。
+ * TLS（threadlocal），用户并发环境下Thread的沟通问题。
 ```java
  TLS  (threadLocal)
   |-put(String key,Object value)
   |
   |-get(String key)
 ```
-
