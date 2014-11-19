@@ -43,7 +43,7 @@ Greys是一个java进程执行过程中的异常诊断工具。 在不中断程�
  * 多人并行协作
  * 纯Java实现的开源项目
 
-## ** [安装](https://github.com/oldmanpushcart/greys-anatomy/wiki/Installing) **
+## [安装](https://github.com/oldmanpushcart/greys-anatomy/wiki/Installing)
 
 ## **入门**
 
