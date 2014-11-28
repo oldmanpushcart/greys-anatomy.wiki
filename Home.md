@@ -2,7 +2,7 @@
 
 <table>
 <tr>
-<td><img src="http://ompc.oss-cn-hangzhou.aliyuncs.com/greys/LOGO-fix.png" title="LOGO" width="600px;"/></td>
+<td><img src="https://raw.githubusercontent.com/oldmanpushcart/images/master/greys/greys-logo.png" title="LOGO" width="600px;"/></td>
 <td>
 <p>
 很早的时候，我们使用BTrace排查问题，在感叹BTrace的强大之余，也曾好几次将线上系统折腾挂掉。2012年淘宝的聚石写了HouseMD，将常用的几个Btrace脚本整合在一起形成一个独立风格的应用，但其核心代码用的是Scala，我们没这方面的编程维护经验，所以只好艳羡HouseMD的才思敏捷而无法在其上增加功能。
@@ -42,4 +42,3 @@ Greys是一个java进程执行过程中的异常诊断工具。 在不中断程�
  * 常用命令集成
  * 多人并行协作
  * 纯Java实现的开源项目
-
