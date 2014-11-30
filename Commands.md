@@ -48,7 +48,7 @@ Options :
                   
                  For example
                      : params[0]
-                     : params[0]+p.params[1]
+                     : params[0]+params[1]
                      : returnObj
                      : throwExp
                      : target.targetThis.getClass()
@@ -361,7 +361,7 @@ watch同是需要输入3个隐性参数
  * `method-regex`：方法匹配正则表达式
  * `express`：观察表达式
  
-这里重点要说明的是观察表达式，观察表达式的构成主要由JavaScript组成，所以你可以这样写`p.params[0]+"$"+p.params[1]`，只要是一个合法的JavaScript语句，都能被正常支持。
+这里重点要说明的是观察表达式，观察表达式的构成主要由JavaScript组成，所以你可以这样写`params[0]+"$"+params[1]`，只要是一个合法的JavaScript语句，都能被正常支持。
 
 观察的维度也比较多，主要体现在参数`p`的数据结构上
 
@@ -391,7 +391,7 @@ The structure of 'p'
 ### 使用例子
 
 ```
-ga?>watch -b .*StringUtils isBlank p.params[0]
+ga?>watch -b .*StringUtils isBlank params[0]
 ---------------------------------------------------------------
 done. probe:c-Cnt=18,m-Cnt=14
 Press Ctrl+D to abort this job.
