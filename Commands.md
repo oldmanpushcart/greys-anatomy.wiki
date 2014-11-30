@@ -248,6 +248,8 @@ Press Ctrl+D to abort this job.
 
 ## **javascript**
 
+**PS：**由于JavaScript引擎rhino在和javassist配合的过程中存在严重漏洞，会导致JVM崩溃，[详细BUG](https://github.com/oldmanpushcart/greys-anatomy/issues/27) 所以在`1.5.4.0`版本之后将不会再支持`JavaScript`增强，非常遗憾。
+
 Greys支持JavaScript脚本增强，允许像BTrace一样编写脚本来解决问题，可以在javascript脚本中进行if/for/switch/while等控制语句，不受限制，但相比BTrace而言拥有更多的限制范围。
 
 ### 限制内容
