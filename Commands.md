@@ -44,30 +44,29 @@ Options :
            [s] : is watch on success
    class-regex : regex match of classpath.classname
   method-regex : regex match of methodname
-       express : expression, write by javascript. use 'p.' before express
+       express : ognl expression, write by OGNL.
                   
                  For example
-                     : p.params[0]
-                     : p.params[0]+p.params[1]
-                     : p.returnObj
-                     : p.throwExp
-                     : p.target.targetThis.getClass()
+                     : params[0]
+                     : params[0]+p.params[1]
+                     : returnObj
+                     : throwExp
+                     : target.targetThis.getClass()
                   
-                 The structure of 'p'
-                     p.
-                     \+- params[0..n] : the parameters of methods
-                     \+- returnObj    : the return object of methods
-                     \+- throwExp     : the throw exception of methods
-                     \+- target
-                          \+- targetThis  : the object entity
-                          \+- targetClass : the object's class
+                 The structure of 'advice'
+                     params[0..n] : the parameters of methods
+                     returnObj    : the return object of methods
+                     throwExp     : the throw exception of methods
+                     target
+                        \+- targetThis  : the object entity
+                        \+- targetClass : the object's class
 
 Example : 
 
-     watch -b org\.apache\.commons\.lang\.StringUtils isEmpty p.params[0]
-     watch -f org\.apache\.commons\.lang\.StringUtils isEmpty p.returnObj
-     watch -bf .*StringUtils isEmpty p.params[0]
-     watch .*StringUtils isEmpty p.params[0]
+     watch -b org\.apache\.commons\.lang\.StringUtils isEmpty params[0]
+     watch -f org\.apache\.commons\.lang\.StringUtils isEmpty returnObj
+     watch -bf .*StringUtils isEmpty params[0]
+     watch .*StringUtils isEmpty params[0]
 
 ga?>
 ```
@@ -424,15 +423,14 @@ ga?>
  * `[w:]`：查看当前时间片段下的方法调用，其所承载的是一个javascript表达式，表达式的拼接内容同`watch`命令中的`p`参数
  
      ```
-The structure of 'p'
-    p.
-    \+- params[0..n] : the parameters of methods
-    \+- returnObj    : the return object of methods
-    \+- throwExp     : the throw exception of methods
-    \+- target
-        \+- targetThis  : the object entity
-        \+- targetClassName : the object's class
-        \+- targetBehaviorName : the object's class
+The structure of 'advice'
+    params[0..n] : the parameters of methods
+    returnObj    : the return object of methods
+    throwExp     : the throw exception of methods
+    target
+       \+- targetThis  : the object entity
+       \+- targetClassName : the object's class
+       \+- targetBehaviorName : the object's class
 ```
 
  * `class-regex`：类匹配正则表达式
