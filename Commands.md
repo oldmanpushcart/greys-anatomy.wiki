@@ -39,21 +39,21 @@ ga?>
 
 #### For Example
 
-原`sc`命令的正则表达式匹配
+* 原`sc`命令的正则表达式匹配
 
-```shell
+  ```shell
 sc com\.apache\.commons\.lang\.StringUtils
 ```
   
-在`1.5.4.6`及其之后的版本中将会默认使用通配符表达式
+* 在`1.5.4.6`及其之后的版本中将会默认使用通配符表达式
 
-```shell
+  ```shell
 sc com.apache.commons.lang.StringUtils
 ```
 
-若想继续使用正则表达式匹配，需要显式`-E`参数激活
+* 若想继续使用正则表达式匹配，需要显式`-E`参数激活
 
-```shell
+  ```shell
 sc -E com\.apache\.commons\.lang\.StringUtils
 ```
 
