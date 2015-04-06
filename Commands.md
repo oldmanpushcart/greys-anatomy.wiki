@@ -1,5 +1,64 @@
 # 命令详细用法
 
+## 一些约定
+
+### 帮助信息说明
+
+帮助文档分成`Useage`、`Options`、`Example`三个区域，分别是"用途说明"、“参数列表”、“实际例子”
+
+```
+ga?>help monitor 
+
+Useage of monitor :
+
+	-[c:] class-pattern method-pattern 
+	Buried point method for monitoring the operation.
+
+
+Options :
+
+          [c:] : the cycle of output
+   class-pattern : regex match of classpath.classname
+  method-pattern : regex match of methodname
+
+ga?>
+```
+
+### 参数选项说明
+
+* `[]`中的参数为选填项，比如`[d]`，意思是该命令可接受一个名称为d的选填参数，且不用参数值。
+
+* `[:]`中的参数则为选填，但有值的参数，比如`[c:]`
+
+* `class-pattern`/`method-pattern`，这两个参数为隐性参数，即在输入的时候不需要特意声明参数。**class-pattern**为`类路径.类名称`的正则表达式匹配，**method-pattern**则为方法名的正则表达式匹配。
+
+
+### 模式匹配说明
+
+一些命令需要对类、方法进行模式匹配过滤，从`1.5.4.6`及其之后的版本之后，Greys默认支持`通配符`匹配，目前仅支持`*`和`?`两个通配符，正则表达式需要显式指定`-E`参数激活。
+
+#### For Example
+
+原`sc`命令的正则表达式匹配
+
+```shell
+sc com\.apache\.commons\.lang\.StringUtils
+```
+  
+在`1.5.4.6`及其之后的版本中将会默认使用通配符表达式
+
+```shell
+sc com.apache.commons.lang.StringUtils
+```
+
+若想继续使用正则表达式匹配，需要显式`-E`参数激活
+
+```shell
+sc -E com\.apache\.commons\.lang\.StringUtils
+```
+
+
+
 ## **help**
 
 进入Greys的欢迎界面后，所有命令都可以通过`help`获取帮助。此时你直接输入一个help，Greys则会返回所有命令的大概用途介绍
@@ -32,7 +91,7 @@ ga?>help watch
 
 Useage of watch :
 
-	-[bfes] class-regex method-regex express 
+	-[bfes] class-pattern method-pattern express 
 	The call context information buried point observation methods.
 
 
@@ -42,8 +101,8 @@ Options :
            [f] : is watch on finish
            [e] : is watch on exception
            [s] : is watch on success
-   class-regex : regex match of classpath.classname
-  method-regex : regex match of methodname
+   class-pattern : regex match of classpath.classname
+  method-pattern : regex match of methodname
        express : ognl expression, write by OGNL.
                   
                  For example
@@ -76,35 +135,6 @@ ga?>
 BTW：我的英语不怎么好，所以这里的解释我都尽量用baidu翻译过了，如果不是考虑软件可能用于非中文环境，我真想所有的提示文案都切换成中文的
 
 
-### 格式说明
-
-帮助文档分成`Useage`、`Options`、`Example`三个区域，分别是"用途说明"、“参数列表”、“实际例子”
-
-```
-ga?>help monitor 
-
-Useage of monitor :
-
-	-[c:] class-regex method-regex 
-	Buried point method for monitoring the operation.
-
-
-Options :
-
-          [c:] : the cycle of output
-   class-regex : regex match of classpath.classname
-  method-regex : regex match of methodname
-
-ga?>
-```
-
-### Options 说明
-
-   * `[]`中的参数为选填项，比如`[d]`，意思是该命令可接受一个名称为d的选填参数，且不用参数值。
-   * `[:]`中的参数则为选填，但有值的参数，比如`[c:]`
-   * `class-regex`/`method-regex`，这两个参数为隐性参数，即在输入的时候不需要特意声明参数。**class-regex**为`类路径.类名称`的正则表达式匹配，**method-regex**则为方法名的正则表达式匹配。
-
-
 ## **sc**
 
 “Search-Class”的简写，这个命令能搜索出所有已经加载到JVM中的Class信息，这个命令有两个参数`[s]`和`[d]`，
@@ -114,7 +144,7 @@ ga?>
 
 ### 命令使用参考
 
-`sc -sd .*ibatis.*`
+`sc -sd *ibatis*`
 
 ```
 class info : com.ibatis.sqlmap.engine.config.ResultMapConfig
@@ -147,10 +177,10 @@ isAnonymousClass : false
 
 ### 命令使用参考
 
-`sm -d .*ibatis.*ResultMapConfig .*`
+`sm -d *ibatis.*ResultMapConfig *`
 
 ```
-ga?>sm -d .*ibatis.*ResultMapConfig .*
+ga?>sm -d *ibatis.*ResultMapConfig *
 method info : com.ibatis.sqlmap.engine.config.ResultMapConfig->addResultMapping
 ---------------------------------------------------------------
  declaring-class : com.ibatis.sqlmap.engine.config.ResultMapConfig
@@ -201,10 +231,10 @@ ga?>
 
 ## **monitor**
 
-对匹配`class-regex`/`method-regex`的类.方法的调用进行监控。
+对匹配`class-pattern`/`method-pattern`的类.方法的调用进行监控。
 
 ```
-ga?>monitor -c 5 org\.apache\.commons\.lang\.StringUtils isBlank
+ga?>monitor -c 5 org.apache.commons.lang.StringUtils isBlank
 ---------------------------------------------------------------
 done. probe:c-Cnt=5,m-Cnt=5
 Press Ctrl+D to abort this job.
@@ -286,16 +316,16 @@ o.println(java.lang.String);
 
 ### 命令解释
 
-命令能根据`rendering-class-regex`/`rendering-method-regex`所渲染的路径进行埋点，然后以`class-regex`/`method-regex`作为入口，渲染和统计整个调用链路上的所有性能开销和追踪调用链路。
+命令能根据`rendering-class-pattern`/`rendering-method-pattern`所渲染的路径进行埋点，然后以`class-pattern`/`method-pattern`作为入口，渲染和统计整个调用链路上的所有性能开销和追踪调用链路。
 
 ### 参数说明
 
 命令有以下参数
 
- * `rendering-class-regex`：渲染类名匹配正则表达式
- * `rendering-method-regex`：渲染方法名匹配正则表达式
- * `class-regex`：入口类名正则表达式匹配
- * `method-regex`：入口方法名正则表达式匹配
+ * `rendering-class-pattern`：渲染类名匹配正则表达式
+ * `rendering-method-pattern`：渲染方法名匹配正则表达式
+ * `class-pattern`：入口类名正则表达式匹配
+ * `method-pattern`：入口方法名正则表达式匹配
  * `[c:]`：cost，只有整体消耗cost(ms)的方法调用才会被输出，默认值`0`
 
 ### 注意事项
@@ -305,7 +335,7 @@ profiler能方便的帮助你定位和发现因RT高而导致的性能问题缺�
 ### 使用例子
 
 ```
-ga?>profiler -c 5 .*ibatis.* .* .*ibatis.*SqlMapClientImpl openSession
+ga?>profiler -c 5 *ibatis.* * *ibatis.*SqlMapClientImpl openSession
 rendering:   0%[                                                                                                    ]
 rendering:  10%[##########                                                                                          ]
 rendering:  20%[####################                                                                                ]
@@ -357,24 +387,23 @@ watch的参数比较多，主要是因为它能在4个不同的场景观察对�
  
 watch同是需要输入3个隐性参数
 
- * `class-regex`：类匹配正则表达式
- * `method-regex`：方法匹配正则表达式
+ * `class-pattern`：类匹配正则表达式
+ * `method-pattern`：方法匹配正则表达式
  * `express`：观察表达式
  
-这里重点要说明的是观察表达式，观察表达式的构成主要由JavaScript组成，所以你可以这样写`params[0]+"$"+params[1]`，只要是一个合法的JavaScript语句，都能被正常支持。
+这里重点要说明的是观察表达式，观察表达式的构成主要由OGNL表达式组成，所以你可以这样写`params[0]+"$"+params[1]`，只要是一个合法的OGNL表达式，都能被正常支持。
 
 观察的维度也比较多，主要体现在参数`p`的数据结构上
 
 ```
-The structure of 'p'
-    p.
-    \+- params[0..n] : the parameters of methods
-    \+- returnObj    : the return object of methods
-    \+- throwExp     : the throw exception of methods
-    \+- target
-        \+- targetThis  : the object entity
-        \+- targetClassName : the object's class
-        \+- targetBehaviorName : the object's class
+The structure of 'advice'
+    params[0..n] : the parameters of methods
+    returnObj    : the return object of methods
+    throwExp     : the throw exception of methods
+    target
+      \+- targetThis  : the object entity
+      \+- targetClassName : the object's class
+      \+- targetBehaviorName : the object's class
 ```
 
  * `params[0..n]`：入参列表，有几个参数就有`n-1`个值，如果方法没有参数，则为`null`
@@ -383,10 +412,6 @@ The structure of 'p'
  * `target.targetThis`：当前执行类的引用，同普通java中的`this`
  * `targetClassName`：当前执行类的类名称（含包路径）
  * `targetBehaviorName`：当前执行动作名称，动作，包含构造函数和普通方法。构造函数分普通构造函数`<init>`和静态构造函数`<cinit>`
-
-### 注意事项
-
- * watch命令的使用有一个不经意就会出错的坑，就是`express`，细心的人会注意到表达式的所有引用都必须带上神秘的前缀`p`，这主要是和代码的实现有关，大家就先忍着吧，习惯就好了 :)
 
 ### 使用例子
 
@@ -415,12 +440,12 @@ ga?>
 
 ### 参数说明
 
- * `[t]`：记录下`class-regex`.`method-regex`所匹配到的方法调用
+ * `[t]`：记录下`class-pattern`.`method-pattern`所匹配到的方法调用
  * `[l]`：列出在时空隧道中的所有方法调用记录
  * `[d]`：删除指定的时间片段，需要配合`[i:]`参数适用
  * `[D]`：清空时空隧道
  * `[i:]`：指定调用记录，若单独使用时，则会输出指定时间片段内的方法调用信息。一般与`[d]`、`[w:]`命令共同使用
- * `[w:]`：查看当前时间片段下的方法调用，其所承载的是一个javascript表达式，表达式的拼接内容同`watch`命令中的`p`参数
+ * `[w:]`：查看当前时间片段下的方法调用，其所承载的是一个ognl表达式，表达式的拼接内容同`watch`命令中的`p`参数
  
      ```
 The structure of 'advice'
@@ -433,8 +458,8 @@ The structure of 'advice'
        \+- targetBehaviorName : the object's class
 ```
 
- * `class-regex`：类匹配正则表达式
- * `method-regex`：方法匹配正则表达式
+ * `class-pattern`：类匹配正则表达式
+ * `method-pattern`：方法匹配正则表达式
 
 ### 注意事项
 
@@ -521,13 +546,13 @@ ga?>
 
 ### 参数说明
 
- * `class-regex`：类匹配正则表达式
- * `method-regex`：方法匹配正则表达式
+ * `class-pattern`：类匹配正则表达式
+ * `method-pattern`：方法匹配正则表达式
 
 ### 使用例子
 
 ```
-ga?>jstack .*StringUtils isBlank
+ga?>jstack *StringUtils isBlank
 
 ---------------------------------------------------------------
 done. probe:c-Cnt=18,m-Cnt=14
