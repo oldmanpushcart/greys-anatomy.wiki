@@ -56,7 +56,17 @@ sc com.apache.commons.lang.StringUtils
   ```shell
 sc -E com\.apache\.commons\.lang\.StringUtils
 ```
+#### 影响命令
 
+所有需要模式匹配的命令都支持参数`-E`，他们分别是
+  
+  - `sc`
+  - `sm`
+  - `jstack`
+  - `monitor`
+  - `watch`
+  - `tt`
+  - `profiler`
 
 
 ## **help**
@@ -122,10 +132,10 @@ Options :
 
 Example : 
 
-     watch -b org\.apache\.commons\.lang\.StringUtils isEmpty params[0]
-     watch -f org\.apache\.commons\.lang\.StringUtils isEmpty returnObj
-     watch -bf .*StringUtils isEmpty params[0]
-     watch .*StringUtils isEmpty params[0]
+     watch -b org.apache.commons.lang.StringUtils isEmpty params[0]
+     watch -f org.apache.commons.lang.StringUtils isEmpty returnObj
+     watch -bf *StringUtils isEmpty params[0]
+     watch *StringUtils isEmpty params[0]
 
 ga?>
 ```
@@ -471,7 +481,7 @@ The structure of 'advice'
  * 记录时间片段
  
 ```
-ga?>tt -t .*StringUtils isBlank
+ga?>tt -t *StringUtils isBlank
 
 ---------------------------------------------------------------
 done. probe:c-Cnt=18,m-Cnt=14
