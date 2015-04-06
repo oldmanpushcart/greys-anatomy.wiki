@@ -5,7 +5,7 @@
 ### 启动范例
 
 ```
-./greys \<PID\>[@IP:PORT]
+./greys <PID>[@IP:PORT]
 ```
 
 * PID：目标Java进程ID（请确保执行当前执行命令的用户必须有足够的权限操作对应的Java进程）
