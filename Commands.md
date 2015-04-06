@@ -58,15 +58,7 @@ sc -E com\.apache\.commons\.lang\.StringUtils
 ```
 #### 影响命令
 
-所有需要模式匹配的命令都支持参数`-E`，他们分别是
-  
-  * `sc`
-  * `sm`
-  * `jstack`
-  * `monitor`
-  * `watch`
-  * `tt`
-  * `profiler`
+所有需要模式匹配的命令都支持参数`-E`，他们分别是：`sc`、`sm`、`jstack`、`monitor`、`watch`、`tt`、`profiler`
 
 
 ## **help**
