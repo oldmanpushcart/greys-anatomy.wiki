@@ -30,7 +30,7 @@ ga?>
 
 * `[:]`中的参数则为选填，但有值的参数，比如`[c:]`
 
-* `class-pattern`/`method-pattern`，这两个参数为隐性参数，即在输入的时候不需要特意声明参数。**class-pattern**为`类路径.类名称`的正则表达式匹配，**method-pattern**则为方法名的正则表达式匹配。
+* `class-pattern`/`method-pattern`，这两个参数为隐性参数，即在输入的时候不需要特意声明参数。**class-pattern**为`类路径.类名称`的表达式匹配，**method-pattern**则为方法名的表达式匹配。
 
 
 ### 模式匹配说明
@@ -324,10 +324,10 @@ o.println(java.lang.String);
 
 命令有以下参数
 
- * `rendering-class-pattern`：渲染类名匹配正则表达式
- * `rendering-method-pattern`：渲染方法名匹配正则表达式
- * `class-pattern`：入口类名正则表达式匹配
- * `method-pattern`：入口方法名正则表达式匹配
+ * `rendering-class-pattern`：渲染类名匹配表达式
+ * `rendering-method-pattern`：渲染方法名匹配表达式
+ * `class-pattern`：入口类名表达式匹配
+ * `method-pattern`：入口方法名表达式匹配
  * `[c:]`：cost，只有整体消耗cost(ms)的方法调用才会被输出，默认值`0`
 
 ### 注意事项
@@ -389,8 +389,8 @@ watch的参数比较多，主要是因为它能在4个不同的场景观察对�
  
 watch同是需要输入3个隐性参数
 
- * `class-pattern`：类匹配正则表达式
- * `method-pattern`：方法匹配正则表达式
+ * `class-pattern`：类匹配表达式
+ * `method-pattern`：方法匹配表达式
  * `express`：观察表达式
  
 这里重点要说明的是观察表达式，观察表达式的构成主要由OGNL表达式组成，所以你可以这样写`params[0]+"$"+params[1]`，只要是一个合法的OGNL表达式，都能被正常支持。
@@ -460,8 +460,8 @@ The structure of 'advice'
        \+- targetBehaviorName : the object's class
 ```
 
- * `class-pattern`：类匹配正则表达式
- * `method-pattern`：方法匹配正则表达式
+ * `class-pattern`：类匹配表达式
+ * `method-pattern`：方法匹配表达式
 
 ### 注意事项
 
@@ -548,8 +548,8 @@ ga?>
 
 ### 参数说明
 
- * `class-pattern`：类匹配正则表达式
- * `method-pattern`：方法匹配正则表达式
+ * `class-pattern`：类匹配表达式
+ * `method-pattern`：方法匹配表达式
 
 ### 使用例子
 
