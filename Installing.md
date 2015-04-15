@@ -6,9 +6,15 @@ Greys有两种安装方式，安装即可用，推荐使用命令行安装。
 
 请复制以下内容，并粘贴到命令行中。
 
-```shell
-curl -sLk http://ompc.oss.aliyuncs.com/greys/install.sh|ksh
-```
+- KSH
+  ```shell
+  curl -sLk http://ompc.oss.aliyuncs.com/greys/install.sh|ksh
+  ```
+
+- BASH
+  ```shell
+  curl -sLk http://ompc.oss.aliyuncs.com/greys/install.bash|bash
+  ```
 
 ## 手动下载安装
   
