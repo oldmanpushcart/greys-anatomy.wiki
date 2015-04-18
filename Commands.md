@@ -139,14 +139,14 @@ BTW：我的英语不怎么好，所以这里的解释我都尽量用baidu翻译
 
 ## **sc**
 
-“Search-Class”的简写，这个命令能搜索出所有已经加载到JVM中的Class信息，这个命令有两个参数`[s]`和`[d]`，
+“Search-Class”的简写，这个命令能搜索出所有已经加载到JVM中的Class信息，这个命令有两个参数`[S]`和`[d]`，
 
- * -s : 如果当前被搜索中的类是接口、普通类等，sc命令会将其下所有的子类全部搜素出来。默认无
+ * -S : 如果当前被搜索中的类是接口、普通类等，sc命令会将其下所有的子类全部搜素出来。默认无
  * -d : 输出当前类的详细信息，详细的信息会包括这个类所加载的原始文件来源、类的声明、加载的ClassLoader等详细信息，如果一个类被多个ClassLoader所加载，则会出现多次。
 
 ### 命令使用参考
 
-`sc -sd *ibatis*`
+`sc -Sd *ibatis*`
 
 ```
 class info : com.ibatis.sqlmap.engine.config.ResultMapConfig
@@ -386,6 +386,7 @@ watch的参数比较多，主要是因为它能在4个不同的场景观察对�
  * `[f]`：在`finish`环节观察
  * `[e]`：在`exception`环节观察
  * `[s]`：在`success`环节观察
+ * `[S]`：参考`sc`命令的同名参数
  
 watch同是需要输入3个隐性参数
 
@@ -405,7 +406,7 @@ The structure of 'advice'
     target
       \+- targetThis  : the object entity
       \+- targetClassName : the object's class
-      \+- targetBehaviorName : the object's class
+      \+- targetBehaviorName : the object's method class
 ```
 
  * `params[0..n]`：入参列表，有几个参数就有`n-1`个值，如果方法没有参数，则为`null`
@@ -448,6 +449,7 @@ ga?>
  * `[D]`：清空时空隧道
  * `[i:]`：指定调用记录，若单独使用时，则会输出指定时间片段内的方法调用信息。一般与`[d]`、`[w:]`命令共同使用
  * `[w:]`：查看当前时间片段下的方法调用，其所承载的是一个ognl表达式，表达式的拼接内容同`watch`命令中的`p`参数
+ * `[S]`：参考`sc`命令的同名参数
  
      ```
 The structure of 'advice'
@@ -548,6 +550,7 @@ ga?>
 
 ### 参数说明
 
+ * `[S]`：参考`sc`命令的同名参数
  * `class-pattern`：类匹配表达式
  * `method-pattern`：方法匹配表达式
 
