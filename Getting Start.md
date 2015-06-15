@@ -34,7 +34,7 @@ Greys是一个C/S架构的程序，所以当Client访问到Server时，Server会
 
 |命令|说明|
 |:--:|:--:|
-|[help](#Commands#help)|查看命令的帮助文档，每个命令和参数都有很详细的说明。|
+|[help](#wiki/Commands#help)|查看命令的帮助文档，每个命令和参数都有很详细的说明。|
 
 
 <table>
