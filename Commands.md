@@ -763,9 +763,18 @@ change charset before[UTF-8] -> new[GBK]
 Affect(row-cnt:1) cost in 26 ms.
 ```
 
+
+## **reset**
+
+重置指定被Greys所增强的类。
+
 ## **shutdown**
 
-关闭Greys在目标Java所加载的RMI服务，所占用的端口将会被释放，同时，本地的Greys控制台也因为远程RMI关闭而主动退出。
+命令执行后将会完成两件事：
+
+- 关闭Greys在目标Java所加载的Socket服务，所占用的端口将会被释放，同时，本地的Greys控制台也因为远程Socket关闭而主动退出。
+
+- 重置所有被Greys所增强的类。同`reset`命令
 
 ## **quit**
 
