@@ -33,39 +33,38 @@ Greys是一个C/S架构的程序，所以当Client访问到Server时，Server会
 ## 重要命令
 
 |命令|说明|
-|:--:|:--:|
-|[help](Commands#help)|查看命令的帮助文档，每个命令和参数都有很详细的说明。|
-
-
-<table>
-<tr><th>命令</th><th>命令说明</th></tr>
-<tr><td><a target="_blank" href="https://github.com/oldmanpushcart/greys-anatomy/wiki/Commands#help">help</a></td><td>查看命令的帮助文档，每个命令和参数都有很详细的说明。</td></tr>
-<tr><td><a target="_blank" href="https://github.com/oldmanpushcart/greys-anatomy/wiki/Commands#sc">sc</a></td><td>查看JVM已加载的类信息</td></tr>
-<tr><td><a target="_blank" href="https://github.com/oldmanpushcart/greys-anatomy/wiki/Commands#sm">sm</a></td><td>查看已加载的方法信息</td></tr>
-<tr><td><a target="_blank" href="https://github.com/oldmanpushcart/greys-anatomy/wiki/Commands#monitor">monitor</a></td><td>方法执行监控</td></tr>
-<tr><td><a target="_blank" href="https://github.com/oldmanpushcart/greys-anatomy/wiki/Commands#profiler">trace</a></td><td>渲染方法内部调用路径，并输出方法路径上的每个节点上耗时</td></tr>
-<tr><td><a target="_blank" href="https://github.com/oldmanpushcart/greys-anatomy/wiki/Commands#watch">watch</a></td><td>方法执行数据观测</td></tr>
-<tr><td><a target="_blank" href="https://github.com/oldmanpushcart/greys-anatomy/wiki/Commands#tt">tt</a></td><td>方法执行数据的时空隧道，记录下指定方法每次调用的入参和返回信息，并能对这些不同的时间下调用进行观测。</td></tr>
-<tr><td><a target="_blank" href="https://github.com/oldmanpushcart/greys-anatomy/wiki/Commands#jstack">jstack</a></td><td>输出当前方法被调用的调用路径</td></tr>
-<tr><td><a target="_blank" href="https://github.com/oldmanpushcart/greys-anatomy/wiki/Commands#shutdown">shutdown</a></td><td>关闭greys服务端</td></tr>
-<tr><td><a target="_blank" href="https://github.com/oldmanpushcart/greys-anatomy/wiki/Commands#quit">quit</a></td><td>退出greys客户端</td></tr>
-<tr><td><a target="_blank" href="https://github.com/oldmanpushcart/greys-anatomy/wiki/Commands#version">version</a></td><td>输出当前目标Java进程所加载的Greys版本号</td></tr>
-</table>
+|--:|:--|
+|[help](Commands#help)|查看命令的帮助文档，每个命令和参数都有很详细的说明|
+|[sc](Commands#sc)|查看JVM已加载的类信息|
+|[sm](Commands#sm)|查看已加载的方法信息|
+|[monitor](Commands#monitor)|方法执行监控|
+|[trace](Commands#trace)|渲染方法内部调用路径，并输出方法路径上的每个节点上耗时|
+|[watch](Commands#watch)|方法执行数据观测|
+|[tt](Commands#tt)|方法执行数据的时空隧道，记录下指定方法每次调用的入参和返回信息，并能对这些不同的时间下调用进行观测|
+|[stack](Commands#stack)|输出当前方法被调用的调用路径|
+|[version](Commands#version)|输出当前目标Java进程所加载的Greys版本号|
+|[quit](Commands#quit)|退出greys客户端|
+|[shutdown](Commands#shutdown)|关闭greys服务端|
+|[reset](Commands#reset)|重置增强类，将被greys增强过的类全部还原|
+|[jvm](Commands#jvm)|查看当前JVM的信息|
 
 ## 重要类结构
 
-用于watch/tt命令，ONGL命令的重要数据结构
+用于watch/tt命令，grovvy表达式的重要数据结构
 
 ```
 Advice
-   |-Target target (探测目标)
-   |     |
-   |     +-String targetClassName      (探测目标类)
-   |     +-String targetBehaviorName   (探测方法/构造器)
-   |     +-Object targetThis           (探测目标实例)
-   |              
-   +-Object[] params    (调用参数)
-   +-Object returnObj   (返回值)
-   +-Throwable throwExp (抛出异常)
+   |
+   +--ClassLoader loader    (ClassLoader)
+   +--Class<?>    clazz     (目标类)
+   +--GaMethod    method    (目标方法，包括普通方法和构造函数)
+   +--Object[]    params    (调用参数)
+   +--Object      returnObj (返回值)
+   `--Throwable   throwExp  (抛出异常)
 ```
 
+在表达式中直接使用变量名，例如
+
+```shell
+watch -b *StringUtil* isEmpty params[0].length()
+```
