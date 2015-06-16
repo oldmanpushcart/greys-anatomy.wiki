@@ -102,6 +102,37 @@ download file failed!
 1. **哪些命令会导致性能问题**
 
    Greys的大部分命令性能开销都非常低廉，当然前提是一次性操作的类不要太多。
+   
+1. **是否能增强由BootstrapClassLoader所加载的类**
+
+   当然是可以的，但默认我*封印*了这个能力。主要是Greys自己也使用了大量BootstrapClassLoader所加载的类，如果处理不好极其容易造成故障。
+   
+   你可以通过隐藏命令`options`激活这个功能
+   
+   ```
+   ga?>options unsafe true
++--------+--------------+-------------+
+| NAME   | BEFORE-VALUE | AFTER-VALUE |
++--------+--------------+-------------+
+| unsafe | false        | true        |
++--------+--------------+-------------+
+Affect(row-cnt:1) cost in 2 ms.
+   ```
+   
+   接下来你可以尝试增强系统类了
+   
+   ```
+   ga?>monitor -c 5 java.lang.String substring
+Press Ctrl+D or Ctrl+X to abort.
+Affect(class-cnt:1 , method-cnt:2) cost in 35 ms.
++---------------------+------------------+-----------+-------+---------+------+------+-----------+
+| timestamp           | class            | method    | total | success | fail | rt   | fail-rate |
++---------------------+------------------+-----------+-------+---------+------+------+-----------+
+| 2015-06-16 23:44:54 | java.lang.String | substring | 30    | 30      | 0    | 0.23 | 0.00%     |
++---------------------+------------------+-----------+-------+---------+------+------+-----------+
+   ```
+   
+   但我话就放在这里，随意增强系统类。<span style="color:red;">后果自负！</span>
 
 ## 其他问题
      
