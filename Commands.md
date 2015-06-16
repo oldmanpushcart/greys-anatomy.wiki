@@ -4,23 +4,21 @@
 
 ### 帮助信息说明
 
-帮助文档分成`Useage`、`Options`、`Example`三个区域，分别是"用途说明"、“参数列表”、“实际例子”
+帮助文档分成**Useage**、**Options**、**Example**三个区域，分别是**用途说明**、**参数列表**、**实际例子**
 
 ```
-ga?>help monitor 
-
-Useage of monitor :
-
-	-[c:] class-pattern method-pattern 
-	Buried point method for monitoring the operation.
-
-
-Options :
-
-          [c:] : the cycle of output
-   class-pattern : regex match of classpath.classname
-  method-pattern : regex match of methodname
-
+ga?>help session
++---------+--------------------------------------+
+|   USAGE | -[c:]                                |
+|         | Show the session state.              |
++---------+--------------------------------------+
+| OPTIONS | [c:] : change the charset of session |
++---------+--------------------------------------+
+| EXAMPLE | session                              |
+|         | session -c GBK                       |
+|         | session -c UTF-8                     |
++---------+--------------------------------------+
+Affect(row-cnt:1) cost in 6 ms.
 ga?>
 ```
 
@@ -30,7 +28,7 @@ ga?>
 
 * `[:]`中的参数则为选填，但有值的参数，比如`[c:]`
 
-* `class-pattern`/`method-pattern`，这两个参数为隐性参数，即在输入的时候不需要特意声明参数。**class-pattern**为`类路径.类名称`的表达式匹配，**method-pattern**则为方法名的表达式匹配。
+* `class-pattern`／`method-pattern`，这两个参数为隐性参数，即在输入的时候不需要特意声明参数。`class-pattern`为`类路径.类名称`的表达式匹配，`method-pattern`则为方法名的表达式匹配。
 
 
 ### 模式匹配说明
@@ -42,23 +40,25 @@ ga?>
 * 原`sc`命令的正则表达式匹配
 
   ```shell
-sc com\.apache\.commons\.lang\.StringUtils
-```
+  sc com\.apache\.commons\.lang\.StringUtils
+  ```
   
 * 在`1.5.4.6`及其之后的版本中将会默认使用通配符表达式
 
   ```shell
-sc com.apache.commons.lang.StringUtils
-```
+  sc com.apache.commons.lang.StringUtils
+  sc *lang.StringUtils
+  ```
 
 * 若想继续使用正则表达式匹配，需要显式`-E`参数激活
 
   ```shell
-sc -E com\.apache\.commons\.lang\.StringUtils
-```
+  sc -E com\.apache\.commons\.lang\.StringUtils
+  sc -E com\..*StringUtils
+  ```
 #### 影响命令
 
-所有需要模式匹配的命令都支持参数`-E`，他们分别是：`sc`、`sm`、`jstack`、`monitor`、`watch`、`tt`、`profiler`
+所有需要模式匹配的命令都支持参数`-E`，他们分别是：`sc`、`sm`、`stack`、`monitor`、`watch`、`tt`、`trace`
 
 
 ## **help**
@@ -67,110 +67,152 @@ sc -E com\.apache\.commons\.lang\.StringUtils
 
 ```
 ga?>help
-
-Usage for Greys : 
-
-       sc : Search all have been loaded by the JVM class.
-       sm : Search all have been class method JVM loading.
-       js : Let Greys use the JavaScript enhancement.
-    watch : The call context information buried point observation methods.
-  monitor : Buried point method for monitoring the operation.
- profiler : The call stack output buried point method for rendering path of.
-   jstack : The call stack output buried point method in each thread.
-     quit : Quit the Greys console.
-  version : Output the target's greys version
-       tt : TimeTunnel the method call.
- shutdown : Shutdown the greys's RMI service, and exit the console.
-     help : List of the Greys command list.
-
-ga?>
++----------+-----------------------------------------------------------------+
+|       sc | Search all have been loaded by the JVM class.                   |
++----------+-----------------------------------------------------------------+
+|       sm | Search all have been class method JVM loading.                  |
++----------+-----------------------------------------------------------------+
+|  monitor | Buried point method for monitoring the operation.               |
++----------+-----------------------------------------------------------------+
+|    watch | The call context information buried point observation methods.  |
++----------+-----------------------------------------------------------------+
+|       tt | TimeTunnel the method call.                                     |
++----------+-----------------------------------------------------------------+
+|    stack | The call stack output buried point method callback each thread. |
++----------+-----------------------------------------------------------------+
+|    trace | The call stack output buried point method callback each thread. |
++----------+-----------------------------------------------------------------+
+|   groovy | The groovy script enhance.                                      |
++----------+-----------------------------------------------------------------+
+|  session | Show the session state.                                         |
++----------+-----------------------------------------------------------------+
+|     quit | Quit the Greys console.                                         |
++----------+-----------------------------------------------------------------+
+|  version | Output the target's greys version                               |
++----------+-----------------------------------------------------------------+
+|      jvm | Show the target JVM info                                        |
++----------+-----------------------------------------------------------------+
+|    reset | Reset all the enhancer class.                                   |
++----------+-----------------------------------------------------------------+
+| shutdown | Shutdown the greys server, and exit the console.                |
++----------+-----------------------------------------------------------------+
+|     help | List of the Greys command list.                                 |
++----------+-----------------------------------------------------------------+
+Affect(row-cnt:1) cost in 18 ms.
 ```
 
 help命令同时也支持对其他命令的一个解释说明，比如我们键入`help watch`，返回信息
 
 ```
 ga?>help watch
-
-Useage of watch :
-
-	-[bfes] class-pattern method-pattern express 
-	The call context information buried point observation methods.
-
-
-Options :
-
-           [b] : is watch on before
-           [f] : is watch on finish
-           [e] : is watch on exception
-           [s] : is watch on success
-   class-pattern : regex match of classpath.classname
-  method-pattern : regex match of methodname
-       express : ognl expression, write by OGNL.
-                  
-                 For example
-                     : params[0]
-                     : params[0]+params[1]
-                     : returnObj
-                     : throwExp
-                     : target.targetThis.getClass()
-                  
-                 The structure of 'advice'
-                     params[0..n] : the parameters of methods
-                     returnObj    : the return object of methods
-                     throwExp     : the throw exception of methods
-                     target
-                        \+- targetThis  : the object entity
-                        \+- targetClass : the object's class
-
-Example : 
-
-     watch -b org.apache.commons.lang.StringUtils isEmpty params[0]
-     watch -f org.apache.commons.lang.StringUtils isEmpty returnObj
-     watch -bf *StringUtils isEmpty params[0]
-     watch *StringUtils isEmpty params[0]
-
-ga?>
++---------+---------------------------------------------------------------------+
+|   USAGE | -[bfesx:SE] class-pattern method-pattern express                    |
+|         | The call context information buried point observation methods.      |
++---------+---------------------------------------------------------------------+
+| OPTIONS |            [b] : is watch on before                                 |
+|         |            [f] : is watch on finish                                 |
+|         |            [e] : is watch on exception                              |
+|         |            [s] : is watch on success                                |
+|         |           [x:] : expend level of object. Default level-0            |
+|         |            [S] : including sub class                                |
+|         |            [E] : enable the regex pattern matching                  |
+|         |  class-pattern : pattern matching of classpath.classname            |
+|         | method-pattern : pattern matching of method name                    |
+|         |        express : express, write by groovy.                          |
+|         |                                                                     |
+|         |                  For example                                        |
+|         |                      : params[0]                                    |
+|         |                      : params[0]+params[1]                          |
+|         |                      : returnObj                                    |
+|         |                      : throwExp                                     |
+|         |                      : target                                       |
+|         |                      : clazz                                        |
+|         |                      : method                                       |
+|         |                                                                     |
+|         |                  The structure of 'advice'                          |
+|         |                            target : the object entity               |
+|         |                             clazz : the object's class              |
+|         |                            method : the constructor or method       |
+|         |                      params[0..n] : the parameters of methods       |
+|         |                         returnObj : the return object of methods    |
+|         |                          throwExp : the throw exception of methods  |
++---------+---------------------------------------------------------------------+
+| EXAMPLE | watch -Eb org\.apache\.commons\.lang\.StringUtils isBlank params[0] |
+|         | watch -b org.apache.commons.lang.StringUtils isBlank params[0]      |
+|         | watch -f org.apache.commons.lang.StringUtils isBlank returnObj      |
+|         | watch -bf *StringUtils isBlank params[0]                            |
+|         | watch *StringUtils isBlank params[0]                                |
++---------+---------------------------------------------------------------------+
+Affect(row-cnt:1) cost in 21 ms.
 ```
 
 `help`命令会是你第一个在Greys中使用的命令，也会是今后使用最频繁的命令之一，当你在使用的过程中有任何不熟悉的疑问，请直接`help`吧～
 
-BTW：我的英语不怎么好，所以这里的解释我都尽量用baidu翻译过了，如果不是考虑软件可能用于非中文环境，我真想所有的提示文案都切换成中文的
-
+BTW：我的英语不怎么好，所以这里的解释我都尽量用百度翻译过了，如果不是考虑软件可能用于非中文环境，我真想所有的提示文案都切换成中文的。
 
 ## **sc**
 
 “Search-Class”的简写，这个命令能搜索出所有已经加载到JVM中的Class信息，这个命令有两个参数`[S]`和`[d]`，
 
- * -S : 如果当前被搜索中的类是接口、普通类等，sc命令会将其下所有的子类全部搜素出来。默认无
+ * -S : 如果当前被搜索中的类是接口、普通类等，sc命令会将其下所有的子类全部搜素出来。
  * -d : 输出当前类的详细信息，详细的信息会包括这个类所加载的原始文件来源、类的声明、加载的ClassLoader等详细信息，如果一个类被多个ClassLoader所加载，则会出现多次。
 
 ### 命令使用参考
 
-`sc -Sd *ibatis*`
-
 ```
-class info : com.ibatis.sqlmap.engine.config.ResultMapConfig
----------------------------------------------------------------
-     code-source : /home/admin/project/.default/deploy/project.war/WEB-INF/lib/ibatis-x.x.x.xxx.jar
-            name : com.ibatis.sqlmap.engine.config.ResultMapConfig
-     isInterface : false
-    isAnnotation : false
-          isEnum : false
-isAnonymousClass : false
-         isArray : false
-    isLocalClass : false
-   isMemberClass : false
-     isPrimitive : false
-     isSynthetic : false
-     simple-name : ResultMapConfig
-        modifier : public
-      annotation : 
-      interfaces : 
-     super-class : java.lang.Object
-    class-loader : org.jboss.mx.loading.UnifiedClassLoader3@7d3598c3{ url=file:/home/admin/project/.default/deploy/project.war/ ,addedOrder=44}
-                    `-->org.jboss.system.server.NoAnnotationURLClassLoader@42e020c9
-                      `-->sun.misc.Launcher$AppClassLoader@4aad3ba4
-                        `-->sun.misc.Launcher$ExtClassLoader@3326b249
+ga?>sc -Sd Address*
++------------------+---------------------------------------------------------------+
+|       class-info | Address                                                       |
++------------------+---------------------------------------------------------------+
+|      code-source | /Users/vlinux/temp/                                           |
++------------------+---------------------------------------------------------------+
+|             name | Address                                                       |
++------------------+---------------------------------------------------------------+
+|      isInterface | false                                                         |
++------------------+---------------------------------------------------------------+
+|     isAnnotation | false                                                         |
++------------------+---------------------------------------------------------------+
+|           isEnum | false                                                         |
++------------------+---------------------------------------------------------------+
+| isAnonymousClass | false                                                         |
++------------------+---------------------------------------------------------------+
+|          isArray | false                                                         |
++------------------+---------------------------------------------------------------+
+|     isLocalClass | false                                                         |
++------------------+---------------------------------------------------------------+
+|    isMemberClass | false                                                         |
++------------------+---------------------------------------------------------------+
+|      isPrimitive | false                                                         |
++------------------+---------------------------------------------------------------+
+|      isSynthetic | false                                                         |
++------------------+---------------------------------------------------------------+
+|      simple-name | Address                                                       |
++------------------+---------------------------------------------------------------+
+|         modifier |                                                               |
++------------------+---------------------------------------------------------------+
+|       annotation |                                                               |
++------------------+---------------------------------------------------------------+
+|       interfaces |                                                               |
++------------------+---------------------------------------------------------------+
+|      super-class | java.lang.Object                                              |
++------------------+---------------------------------------------------------------+
+|     class-loader | sun.misc.Launcher$AppClassLoader@4554617c                     |
+|                  |   `-sun.misc.Launcher$ExtClassLoader@5cad8086                 |
++------------------+---------------------------------------------------------------+
+|           fields | modifier : private                                            |
+|                  |     type : int                                                |
+|                  |     name : addressId                                          |
+|                  |                                                               |
+|                  | modifier : private                                            |
+|                  |     type : java.lang.String                                   |
+|                  |     name : addressName                                        |
+|                  |                                                               |
+|                  | modifier : private                                            |
+|                  |     type : double                                             |
+|                  |     name : avg                                                |
++------------------+---------------------------------------------------------------+
+
+Affect(row-cnt:1) cost in 6 ms.
 ```
 
 ## **sm**
@@ -179,97 +221,69 @@ isAnonymousClass : false
 
 ### 命令使用参考
 
-`sm -d *ibatis.*ResultMapConfig *`
-
 ```
-ga?>sm -d *ibatis.*ResultMapConfig *
-method info : com.ibatis.sqlmap.engine.config.ResultMapConfig->addResultMapping
----------------------------------------------------------------
- declaring-class : com.ibatis.sqlmap.engine.config.ResultMapConfig
-        modifier : public
-            name : addResultMapping
-      annotation : 
-     return-type : void
-          params : java.lang.String
-                  java.lang.String
-                  java.lang.Integer
-                  java.lang.Class
-                  java.lang.String
-                  java.lang.String
-                  java.lang.String
-                  java.lang.String
-                  java.lang.String
-                  java.lang.Object
+ga?>sm -d Address *
++------------------+----------------------------------------------------+
+|  declaring-class | Address                                            |
++------------------+----------------------------------------------------+
+|      method-name | getAvg                                             |
++------------------+----------------------------------------------------+
+|         modifier | public                                             |
++------------------+----------------------------------------------------+
+|       annotation |                                                    |
++------------------+----------------------------------------------------+
+|       parameters |                                                    |
++------------------+----------------------------------------------------+
+|           return | double                                             |
++------------------+----------------------------------------------------+
+|       exceptions |                                                    |
++------------------+----------------------------------------------------+
 
-method info : com.ibatis.sqlmap.engine.config.ResultMapConfig->addDiscriminatorSubMap
----------------------------------------------------------------
- declaring-class : com.ibatis.sqlmap.engine.config.ResultMapConfig
-        modifier : public
-            name : addDiscriminatorSubMap
-      annotation : 
-     return-type : void
-          params : java.lang.Object
-                  java.lang.String
++------------------+----------------------------------------------------+
+|  declaring-class | Address                                            |
++------------------+----------------------------------------------------+
+|      method-name | getAddressId                                       |
++------------------+----------------------------------------------------+
+|         modifier | public                                             |
++------------------+----------------------------------------------------+
+|       annotation |                                                    |
++------------------+----------------------------------------------------+
+|       parameters |                                                    |
++------------------+----------------------------------------------------+
+|           return | int                                                |
++------------------+----------------------------------------------------+
+|       exceptions |                                                    |
++------------------+----------------------------------------------------+
 
-method info : com.ibatis.sqlmap.engine.config.ResultMapConfig->setDiscriminator
----------------------------------------------------------------
- declaring-class : com.ibatis.sqlmap.engine.config.ResultMapConfig
-        modifier : public
-            name : setDiscriminator
-      annotation : 
-     return-type : void
-          params : java.lang.String
-                  java.lang.Integer
-                  java.lang.Class
-                  java.lang.String
-                  java.lang.String
-                  java.lang.Object
++------------------+----------------------------------------------------+
+|  declaring-class | Address                                            |
++------------------+----------------------------------------------------+
+|      method-name | getAddressName                                     |
++------------------+----------------------------------------------------+
+|         modifier | public                                             |
++------------------+----------------------------------------------------+
+|       annotation |                                                    |
++------------------+----------------------------------------------------+
+|       parameters |                                                    |
++------------------+----------------------------------------------------+
+|           return | java.lang.String                                   |
++------------------+----------------------------------------------------+
+|       exceptions |                                                    |
++------------------+----------------------------------------------------+
 
----------------------------------------------------------------
-done. method result: match-class=1; match-method=3
-
-ga?>
+Affect(row-cnt:3) cost in 3 ms.
 ```
 
 ## **monitor**
 
-对匹配`class-pattern`/`method-pattern`的类.方法的调用进行监控。
-
-```
-ga?>monitor -c 5 org.apache.commons.lang.StringUtils isBlank
----------------------------------------------------------------
-done. probe:c-Cnt=5,m-Cnt=5
-Press Ctrl+D to abort this job.
-+---------------------+-------------------------------------+----------+-------+---------+------+------+-----------+
-|           timestamp |                               class | behavior | total | success | fail |   rt | fail-rate |
-+---------------------+-------------------------------------+----------+-------+---------+------+------+-----------+
-| 2014-11-19 15:05:30 | org.apache.commons.lang.StringUtils |  isBlank |   156 |     156 |    0 | 0.01 |     0.00% |
-+---------------------+-------------------------------------+----------+-------+---------+------+------+-----------+
-```
+对匹配`class-pattern`／`method-pattern`的类.方法的调用进行监控。
 
 `monitor`命令是介绍到的第一个非实时返回命令，实时返回命令是输入之后立即返回，而非实时返回的命令，则是不断的等待目标Java进程返回信息，直到用户输入`Ctrl+D`为止。服务端是以任务的形式在后台跑任务，植入的代码随着任务的中止而被不会被执行，所以任务关闭后，不会对原有性能产生太大影响，而且原则上，任何Greys的命令也不会引起任何原有业务逻辑的改变。
 
 ### 监控的维度说明
-<table>
-<tr>
-<th>timestamp</th>
-<th>class</th>
-<th>behavior</th>
-<th>total</th>
-<th>fail</th>
-<th>rt</th>
-<th>fail-rate</th>
-</tr>
-<tr>
-<th>时间戳</th>
-<th>Java类</th>
-<th>方法（构造方法、普通方法）</th>
-<th>调用总量</th>
-<th>失败总量</th>
-<th>调用RT</th>
-<th>失败率</th>
-</tr>
-</table>
+|timestamp|class|method|total|success|fail|rt|fail-rate|
+|:---|:---|:---|:---|:---|:---|:---|:---|
+|时间戳|Java类|方法（构造方法、普通方法）|调用次数|成功次数|失败次数|平均RT|失败率|
 
 ### 参数说明
 
@@ -277,11 +291,32 @@ Press Ctrl+D to abort this job.
 
  * -c : 统计周期，默认值为120秒
 
-## **javascript**
+### 命令使用参考
 
-**PS：**由于JavaScript引擎rhino在和javassist配合的过程中存在严重漏洞，会导致JVM崩溃，[详细BUG](https://github.com/oldmanpushcart/greys-anatomy/issues/27) 所以在`1.5.4.0`版本之后将不会再支持`JavaScript`增强，非常遗憾。
+```
+ga?>monitor -c 5 *Test print*
+Press Ctrl+D or Ctrl+X to abort.
+Affect(class-cnt:1 , method-cnt:2) cost in 67 ms.
++---------------------+-----------+--------------+-------+---------+------+------+-----------+
+| timestamp           | class     | method       | total | success | fail | rt   | fail-rate |
++---------------------+-----------+--------------+-------+---------+------+------+-----------+
+| 2015-06-16 22:28:41 | AgentTest | printAddress | 5     | 2       | 3    | 0.40 | 60.00%    |
++---------------------+-----------+--------------+-------+---------+------+------+-----------+
+| 2015-06-16 22:28:41 | AgentTest | print        | 5     | 5       | 0    | 0.60 | 0.00%     |
++---------------------+-----------+--------------+-------+---------+------+------+-----------+
 
-Greys支持JavaScript脚本增强，允许像BTrace一样编写脚本来解决问题，可以在javascript脚本中进行if/for/switch/while等控制语句，不受限制，但相比BTrace而言拥有更多的限制范围。
++---------------------+-----------+--------------+-------+---------+------+------+-----------+
+| timestamp           | class     | method       | total | success | fail | rt   | fail-rate |
++---------------------+-----------+--------------+-------+---------+------+------+-----------+
+| 2015-06-16 22:28:46 | AgentTest | printAddress | 5     | 3       | 2    | 0.40 | 40.00%    |
++---------------------+-----------+--------------+-------+---------+------+------+-----------+
+| 2015-06-16 22:28:46 | AgentTest | print        | 5     | 5       | 0    | 0.60 | 0.00%     |
++---------------------+-----------+--------------+-------+---------+------+------+-----------+
+```
+
+## **groovy**
+
+Greys支持groovy脚本增强，允许像BTrace一样编写脚本来解决问题，可以在groovy脚本中进行if/for/switch/while等控制语句，不受限制，但相比BTrace而言拥有更多的限制范围。
 
 ### 限制内容
 
@@ -290,87 +325,130 @@ Greys支持JavaScript脚本增强，允许像BTrace一样编写脚本来解决�
 
 ### 参数说明
 
- * -f : 输入的是脚本的绝对路径，比如`/tmp/test.js`，不建议输入相对路径，比如`./test.js`
+ * 需要说明的是，第三个输入参数是脚本的绝对路径，比如`/tmp/test.js`，不建议输入相对路径，比如`./test.js`
  
-### 四个关键函数声明
+### 五个关键函数声明
 
+```java
+/**
+ * 增强脚本监听器
+ */
+interface ScriptListener {
+
+    /**
+     * 脚本创建
+     *
+     * @param output 输出器
+     */
+    void create(Output output);
+
+    /**
+     * 脚本销毁
+     *
+     * @param output 输出器
+     */
+    void destroy(Output output);
+
+    /**
+     * 方法执行前
+     *
+     * @param output 输出器
+     * @param advice 通知点
+     */
+    void before(Output output, Advice advice);
+
+    /**
+     * 方法正常返回
+     *
+     * @param output 输出器
+     * @param advice 通知点
+     */
+    void afterReturning(Output output, Advice advice);
+
+    /**
+     * 方法异常返回
+     *
+     * @param output 输出器
+     * @param advice 通知点
+     */
+    void afterThrowing(Output output, Advice advice);
+
+}
 ```
-function before(p,o);    // 每次方法调用之前
-function success(p,o);   // 每次方法调用成功之后
-function exception(p,o); // 每次方法调用抛出异常之后
-function finish(p,o);    // 每次方法调用完成（成功／失败均算完成）
+
+### 参数`Advice`说明
+
+`Advice`参数最主要是封装了通知节点的所有信息。参考[重要类结构](Getting-Start/重要类结构)中关于该节点的描述。
+
+### 参数`Output`说明
+
+`Output`参数只拥有三个方法，主要的工作还是输出对应的文本信息
+
+```java
+/**
+ * 输出器
+ */
+interface Output {
+
+    /**
+     * 输出字符串(不换行)
+     *
+     * @param string 待输出字符串
+     * @return this
+     */
+    Output print(String string);
+
+    /**
+     * 输出字符串(换行)
+     *
+     * @param string 待输出字符串
+     * @return this
+     */
+    Output println(String string);
+
+    /**
+     * 结束当前脚本
+     *
+     * @return this
+     */
+    Output finish();
+
+}
 ```
 
-### 参数`p`说明
-
-参考watch命令的p格式
-
-### 参数`o`说明
-
-参数o只拥有两个方法，主要的工作还是输出对应的文本信息
-
-```
-o.print(java.lang.String);
-o.println(java.lang.String);
-```
-
-## **profiler**
+## **trace**
 
 ### 命令解释
 
-命令能根据`rendering-class-pattern`/`rendering-method-pattern`所渲染的路径进行埋点，然后以`class-pattern`/`method-pattern`作为入口，渲染和统计整个调用链路上的所有性能开销和追踪调用链路。
+命令能主动搜索`class-pattern`／`method-pattern`所渲染的方法调用路径，渲染和统计整个调用链路上的所有性能开销和追踪调用链路。
 
 ### 参数说明
 
 命令有以下参数
 
- * `rendering-class-pattern`：渲染类名匹配表达式
- * `rendering-method-pattern`：渲染方法名匹配表达式
- * `class-pattern`：入口类名表达式匹配
- * `method-pattern`：入口方法名表达式匹配
- * `[c:]`：cost，只有整体消耗cost(ms)的方法调用才会被输出，默认值`0`
+ * `class-pattern`：类名表达式匹配
+ * `method-pattern`：方法名表达式匹配
 
 ### 注意事项
 
-profiler能方便的帮助你定位和发现因RT高而导致的性能问题缺陷，但其本身对所经历过的类路径进行了大量的埋点，会导致无谓的性能开销，所以在问题分析完之后，建议对被分析的机器进行一次重启，尽量避免对线上性能造成开销。
+`trace`能方便的帮助你定位和发现因RT高而导致的性能问题缺陷，但其每次只能跟踪一级方法的调用链路，目前暂时没有精力去解决往下几个层级的调用。如果真有需求可以Issues我。
 
 ### 使用例子
 
 ```
-ga?>profiler -c 5 *ibatis.* * *ibatis.*SqlMapClientImpl openSession
-rendering:   0%[                                                                                                    ]
-rendering:  10%[##########                                                                                          ]
-rendering:  20%[####################                                                                                ]
-rendering:  30%[##############################                                                                      ]
-rendering:  40%[########################################                                                            ]
-rendering:  50%[##################################################                                                  ]
-rendering:  60%[############################################################                                        ]
-rendering:  70%[######################################################################                              ]
-rendering:  80%[################################################################################                    ]
-rendering:  90%[##########################################################################################          ]
-rendering: 100%[####################################################################################################]
-
----------------------------------------------------------------
-done. probe:c-Cnt=255,m-Cnt=1852
-Press Ctrl+D to abort this job.
-
-Thread Info:HSFBizProcessor-6-thread-48
-0  - 
-`---0 [1,708ms] - com.ibatis.sqlmap.engine.impl.SqlMapClientImpl$openSession
-    `---0 [1,708ms, 100%] - com.ibatis.sqlmap.engine.impl.SqlMapClientImpl$openSession
-        +---0 [0ms] - com.ibatis.sqlmap.engine.impl.SqlMapClientImpl$getDelegate
-        +---0 [0ms] - com.ibatis.sqlmap.engine.impl.SqlMapExecutorDelegate$beginSessionScope
-        |   +---0 [0ms] - com.ibatis.sqlmap.engine.scope.SessionScope$getNextId
-        |   `---0 [0ms] - com.ibatis.sqlmap.engine.scope.SessionScope$<init>
-        +---1,708 [0ms] - com.ibatis.sqlmap.engine.scope.SessionScope$setSqlMapClient
-        +---1,708 [0ms] - com.ibatis.sqlmap.engine.scope.SessionScope$setSqlMapExecutor
-        +---1,708 [0ms] - com.ibatis.sqlmap.engine.scope.SessionScope$setSqlMapTxMgr
-        +---1,708 [0ms] - com.ibatis.sqlmap.engine.impl.SqlMapSessionImpl$<init>
-        `---1,708 [0ms] - com.ibatis.sqlmap.engine.impl.SqlMapSessionImpl$open
-            `---1,708 [0ms] - com.ibatis.sqlmap.engine.scope.SessionScope$setSqlMapTxMgr
+ga?>trace *Test printAddress
+Press Ctrl+D or Ctrl+X to abort.
+Affect(class-cnt:1 , method-cnt:1) cost in 48 ms.
+`---Tracing...
+    `---[10,1ms]AgentTest:printAddress()
+        +---[10,5ms]Address:getAddressId()
+        +---[10,3ms]java.lang.RuntimeException:<init>()
+        `---[10,1ms]throw:java.lang.RuntimeException()
 ```
 
-是不是很眼熟，没错，在JProfiler等收费软件中你曾经见识类似的功能，这里你将可以通过命令就能打印出指定调用路径。 友情提醒下，profiler在执行的过程中本身是会有一定的性能开销，在统计的报告中并未像jprofiler一样预先减去其自身的统计开销。所以这统计出来有些许的不准，渲染路径上调用的类、方法越多，性能偏差越大。但还是能让你看清一些事情的。
+- 是不是很眼熟，没错，在JProfiler等收费软件中你曾经见识类似的功能，这里你将可以通过命令就能打印出指定调用路径。 友情提醒下，`trace`在执行的过程中本身是会有一定的性能开销，在统计的报告中并未像jprofiler一样预先减去其自身的统计开销。所以这统计出来有些许的不准，渲染路径上调用的类、方法越多，性能偏差越大。但还是能让你看清一些事情的。
+
+- [10,1ms]的含义，`10`所代表的含义是：当前节点的整体耗时；`1`的含义是：当前节点在当前步骤的耗时；两者之间用逗号分割，单位为毫秒。
 
 ## **watch**
 
@@ -382,10 +460,10 @@ Thread Info:HSFBizProcessor-6-thread-48
 
 watch的参数比较多，主要是因为它能在4个不同的场景观察对象
 
- * `[b]`：在`before`环节观察
- * `[f]`：在`finish`环节观察
- * `[e]`：在`exception`环节观察
- * `[s]`：在`success`环节观察
+ * `[b]`：在**方法调用之前**观察
+ * `[e]`：在**方法抛出异常之后**环节观察
+ * `[s]`：在**方法正常返回之后**环节观察
+ * `[f]`：在**方法结束之后**(正常返回和异常返回)环节观察
  * `[S]`：参考`sc`命令的同名参数
  
 watch同是需要输入3个隐性参数
@@ -394,46 +472,31 @@ watch同是需要输入3个隐性参数
  * `method-pattern`：方法匹配表达式
  * `express`：观察表达式
  
-这里重点要说明的是观察表达式，观察表达式的构成主要由OGNL表达式组成，所以你可以这样写`params[0]+"$"+params[1]`，只要是一个合法的OGNL表达式，都能被正常支持。
+   这里重点要说明的是观察表达式，观察表达式的构成主要由groovy表达式组成，所以你可以这样写`'""+params[0]+"\$"+target'`，只要是一个合法的groovy表达式，都能被正常支持。
 
-观察的维度也比较多，主要体现在参数`p`的数据结构上
-
-```
-The structure of 'advice'
-    params[0..n] : the parameters of methods
-    returnObj    : the return object of methods
-    throwExp     : the throw exception of methods
-    target
-      \+- targetThis  : the object entity
-      \+- targetClassName : the object's class
-      \+- targetBehaviorName : the object's method class
-```
-
- * `params[0..n]`：入参列表，有几个参数就有`n-1`个值，如果方法没有参数，则为`null`
- * `returnObj`：返回值，这个值只有在`f`或`s`的参数下才有效，其他场景为`null`，在`f`场景下，若方法返回值为`void`或抛出异常，则为`null`；在`s`场景下，若方法返回值为`void`，则为`null`
- * `throwExp`：抛出异常，只有在`f`或`e`参数下有效，而且只有方法真正抛出异常情况下有值，其他情况下为`null`
- * `target.targetThis`：当前执行类的引用，同普通java中的`this`
- * `targetClassName`：当前执行类的类名称（含包路径）
- * `targetBehaviorName`：当前执行动作名称，动作，包含构造函数和普通方法。构造函数分普通构造函数`<init>`和静态构造函数`<cinit>`
+   观察的维度也比较多，主要体现在参数`advice`的数据结构上。`Advice`参数最主要是封装了通知节点的所有信息。参考[重要类结构](Getting-Start/重要类结构)中关于该节点的描述。
 
 ### 使用例子
 
 ```
-ga?>watch -b .*StringUtils isBlank params[0]
----------------------------------------------------------------
-done. probe:c-Cnt=18,m-Cnt=14
-Press Ctrl+D to abort this job.
-vsp
-setConsumerIp~S
-queryLogisticsOrderById~LLL
-null
-lcdb05
-null
-lcdb05
-abort it.
-ga?>
+ga?>watch -b *Test printAddress params[0]
+Press Ctrl+D or Ctrl+X to abort.
+Affect(class-cnt:1 , method-cnt:1) cost in 56 ms.
+Address@12468a38
 ```
 
+这里需要说明的一个参数叫`x`，这个参数决定了输出的结果的层级遍历输出对象，当加上这个参数之后，greys会将输出的对象按照指定层级进行剥开。
+
+```
+ga?>watch -b *Test printAddress params[0] -x 1
+Press Ctrl+D or Ctrl+X to abort.
+Affect(class-cnt:1 , method-cnt:1) cost in 43 ms.
+@Address[
+    addressId=@Integer[3082],
+    addressName=@String[ADDRESS],
+    avg=@Double[2.0],
+]
+```
 
 ## **tt**
 
@@ -444,24 +507,14 @@ ga?>
 ### 参数说明
 
  * `[t]`：记录下`class-pattern`.`method-pattern`所匹配到的方法调用
+ * `[p]`：对指定记录进行重放，一旦一个方法调用被tt记录下来之后，可以通过反复重放协助你更好的排查问题。
  * `[l]`：列出在时空隧道中的所有方法调用记录
  * `[d]`：删除指定的时间片段，需要配合`[i:]`参数适用
  * `[D]`：清空时空隧道
- * `[i:]`：指定调用记录，若单独使用时，则会输出指定时间片段内的方法调用信息。一般与`[d]`、`[w:]`命令共同使用
+ * `[i:]`：指定调用记录，若单独使用时，则会输出指定时间片段内的方法调用信息。一般与`[p]`、`[d]`、`[w:]`命令共同使用
  * `[w:]`：查看当前时间片段下的方法调用，其所承载的是一个ognl表达式，表达式的拼接内容同`watch`命令中的`p`参数
+ * `[s:]`：搜索当前记录下的时间片段，过滤出符合搜索要求的时间片段集合。使用groovy表达式
  * `[S]`：参考`sc`命令的同名参数
- 
-     ```
-The structure of 'advice'
-    params[0..n] : the parameters of methods
-    returnObj    : the return object of methods
-    throwExp     : the throw exception of methods
-    target
-       \+- targetThis  : the object entity
-       \+- targetClassName : the object's class
-       \+- targetBehaviorName : the object's class
-```
-
  * `class-pattern`：类匹配表达式
  * `method-pattern`：方法匹配表达式
 
@@ -475,74 +528,93 @@ The structure of 'advice'
  * 记录时间片段
  
 ```
-ga?>tt -t *StringUtils isBlank
-
----------------------------------------------------------------
-done. probe:c-Cnt=18,m-Cnt=14
-Press Ctrl+D to abort this job.
-+--------+--------------------+--------+--------+---------------+------------------------------+------------------------------+
-|   INDEX|           TIMESTAMP|  IS-RET|  IS-EXP|         OBJECT|                         CLASS|                        METHOD|
-+--------+--------------------+--------+--------+---------------+------------------------------+------------------------------+
-|2394    |2014-11-20 01:12:45 |true    |false   |NULL           |StringUtils                   |isBlank                       |
-|2395    |2014-11-20 01:12:45 |true    |false   |NULL           |StringUtils                   |isBlank                       |
-|2396    |2014-11-20 01:12:45 |true    |false   |NULL           |StringUtils                   |isBlank                       |
-|2397    |2014-11-20 01:12:45 |true    |false   |NULL           |StringUtils                   |isBlank                       |
-|2398    |2014-11-20 01:12:45 |true    |false   |NULL           |StringUtils                   |isBlank                       |
-|2399    |2014-11-20 01:12:45 |true    |false   |NULL           |StringUtils                   |isBlank                       |
-|2400    |2014-11-20 01:12:45 |true    |false   |NULL           |StringUtils                   |isBlank                       |
-abort it.
-ga?>
-
+ga?>tt -t *Test print*
+Press Ctrl+D or Ctrl+X to abort.
+Affect(class-cnt:1 , method-cnt:2) cost in 54 ms.
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|    INDEX |            TIMESTAMP |   IS-RET |   IS-EXP |          OBJECT |                          CLASS |                         METHOD |
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1000 |  2015-06-16 23:11:03 |     true |    false |      0x4206a205 |                      AgentTest |                          print |
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1001 |  2015-06-16 23:11:03 |     true |    false |      0x4206a205 |                      AgentTest |                   printAddress |
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1002 |  2015-06-16 23:11:04 |     true |    false |      0x4206a205 |                      AgentTest |                          print |
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1003 |  2015-06-16 23:11:04 |    false |     true |      0x4206a205 |                      AgentTest |                   printAddress |
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1004 |  2015-06-16 23:11:05 |     true |    false |      0x4206a205 |                      AgentTest |                          print |
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1005 |  2015-06-16 23:11:05 |     true |    false |      0x4206a205 |                      AgentTest |                   printAddress |
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1006 |  2015-06-16 23:11:06 |     true |    false |      0x4206a205 |                      AgentTest |                          print |
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1007 |  2015-06-16 23:11:06 |    false |     true |      0x4206a205 |                      AgentTest |                   printAddress |
 ```
  
  * 查看某个时间片段下的方法调用信息
  
 ```
-ga?>tt -i 2395
-+--------------------+--------------------------------------------------+
-|             INDEX: |2395                                              |
-|        GMT-CREATE: |2014-11-20 01:12:45                               |
-|         IS-RETURN: |true                                              |
-|      IS-EXCEPTION: |false                                             |
-|            OBJECT: |NULL                                              |
-|             CLASS: |org.apache.commons.lang.StringUtils               |
-|            METHOD: |isBlank                                           |
-+--------------------+--------------------------------------------------+
+ga?>tt -i 1003
++-----------------+------------------------------------------------------------------------------------------------------+
+|           INDEX | 1003                                                                                                 |
++-----------------+------------------------------------------------------------------------------------------------------+
+|      GMT-CREATE | 2015-06-16 23:11:04                                                                                  |
++-----------------+------------------------------------------------------------------------------------------------------+
+|          OBJECT | 0x4206a205                                                                                           |
++-----------------+------------------------------------------------------------------------------------------------------+
+|           CLASS | AgentTest                                                                                            |
++-----------------+------------------------------------------------------------------------------------------------------+
+|          METHOD | printAddress                                                                                         |
++-----------------+------------------------------------------------------------------------------------------------------+
+|       IS-RETURN | false                                                                                                |
++-----------------+------------------------------------------------------------------------------------------------------+
+|    IS-EXCEPTION | true                                                                                                 |
++-----------------+------------------------------------------------------------------------------------------------------+
+|   PARAMETERS[0] | Address@3b16cdd6                                                                                     |
++-----------------+------------------------------------------------------------------------------------------------------+
+| THROW-EXCEPTION | java.lang.RuntimeException: test                                                                     |
+|                 |     at AgentTest.printAddress(AgentTest.java:80)                                                     |
+|                 |     at AgentTest.<init>(AgentTest.java:66)                                                           |
+|                 |     at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)                         |
+|                 |     at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62)  |
+|                 |     at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.j |
+|                 | ava:45)                                                                                              |
+|                 |     at java.lang.reflect.Constructor.newInstance(Constructor.java:408)                               |
+|                 |     at java.lang.Class.newInstance(Class.java:438)                                                   |
+|                 |     at AgentTest.main(AgentTest.java:112)                                                            |
++-----------------+------------------------------------------------------------------------------------------------------+
+Affect(row-cnt:1) cost in 6 ms.
 
-PARAMETERS[0]:
-setConsumerIp~S
-
-RETURN-OBJ:
-false
-
-
-ga?>
 ```
 
  * 列出时间隧道中所有的时间片段
 
 ```
 ga?>tt -l
-+--------+--------------------+--------+--------+---------------+------------------------------+------------------------------+
-|   INDEX|           TIMESTAMP|  IS-RET|  IS-EXP|         OBJECT|                         CLASS|                        METHOD|
-+--------+--------------------+--------+--------+---------------+------------------------------+------------------------------+
-|2401    |2014-11-20 01:14:05 |true    |false   |NULL           |StringUtils                   |isBlank                       |
-|2402    |2014-11-20 01:14:05 |true    |false   |NULL           |StringUtils                   |isBlank                       |
-|2403    |2014-11-20 01:14:05 |true    |false   |NULL           |StringUtils                   |isBlank                       |
-|2404    |2014-11-20 01:14:10 |true    |false   |NULL           |StringUtils                   |isBlank                       |
-|2405    |2014-11-20 01:14:10 |true    |false   |NULL           |StringUtils                   |isBlank                       |
-|2406    |2014-11-20 01:14:10 |true    |false   |NULL           |StringUtils                   |isBlank                       |
-|2407    |2014-11-20 01:14:10 |true    |false   |NULL           |StringUtils                   |isBlank                       |
-|2408    |2014-11-20 01:14:10 |true    |false   |NULL           |StringUtils                   |isBlank                       |
-|2409    |2014-11-20 01:14:10 |true    |false   |NULL           |StringUtils                   |isBlank                       |
-|2410    |2014-11-20 01:14:10 |true    |false   |NULL           |StringUtils                   |isBlank                       |
-+--------+--------------------+--------+--------+---------------+------------------------------+------------------------------+
-
-ga?>
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|    INDEX |            TIMESTAMP |   IS-RET |   IS-EXP |          OBJECT |                          CLASS |                         METHOD |
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1000 |  2015-06-16 23:11:03 |     true |    false |      0x4206a205 |                      AgentTest |                          print |
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1001 |  2015-06-16 23:11:03 |     true |    false |      0x4206a205 |                      AgentTest |                   printAddress |
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1002 |  2015-06-16 23:11:04 |     true |    false |      0x4206a205 |                      AgentTest |                          print |
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1003 |  2015-06-16 23:11:04 |    false |     true |      0x4206a205 |                      AgentTest |                   printAddress |
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1004 |  2015-06-16 23:11:05 |     true |    false |      0x4206a205 |                      AgentTest |                          print |
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1005 |  2015-06-16 23:11:05 |     true |    false |      0x4206a205 |                      AgentTest |                   printAddress |
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1006 |  2015-06-16 23:11:06 |     true |    false |      0x4206a205 |                      AgentTest |                          print |
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1007 |  2015-06-16 23:11:06 |    false |     true |      0x4206a205 |                      AgentTest |                   printAddress |
++----------+----------------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+Affect(row-cnt:8) cost in 6 ms.
 ``` 
  
 
-## **jstack**
+## **stack**
 
 ### 命令解释
 
@@ -557,26 +629,138 @@ ga?>
 ### 使用例子
 
 ```
-ga?>jstack *StringUtils isBlank
+ga?>stack *Test printAddress
+Press Ctrl+D or Ctrl+X to abort.
+Affect(class-cnt:1 , method-cnt:1) cost in 51 ms.
+Thread Info:main
+    at com.github.ompc.greys.advisor.AdviceWeaver.methodOnBegin(AdviceWeaver.java:112)
+    at sun.reflect.GeneratedMethodAccessor1.invoke(null:-1)
+    at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    at java.lang.reflect.Method.invoke(Method.java:483)
+    at AgentTest.printAddress(AgentTest.java:-1)
+    at AgentTest.<init>(AgentTest.java:66)
+    at sun.reflect.NativeConstructorAccessorImpl.newInstance0(NativeConstructorAccessorImpl.java:-2)
+    at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62)
+    at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+    at java.lang.reflect.Constructor.newInstance(Constructor.java:408)
+    at java.lang.Class.newInstance(Class.java:438)
+    at AgentTest.main(AgentTest.java:112)
+```
 
----------------------------------------------------------------
-done. probe:c-Cnt=18,m-Cnt=14
-Press Ctrl+D to abort this job.
-Thread Info:HSFBizProcessor-6-thread-49
-    at com.taobao.common.sentinel.hsf.util.common.StringUtils.isBlank(StringUtils.java:-1)
-    at com.taobao.common.sentinel.hsf.manager.HsfSphManager.verify(HsfSphManager.java:244)
-    at com.taobao.common.sentinel.hsf.manager.HsfSphManager.verifybySentinel(HsfSphManager.java:124)
-    at com.taobao.hsf.remoting.provider.ProviderProcessor.handleRequest0(ProviderProcessor.java:426)
-    at com.taobao.hsf.remoting.provider.ProviderProcessor.handleRequest(ProviderProcessor.java:218)
-    at com.taobao.hsf.remoting.server.RPCServerHandler.handleRequest(RPCServerHandler.java:42)
-    at com.taobao.hsf.remoting.server.RPCServerHandler.handleRequest(RPCServerHandler.java:20)
-    at com.taobao.hsf.remoting.netty.server.NettyServerHandler$HandlerRunnable.run(NettyServerHandler.java:131)
-    at java.util.concurrent.ThreadPoolExecutor$Worker.runTask(ThreadPoolExecutor.java:886)
-    at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:908)
-    at java.lang.Thread.run(Thread.java:662)
+## **jvm**
 
-abort it.
-ga?>
+查看当前JVM的信息，无参数。
+
+```
+ga?>jvm
++--------------------+-----------------------------------------------------------------------------------------------------+
+|           CATEGORY | INFO                                                                                                |
++--------------------+-----------------------------------------------------------------------------------------------------+
+|            RUNTIME |              MACHINE-NAME : 25428@vlinux-air.local                                                  |
+|                    |            JVM-START-TIME : 2015-06-16 22:12:20                                                     |
+|                    |   MANAGEMENT-SPEC-VERSION : 1.2                                                                     |
+|                    |                 SPEC-NAME : Java Virtual Machine Specification                                      |
+|                    |               SPEC-VENDOR : Oracle Corporation                                                      |
+|                    |              SPEC-VERSION : 1.8                                                                     |
+|                    |                   VM-NAME : Java HotSpot(TM) 64-Bit Server VM                                       |
+|                    |                 VM-VENDOR : Oracle Corporation                                                      |
+|                    |                VM-VERSION : 25.25-b02                                                               |
+|                    |           INPUT-ARGUMENTS : []                                                                      |
+|                    |                CLASS-PATH : .                                                                       |
+|                    |           BOOT-CLASS-PATH : /Library/Java/JavaVirtualMachines/jdk1.8.0_25.jdk/Contents/Home/jre/li  |
+|                    |                             b/resources.jar:/Library/Java/JavaVirtualMachines/jdk1.8.0_25.jdk/Conte |
+|                    |                             nts/Home/jre/lib/rt.jar:/Library/Java/JavaVirtualMachines/jdk1.8.0_25.j |
+|                    |                             dk/Contents/Home/jre/lib/sunrsasign.jar:/Library/Java/JavaVirtualMachin |
+|                    |                             es/jdk1.8.0_25.jdk/Contents/Home/jre/lib/jsse.jar:/Library/Java/JavaVir |
+|                    |                             tualMachines/jdk1.8.0_25.jdk/Contents/Home/jre/lib/jce.jar:/Library/Jav |
+|                    |                             a/JavaVirtualMachines/jdk1.8.0_25.jdk/Contents/Home/jre/lib/charsets.ja |
+|                    |                             r:/Library/Java/JavaVirtualMachines/jdk1.8.0_25.jdk/Contents/Home/jre/l |
+|                    |                             ib/jfr.jar:/Library/Java/JavaVirtualMachines/jdk1.8.0_25.jdk/Contents/H |
+|                    |                             ome/jre/classes                                                         |
+|                    |              LIBRARY-PATH : /Users/vlinux/Library/Java/Extensions:/Library/Java/Extensions:/Networ  |
+|                    |                             k/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java |
+|                    |                             :.                                                                      |
++--------------------+-----------------------------------------------------------------------------------------------------+
+|      CLASS-LOADING |        LOADED-CLASS-COUNT : 3045                                                                    |
+|                    |  TOTAL-LOADED-CLASS-COUNT : 3045                                                                    |
+|                    |      UNLOADED-CLASS-COUNT : 0                                                                       |
+|                    |                IS-VERBOSE : false                                                                   |
++--------------------+-----------------------------------------------------------------------------------------------------+
+|        COMPILATION |                      NAME : HotSpot 64-Bit Tiered Compilers                                         |
+|                    |        TOTAL-COMPILE-TIME : 8903(ms)                                                                |
++--------------------+-----------------------------------------------------------------------------------------------------+
+| GARBAGE-COLLECTORS |               PS Scavenge : 4/40(ms)                                                                |
+|                    |              [count/time]                                                                           |
+|                    |              PS MarkSweep : 0/0(ms)                                                                 |
+|                    |              [count/time]                                                                           |
++--------------------+-----------------------------------------------------------------------------------------------------+
+|    MEMORY-MANAGERS |          CodeCacheManager : Code Cache                                                              |
+|                    |         Metaspace Manager : Metaspace                                                               |
+|                    |                             Compressed Class Space                                                  |
+|                    |               PS Scavenge : PS Eden Space                                                           |
+|                    |                             PS Survivor Space                                                       |
+|                    |              PS MarkSweep : PS Eden Space                                                           |
+|                    |                             PS Survivor Space                                                       |
+|                    |                             PS Old Gen                                                              |
++--------------------+-----------------------------------------------------------------------------------------------------+
+|             MEMORY |         HEAP-MEMORY-USAGE : 163053568/134217728/1908932608/54796080                                 |
+|                    | [committed/init/max/used]                                                                           |
+|                    |      NO-HEAP-MEMORY-USAGE : 32571392/2555904/-1/31757608                                            |
+|                    | [committed/init/max/used]                                                                           |
+|                    |    PENDING-FINALIZE-COUNT : 0                                                                       |
++--------------------+-----------------------------------------------------------------------------------------------------+
+|   OPERATING-SYSTEM |                        OS : Mac OS X                                                                |
+|                    |                      ARCH : x86_64                                                                  |
+|                    |          PROCESSORS-COUNT : 4                                                                       |
+|                    |              LOAD-AVERAGE : 2.50634765625                                                           |
+|                    |                   VERSION : 10.10.3                                                                 |
++--------------------+-----------------------------------------------------------------------------------------------------+
+|             THREAD |                     COUNT : 8                                                                       |
+|                    |              DAEMON-COUNT : 7                                                                       |
+|                    |                LIVE-COUNT : 9                                                                       |
+|                    |             STARTED-COUNT : 19                                                                      |
++--------------------+-----------------------------------------------------------------------------------------------------+
+Affect cost in 22 ms.
+```
+
+## **session**
+
+会话命令是在1.6版本之后新增，整个命令的定位是维护好会话级的参数。目前可修改的就一个字符集。
+
+### 参数说明
+
+ * `[c]`：会话指定字符集
+
+### 使用例子
+
+- 直接查看会话信息
+
+  ```
+ga?>session
++------------+------------------+
+|   JAVA_PID | 25428            |
++------------+------------------+
+| SESSION_ID | 4                |
++------------+------------------+
+|   DURATION | 300000           |
++------------+------------------+
+|    CHARSET | UTF-8            |
++------------+------------------+
+|     PROMPT | ga?>             |
++------------+------------------+
+|       FROM | /127.0.0.1:59910 |
++------------+------------------+
+|         TO | /127.0.0.1:3658  |
++------------+------------------+
+Affect(row-cnt:1) cost in 1 ms.
+```
+
+- 修改字符集
+
+  ```
+ga?>session -c GBK
+change charset before[UTF-8] -> new[GBK]
+Affect(row-cnt:1) cost in 26 ms.
 ```
 
 ## **shutdown**
