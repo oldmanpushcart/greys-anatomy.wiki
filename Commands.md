@@ -313,109 +313,6 @@ Affect(class-cnt:1 , method-cnt:2) cost in 67 ms.
 | 2015-06-16 22:28:46 | AgentTest | print        | 5     | 5       | 0    | 0.60 | 0.00%     |
 +---------------------+-----------+--------------+-------+---------+------+------+-----------+
 ```
-
-## **groovy**
-
-Greys支持groovy脚本增强，允许像BTrace一样编写脚本来解决问题，可以在groovy脚本中进行if/for/switch/while等控制语句，不受限制，但相比BTrace而言拥有更多的限制范围。
-
-### 限制内容
-
- 1. 禁止改变原有逻辑，与watch等命令一样，重点保证的是监听和观察。
- 1. 只允许在方法的before/success/exception/finish四个环节进行监听。
-
-### 参数说明
-
- * 需要说明的是，第三个输入参数是脚本的绝对路径，比如`/tmp/test.js`，不建议输入相对路径，比如`./test.js`
- 
-### 五个关键函数声明
-
-```java
-/**
- * 增强脚本监听器
- */
-interface ScriptListener {
-
-    /**
-     * 脚本创建
-     *
-     * @param output 输出器
-     */
-    void create(Output output);
-
-    /**
-     * 脚本销毁
-     *
-     * @param output 输出器
-     */
-    void destroy(Output output);
-
-    /**
-     * 方法执行前
-     *
-     * @param output 输出器
-     * @param advice 通知点
-     */
-    void before(Output output, Advice advice);
-
-    /**
-     * 方法正常返回
-     *
-     * @param output 输出器
-     * @param advice 通知点
-     */
-    void afterReturning(Output output, Advice advice);
-
-    /**
-     * 方法异常返回
-     *
-     * @param output 输出器
-     * @param advice 通知点
-     */
-    void afterThrowing(Output output, Advice advice);
-
-}
-```
-
-### 参数`Advice`说明
-
-`Advice`参数最主要是封装了通知节点的所有信息。参考[重要类结构](Getting-Start/#重要类结构)中关于该节点的描述。
-
-### 参数`Output`说明
-
-`Output`参数只拥有三个方法，主要的工作还是输出对应的文本信息
-
-```java
-/**
- * 输出器
- */
-interface Output {
-
-    /**
-     * 输出字符串(不换行)
-     *
-     * @param string 待输出字符串
-     * @return this
-     */
-    Output print(String string);
-
-    /**
-     * 输出字符串(换行)
-     *
-     * @param string 待输出字符串
-     * @return this
-     */
-    Output println(String string);
-
-    /**
-     * 结束当前脚本
-     *
-     * @return this
-     */
-    Output finish();
-
-}
-```
-
 ## **trace**
 
 ### 命令解释
@@ -454,7 +351,7 @@ Affect(class-cnt:1 , method-cnt:1) cost in 48 ms.
 
 ### 命令解释
 
-`watch`命令能方便的让你观察到指定方法的调用情况。能观察到的范围为：`返回值`、`抛出异常`、`入参`，通过编写javascript表达式进行对应变量的查看。
+`watch`命令能方便的让你观察到指定方法的调用情况。能观察到的范围为：`返回值`、`抛出异常`、`入参`，通过编写groovy表达式进行对应变量的查看。
 
 ### 参数说明
 
@@ -645,6 +542,108 @@ Thread Info:main
     at java.lang.reflect.Constructor.newInstance(Constructor.java:408)
     at java.lang.Class.newInstance(Class.java:438)
     at AgentTest.main(AgentTest.java:112)
+```
+
+## **groovy**
+
+Greys支持groovy脚本增强，允许像BTrace一样编写脚本来解决问题，可以在groovy脚本中进行if/for/switch/while等控制语句，不受限制，但相比BTrace而言拥有更多的限制范围。
+
+### 限制内容
+
+ 1. 禁止改变原有逻辑，与watch等命令一样，重点保证的是监听和观察。
+ 1. 只允许在方法的before/success/exception/finish四个环节进行监听。
+
+### 参数说明
+
+ * 需要说明的是，第三个输入参数是脚本的绝对路径，比如`/tmp/test.js`，不建议输入相对路径，比如`./test.js`
+ 
+### 五个关键函数声明
+
+```java
+/**
+ * 增强脚本监听器
+ */
+interface ScriptListener {
+
+    /**
+     * 脚本创建
+     *
+     * @param output 输出器
+     */
+    void create(Output output);
+
+    /**
+     * 脚本销毁
+     *
+     * @param output 输出器
+     */
+    void destroy(Output output);
+
+    /**
+     * 方法执行前
+     *
+     * @param output 输出器
+     * @param advice 通知点
+     */
+    void before(Output output, Advice advice);
+
+    /**
+     * 方法正常返回
+     *
+     * @param output 输出器
+     * @param advice 通知点
+     */
+    void afterReturning(Output output, Advice advice);
+
+    /**
+     * 方法异常返回
+     *
+     * @param output 输出器
+     * @param advice 通知点
+     */
+    void afterThrowing(Output output, Advice advice);
+
+}
+```
+
+### 参数`Advice`说明
+
+`Advice`参数最主要是封装了通知节点的所有信息。参考[重要类结构](Getting-Start/#重要类结构)中关于该节点的描述。
+
+### 参数`Output`说明
+
+`Output`参数只拥有三个方法，主要的工作还是输出对应的文本信息
+
+```java
+/**
+ * 输出器
+ */
+interface Output {
+
+    /**
+     * 输出字符串(不换行)
+     *
+     * @param string 待输出字符串
+     * @return this
+     */
+    Output print(String string);
+
+    /**
+     * 输出字符串(换行)
+     *
+     * @param string 待输出字符串
+     * @return this
+     */
+    Output println(String string);
+
+    /**
+     * 结束当前脚本
+     *
+     * @return this
+     */
+    Output finish();
+
+}
 ```
 
 ## **jvm**
