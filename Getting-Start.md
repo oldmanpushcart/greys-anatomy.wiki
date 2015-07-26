@@ -60,7 +60,7 @@ Greys是一个C/S架构的程序，所以当Client访问到Server时，Server会
 |[monitor](Commands#monitor)|待补充|方法执行监控|
 |[trace](Commands#trace)|待补充|渲染方法内部调用路径，并输出方法路径上的每个节点上耗时|
 |[watch](Commands#watch)|待补充|方法执行数据观测|
-|[tt](Commands#tt)|[详细用法](#about-tt)|方法执行数据的时空隧道，记录下指定方法每次调用的入参和返回信息，并能对这些不同的时间下调用进行观测|
+|[tt](Commands#tt)|[详细用法](TimeTunnel)|方法执行数据的时空隧道，记录下指定方法每次调用的入参和返回信息，并能对这些不同的时间下调用进行观测|
 |[stack](Commands#stack)|待补充|输出当前方法被调用的调用路径|
 |[version](Commands#version)|待补充|输出当前目标Java进程所加载的Greys版本号|
 |[quit](Commands#quit)|待补充|退出greys客户端|
