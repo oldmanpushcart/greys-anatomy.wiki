@@ -52,21 +52,21 @@ Greys是一个C/S架构的程序，所以当Client访问到Server时，Server会
 
 ## 重要命令
 
-|命令|详细介绍|说明|
-|--:|:--:|:--|
-|[help](Commands#help)|待补充|查看命令的帮助文档，每个命令和参数都有很详细的说明|
-|[sc](Commands#sc)|待补充|查看JVM已加载的类信息|
-|[sm](Commands#sm)|待补充|查看已加载的方法信息|
-|[monitor](Commands#monitor)|待补充|方法执行监控|
-|[trace](Commands#trace)|待补充|渲染方法内部调用路径，并输出方法路径上的每个节点上耗时|
-|[watch](Commands#watch)|待补充|方法执行数据观测|
-|[tt](Commands#tt)|[详细用法](TimeTunnel)|方法执行数据的时空隧道，记录下指定方法每次调用的入参和返回信息，并能对这些不同的时间下调用进行观测|
-|[stack](Commands#stack)|待补充|输出当前方法被调用的调用路径|
-|[version](Commands#version)|待补充|输出当前目标Java进程所加载的Greys版本号|
-|[quit](Commands#quit)|待补充|退出greys客户端|
-|[shutdown](Commands#shutdown)|待补充|关闭greys服务端|
-|[reset](Commands#reset)|待补充|重置增强类，将被greys增强过的类全部还原|
-|[jvm](Commands#jvm)|待补充|查看当前JVM的信息|
+|命令|说明|
+|--:|:--|
+|[help](Commands#help)|查看命令的帮助文档，每个命令和参数都有很详细的说明|
+|[sc](Commands#sc)|查看JVM已加载的类信息|
+|[sm](Commands#sm)|查看已加载的方法信息|
+|[monitor](Commands#monitor)|方法执行监控|
+|[trace](Commands#trace)|渲染方法内部调用路径，并输出方法路径上的每个节点上耗时|
+|[watch](Commands#watch)|方法执行数据观测|
+|[tt](Commands#tt)<br/>[详细用法](TimeTunnel)|方法执行数据的时空隧道，记录下指定方法每次调用的入参和返回信息，并能对这些不同的时间下调用进行观测|
+|[stack](Commands#stack)|输出当前方法被调用的调用路径|
+|[version](Commands#version)|输出当前目标Java进程所加载的Greys版本号|
+|[quit](Commands#quit)|退出greys客户端|
+|[shutdown](Commands#shutdown)|关闭greys服务端|
+|[reset](Commands#reset)|重置增强类，将被greys增强过的类全部还原|
+|[jvm](Commands#jvm)|查看当前JVM的信息|
 
 ## 重要类结构
 
