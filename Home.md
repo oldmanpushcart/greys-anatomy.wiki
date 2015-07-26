@@ -54,7 +54,7 @@ Greys是一个java进程执行过程中的异常诊断工具。 在不中断程�
 
 * 查看方法调用堆栈
 
-## **软件特点**
+## 软件特点
 
 * 纯Java实现的开源项目
 
@@ -72,12 +72,17 @@ Greys是一个java进程执行过程中的异常诊断工具。 在不中断程�
 
 * 多人并行协作
 
-  基于C/S架构的任务模式甚至能让多人同时远程到同一进程上执行不同的指令、脚本，非常适合团队一起进行线上问题排查与跟踪。Greys采用纯Java编写并留有良好的扩展，如果你有需求，只要你会Java，就可以为你自己编写想要的功能。 Greys最有利的武器是他的ONGL表达式，能让你在感受到HouseMD集成功能便利的同时，也能发挥出自定义Btrace脚本的灵活。
+  基于C/S架构的任务模式甚至能让多人同时远程到同一进程上执行不同的指令、脚本，非常适合团队一起进行线上问题排查与跟踪。Greys采用纯Java编写并留有良好的扩展，如果你有需求，只要你会Java，就可以为你自己编写想要的功能。 Greys最有利的武器是他的Groovy表达式，能让你在感受到HouseMD集成功能便利的同时，也能发挥出自定义Btrace脚本的灵活。
 
   ![多人协作](https://raw.githubusercontent.com/oldmanpushcart/images/master/greys/greys-many-people-work-together.png)
 
     1. 应用管理员拥有JVM进程权限，由他来首先在目标JVM上启动Greys
     2. 技术专家A和B平时没有对应机器的权限，但只要网络能访问，他们可以通过指定ip:port直接访问目标机器的JVM进程，仿佛在本地一般
 
-  
-  I
+## 相关文档
+
+* [关于软件](https://github.com/oldmanpushcart/greys-anatomy/wiki)
+* [程序安装](https://github.com/oldmanpushcart/greys-anatomy/wiki/installing)
+* [入门说明](https://github.com/oldmanpushcart/greys-anatomy/wiki/Getting-Start)
+* [常见问题](https://github.com/oldmanpushcart/greys-anatomy/wiki/FAQ)
+* [更新记事](https://github.com/oldmanpushcart/greys-anatomy/wiki/Chronicle)
