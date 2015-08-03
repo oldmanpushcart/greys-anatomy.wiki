@@ -16,43 +16,48 @@
 * [李夏驰](http://www.weibo.com/vlinux)
 * [姜小逸又胖了](http://weibo.com/chengtd)
 
-## 相关文档
+## 程序安装
 
-* [关于软件](https://github.com/oldmanpushcart/greys-anatomy/wiki)
-* [程序安装](https://github.com/oldmanpushcart/greys-anatomy/wiki/installing)
-* [入门说明](https://github.com/oldmanpushcart/greys-anatomy/wiki/Getting-Start)
-* [常见问题](https://github.com/oldmanpushcart/greys-anatomy/wiki/FAQ)
-* [更新记事](https://github.com/oldmanpushcart/greys-anatomy/wiki/Chronicle)
+- 命令行安装（推荐）
 
-## 程序安装：
+  > 请复制以下内容，并粘贴到命令行中。
 
-- SH
+  ```shell
+curl -sLk http://ompc.oss.aliyuncs.com/greys/install.sh|sh
+```
+  
+- 手动下载安装
 
-  ```
-  curl -sLk http://ompc.oss.aliyuncs.com/greys/install.sh|sh
-  ```
+  1. [下载地址](http://ompc.oss.aliyuncs.com/greys/greys.zip)
+
+  1. 执行命令
+
+     ```shell
+unzip greys.zip
+chmod +x greys/greys.sh
+```
 
 ## 版本号说明
 
 `主版本`.`大版本`.`小版本`.`漏洞修复`
 
-### 主版本
+- 主版本
 
   这个版本更新说明程序架构体系进行了重大升级，比如之前的0.1版升级到1.0版本，整个软件的架构从单机版升级到了SOCKET多机版。并将Greys的性质进行的确定：Java版的HouseMD，但要比前辈们更强。
 
-### 大版本
+- 大版本
 
   程序的架构设计进行重大改造，但不影响用户对这款软件的定位。
 
-### 小版本
+- 小版本
 
   增加新的命令和功能
 
-### 漏洞修复
+- 漏洞修复
 
   对现有版本进行漏洞修复和增强
 
-### 版本升级说明  
+## 版本升级说明  
 
 - `主版本`、`大版本`、之间不做任何向下兼容的承诺，即`0.1`版本的Client不保证一定能正常访问`1.0`版本的Server。
 
@@ -218,7 +223,7 @@ tt -t *Test print params[0]\!=null
 tt -t *Test print params[0]!=null
 ```
   
-### 表达式核心变量
+### <span id="advice-class">表达式核心变量</span>
 
 从`1.6.0.6`版本开始，`trace`、`stack`、`tt`、`watch`命令都增加了匹配表达式支持，无论是匹配表达式也好、观察表达式也罢，他们核心判断变量都是围绕着一个greys中的通用通知对象`Advice`进行。
 
@@ -317,27 +322,26 @@ ga?>
 |命令|说明|
 |--:|:--|
 |[help](#command-help)|查看命令的帮助文档，每个命令和参数都有很详细的说明|
-|sc|查看JVM已加载的类信息|
-|sm|查看已加载的方法信息|
-|monitor|方法执行监控|
-|trace|渲染方法内部调用路径，并输出方法路径上的每个节点上耗时|
-|watch|方法执行数据观测|
-|tt|方法执行数据的时空隧道，记录下指定方法每次调用的入参和返回信息，并能对这些不同的时间下调用进行观测|
-|stack|输出当前方法被调用的调用路径|
-|version|输出当前目标Java进程所加载的Greys版本号|
-|quit|退出greys客户端|
-|shutdown|关闭greys服务端|
-|reset|重置增强类，将被greys增强过的类全部还原|
-|jvm|查看当前JVM的信息|
-|options|隐藏命令，控制greys的核心开关|
+|[sc](#command-sc)|查看JVM已加载的类信息|
+|[sm](#command-sm)|查看已加载的方法信息|
+|[monitor](#command-monitor)|方法执行监控|
+|[trace](#command-trace)|渲染方法内部调用路径，并输出方法路径上的每个节点上耗时|
+|[watch](#command-watch)|方法执行数据观测|
+|[tt](#command-tt)|方法执行数据的时空隧道，记录下指定方法每次调用的入参和返回信息，并能对这些不同的时间下调用进行观测|
+|[watch](#command-stack)|输出当前方法被调用的调用路径|
+|[version](#command-version)|输出当前目标Java进程所加载的Greys版本号|
+|[quit](#command-quit)|退出greys客户端|
+|[shutdown](#command-shutdown)|关闭greys服务端|
+|[reset](#command-reset)|重置增强类，将被greys增强过的类全部还原|
+|[jvm](#command-jvm)|查看当前JVM的信息|
+|[options](#command-options)|隐藏命令，控制greys的核心开关|
 
-## 详细命令说明
 
-### <span id="command-help">help命令</span>
+## <span id="command-help">help命令</span>
 
 `help`命令会是你第一个在Greys中使用的命令，也会是今后使用最频繁的命令之一，当你在使用的过程中有任何不熟悉的疑问，请直接`help`吧～
 
-#### 查看命令清单
+### 查看命令清单
 
 进入Greys的欢迎界面后，所有命令都可以通过`help`获取帮助。此时你直接输入一个help，Greys则会返回所有命令的大概用途介绍。
 
@@ -380,7 +384,7 @@ ga?>
 
 > *嗯，囋囋，我知道我的英文翻译很烂，就不用吐槽了。期望能有人能帮我重新打理英文的帮助界面和wiki，小生感激不尽！*
 
-#### 查看命令详细帮助
+### 查看命令详细帮助
 
 help命令同时也支持对其他命令的一个解释说明，比如我们键入`help watch`，greys将会返回`watch`命令的所有参数解释、用法介绍等详细信息。
 
@@ -435,7 +439,7 @@ Affect(row-cnt:1) cost in 27 ms.
 ga?>
 ```
 
-#### 帮助信息组成
+### 帮助信息组成
 
 帮助文档分成**Useage**、**Options**、**Example**三个区域，分别是**用途说明**、**参数列表**、**实际例子**
 
@@ -454,7 +458,7 @@ ga?>help session
 Affect(row-cnt:1) cost in 6 ms.
 ga?>
 ```
-#### 参数选项说明
+### 参数选项说明
 
 * `[]`中的参数为选填项，比如`[d]`，意思是该命令可接受一个名称为d的选填参数，且不用参数值。
 
@@ -462,36 +466,813 @@ ga?>
 
 * `class-pattern`／`method-pattern`，这两个参数为隐性参数，即在输入的时候不需要特意声明参数。`class-pattern`为`类路径.类名称`的表达式匹配，`method-pattern`则为方法名的表达式匹配。
 
-### <span id="command-sc">sc命令</span>
+## <span id="command-sc">sc命令</span>
 
-“Search-Class”的简写，这个命令能搜索出所有已经加载到JVM中的Class信息，这个命令有两个参数`[S]`和`[d]`，
+“Search-Class”的简写，这个命令能搜索出所有已经加载到JVM中的Class信息，这个命令有三个参数`[S]`、`[d]`和`[f]`，
 
- * `-S` : 如果当前被搜索中的类是接口、普通类等，sc命令会将其下所有的子类全部搜素出来。
- * `-d` : 输出当前类的详细信息，详细的信息会包括这个类所加载的原始文件来源、类的声明、加载的ClassLoader等详细信息，如果一个类被多个ClassLoader所加载，则会出现多次。
+### 参数说明
+
+|参数名称|参数说明|
+|---:|:---|
+|*class-pattern*|类名表达式匹配|
+|*method-pattern*|方法名表达式匹配|
+|[S]|匹配上其下所有的子类|
+|[d]|输出当前类的详细信息，包括这个类所加载的原始文件来源、类的声明、加载的e2ClassLoader等详细信息。<br/>如果一个类被多个ClassLoader所加载，则会出现多次|
+|[f]|输出当前类的成员变量信息|
+
+### 使用参考
+
+```
+ga?>sc -df Address
++------------------+---------------------------------------------------------------+
+|       class-info | Address                                                       |
++------------------+---------------------------------------------------------------+
+|      code-source | /Users/vlinux/temp/                                           |
++------------------+---------------------------------------------------------------+
+|             name | Address                                                       |
++------------------+---------------------------------------------------------------+
+|      isInterface | false                                                         |
++------------------+---------------------------------------------------------------+
+|     isAnnotation | false                                                         |
++------------------+---------------------------------------------------------------+
+|           isEnum | false                                                         |
++------------------+---------------------------------------------------------------+
+| isAnonymousClass | false                                                         |
++------------------+---------------------------------------------------------------+
+|          isArray | false                                                         |
++------------------+---------------------------------------------------------------+
+|     isLocalClass | false                                                         |
++------------------+---------------------------------------------------------------+
+|    isMemberClass | false                                                         |
++------------------+---------------------------------------------------------------+
+|      isPrimitive | false                                                         |
++------------------+---------------------------------------------------------------+
+|      isSynthetic | false                                                         |
++------------------+---------------------------------------------------------------+
+|      simple-name | Address                                                       |
++------------------+---------------------------------------------------------------+
+|         modifier |                                                               |
++------------------+---------------------------------------------------------------+
+|       annotation |                                                               |
++------------------+---------------------------------------------------------------+
+|       interfaces |                                                               |
++------------------+---------------------------------------------------------------+
+|      super-class | java.lang.Object                                              |
++------------------+---------------------------------------------------------------+
+|     class-loader | sun.misc.Launcher$AppClassLoader@4554617c                     |
+|                  |   `-sun.misc.Launcher$ExtClassLoader@51079883                 |
++------------------+---------------------------------------------------------------+
+|           fields | modifier : private                                            |
+|                  |     type : int                                                |
+|                  |     name : addressId                                          |
+|                  |                                                               |
+|                  | modifier : private                                            |
+|                  |     type : java.lang.String                                   |
+|                  |     name : addressName                                        |
++------------------+---------------------------------------------------------------+
+
+Affect(row-cnt:1) cost in 28 ms.
+ga?>
+```
+
+## <span id="command-sm">sm命令</span>
+
+“Search-Method”的简写，这个命令能搜索出所有已经加载了Class信息的方法信息。
+
+> `sm`命令只能看到由当前类所声明(declaring)的方法，父类则无法看到。
+
+### 参数说明
+
+|参数名称|参数说明|
+|---:|:---|
+|*class-pattern*|类名表达式匹配|
+|*method-pattern*|方法名表达式匹配|
+|[d]|展示每个方法的详细信息|
+
+### 使用参考	
+
+```
+ga?>sm -d Address *
++------------------+----------------------------------------------------+
+|  declaring-class | Address                                            |
++------------------+----------------------------------------------------+
+|      method-name | getAddressId                                       |
++------------------+----------------------------------------------------+
+|         modifier | public                                             |
++------------------+----------------------------------------------------+
+|       annotation |                                                    |
++------------------+----------------------------------------------------+
+|       parameters |                                                    |
++------------------+----------------------------------------------------+
+|           return | int                                                |
++------------------+----------------------------------------------------+
+|       exceptions |                                                    |
++------------------+----------------------------------------------------+
+
++------------------+----------------------------------------------------+
+|  declaring-class | Address                                            |
++------------------+----------------------------------------------------+
+|      method-name | getAddressName                                     |
++------------------+----------------------------------------------------+
+|         modifier | public                                             |
++------------------+----------------------------------------------------+
+|       annotation |                                                    |
++------------------+----------------------------------------------------+
+|       parameters |                                                    |
++------------------+----------------------------------------------------+
+|           return | java.lang.String                                   |
++------------------+----------------------------------------------------+
+|       exceptions |                                                    |
++------------------+----------------------------------------------------+
+
+Affect(row-cnt:2) cost in 8 ms.
+ga?>
+```
+
+## <span id="command-monitor">monitor命令</span>
+
+对匹配`class-pattern`／`method-pattern`的类.方法的调用进行监控。
+
+`monitor`命令是介绍到的第一个非实时返回命令，实时返回命令是输入之后立即返回，而非实时返回的命令，则是不断的等待目标Java进程返回信息，直到用户输入`Ctrl+D`为止。服务端是以任务的形式在后台跑任务，植入的代码随着任务的中止而被不会被执行，所以任务关闭后，不会对原有性能产生太大影响，而且原则上，任何Greys的命令也不会引起任何原有业务逻辑的改变。
+
+### 监控的维度说明
+
+|监控项|说明|
+|---:|:---|
+|timestamp|时间戳|
+|class|Java类|
+|method|方法（构造方法、普通方法）|
+|total|调用次数|
+|success|成功次数|
+|fail|失败次数|
+|rt|平均RT|
+|fail-rate|失败率|
+
+### 参数说明
+
+方法拥有一个命名参数`[c:]`，意思是统计周期（cycle of output），拥有一个整形的参数值
+
+|参数名称|参数说明|
+|---:|:---|
+|`[c:]`|统计周期，默认值为120秒|
+
+### 使用参考
+
+```
+ga?>monitor -c 5 *Test print*
+Press Ctrl+D or Ctrl+X to abort.
+Affect(class-cnt:1 , method-cnt:2) cost in 67 ms.
++---------------------+-----------+--------------+-------+---------+------+------+-----------+
+| timestamp           | class     | method       | total | success | fail | rt   | fail-rate |
++---------------------+-----------+--------------+-------+---------+------+------+-----------+
+| 2015-06-16 22:28:41 | AgentTest | printAddress | 5     | 2       | 3    | 0.40 | 60.00%    |
++---------------------+-----------+--------------+-------+---------+------+------+-----------+
+| 2015-06-16 22:28:41 | AgentTest | print        | 5     | 5       | 0    | 0.60 | 0.00%     |
++---------------------+-----------+--------------+-------+---------+------+------+-----------+
+
++---------------------+-----------+--------------+-------+---------+------+------+-----------+
+| timestamp           | class     | method       | total | success | fail | rt   | fail-rate |
++---------------------+-----------+--------------+-------+---------+------+------+-----------+
+| 2015-06-16 22:28:46 | AgentTest | printAddress | 5     | 3       | 2    | 0.40 | 40.00%    |
++---------------------+-----------+--------------+-------+---------+------+------+-----------+
+| 2015-06-16 22:28:46 | AgentTest | print        | 5     | 5       | 0    | 0.60 | 0.00%     |
++---------------------+-----------+--------------+-------+---------+------+------+-----------+
+```
+
+## <span id="command-trace">trace命令</span>
+
+命令能主动搜索`class-pattern`／`method-pattern`所渲染的方法调用路径，渲染和统计整个调用链路上的所有性能开销和追踪调用链路。
+
+### 参数说明
+
+|参数名称|参数说明|
+|---:|:---|
+|*class-pattern*|类名表达式匹配|
+|*method-pattern*|方法名表达式匹配|
+|*condition-express*|条件表达式|
+|`[n:]`|命令执行次数|
+
+### 注意事项
+
+`trace`能方便的帮助你定位和发现因RT高而导致的性能问题缺陷，但其每次只能跟踪一级方法的调用链路，目前暂时没有精力去解决往下几个层级的调用。如果真有需求可以Issues我。
+
+### 使用参考
+
+```
+ga?>trace *Test printAddress
+Press Ctrl+D or Ctrl+X to abort.
+Affect(class-cnt:1 , method-cnt:1) cost in 48 ms.
+`---Tracing...
+    `---[10,1ms]AgentTest:printAddress()
+        +---[10,5ms]Address:getAddressId()
+        +---[10,3ms]java.lang.RuntimeException:<init>()
+        `---[10,1ms]throw:java.lang.RuntimeException()
+```
+
+- 是不是很眼熟，没错，在JProfiler等收费软件中你曾经见识类似的功能，这里你将可以通过命令就能打印出指定调用路径。 友情提醒下，`trace`在执行的过程中本身是会有一定的性能开销，在统计的报告中并未像jprofiler一样预先减去其自身的统计开销。所以这统计出来有些许的不准，渲染路径上调用的类、方法越多，性能偏差越大。但还是能让你看清一些事情的。
+
+- [10,1ms]的含义，`10`所代表的含义是：当前节点的整体耗时；`1`的含义是：当前节点在当前步骤的耗时；两者之间用逗号分割，单位为毫秒。
+
+
+## <span id="command-watch">watch命令</span>
+
+能方便的让你观察到指定方法的调用情况。能观察到的范围为：`返回值`、`抛出异常`、`入参`，通过编写groovy表达式进行对应变量的查看。
+
+### 参数说明
+
+watch的参数比较多，主要是因为它能在4个不同的场景观察对象
+
+|参数名称|参数说明|
+|---:|:---|
+|*class-pattern*|类名表达式匹配|
+|*method-pattern*|方法名表达式匹配|
+|*condition-express*|条件表达式|
+|*express*|观察表达式|
+|[b]|在**方法调用之前**观察|
+|[e]|在**方法异常之后**观察|
+|[s]|在**方法返回之后**观察|
+|[f]|在**方法结束之后**(正常返回和异常返回)观察|
+|[S]|匹配上其下所有的子类|
+
+这里重点要说明的是观察表达式，观察表达式的构成主要由groovy表达式组成，所以你可以这样写`'""+params[0]+"\$"+target'`，只要是一个合法的groovy表达式，都能被正常支持。
+
+观察的维度也比较多，主要体现在参数`advice`的数据结构上。`Advice`参数最主要是封装了通知节点的所有信息。参考[表达式核心变量](#advice-class)中关于该节点的描述。
+
+### 使用参考
+
+```
+ga?>watch -b *Test printAddress params[0]
+Press Ctrl+D or Ctrl+X to abort.
+Affect(class-cnt:1 , method-cnt:1) cost in 56 ms.
+Address@12468a38
+```
+
+这里需要说明的一个参数`x`，这个参数决定了输出的结果的层级遍历输出对象，当加上这个参数之后，greys会将输出的对象按照指定层级进行剥开。
+
+```
+ga?>watch -b *Test printAddress params[0] -x 1
+Press Ctrl+D or Ctrl+X to abort.
+Affect(class-cnt:1 , method-cnt:1) cost in 43 ms.
+@Address[
+    addressId=@Integer[3082],
+    addressName=@String[ADDRESS],
+    avg=@Double[2.0],
+]
+```
+
+## <span id="command-tt">tt命令</span>
+
+时间隧道命令是我在使用`watch`命令进行问题排查的时候衍生出来的想法。`watch`虽然很方便和灵活，但需要提前想清楚观察表达式的拼写，这对排查问题而言要求太高，因为很多时候我们并不清楚问题出自于何方，只能靠蛛丝马迹进行猜测。
+
+这个时候如果能记录下当时方法调用的所有入参和返回值、抛出的异常会对整个问题的思考与判断非常有帮助。
+
+于是乎，TimeTunnel命令就诞生了。
+
+### 记录方法的调用
+
+- 基本用法
+
+  对于一个最基本的使用来说，就是记录下当前方法的每次调用环境现场。
+  
+  ```java
+ga?>tt -t -n 3 *Test print
+Press Ctrl+D or Ctrl+X to abort.
+Affect(class-cnt:1 , method-cnt:1) cost in 115 ms.
++----------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|    INDEX |            TIMESTAMP |   COST(ms) |   IS-RET |   IS-EXP |          OBJECT |                          CLASS |                         METHOD |
++----------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1007 |  2015-07-26 12:23:21 |        138 |     true |    false |      0x42cc13a0 |                GaOgnlUtilsTest |                          print |
++----------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1008 |  2015-07-26 12:23:22 |        143 |     true |    false |      0x42cc13a0 |                GaOgnlUtilsTest |                          print |
++----------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1009 |  2015-07-26 12:23:23 |        130 |     true |    false |      0x42cc13a0 |                GaOgnlUtilsTest |                          print |
++----------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+ga?>
+  ```
+
+- 命令参数解析
+
+  - `-t`
+
+     tt命令有很多个主参数，`-t`就是其中之一。这个参数的表明希望记录下类`*Test`的`print`方法的每次执行情况。
+  
+  - `-n 3`
+
+     当你执行一个调用量不高的方法时可能你还能有足够的时间用`CTRL+D`中断tt命令记录的过程，但如果遇到调用量非常大的方法，瞬间就能将你的JVM内存撑爆。
+     
+     此时你可以通过`-n`参数指定你需要记录的次数，当达到记录次数时greys会主动中断tt命令的记录过程，避免人工操作无法停止的情况。
+
+- 表格字段说明
+  
+  |表格字段|字段解释|
+  |---|---|
+  |INDEX|时间片段记录编号，每一个编号代表着一次调用，后续tt还有很多命令都是基于此编号指定记录操作，非常重要。|
+  |TIMESTAMP|方法执行的本机时间，记录了这个时间片段所发生的本机时间|
+  |COST(ms)|方法执行的耗时|
+  |IS-RET|方法是否以正常返回的形式结束|
+  |IS-EXP|方法是否以抛异常的形式结束|
+  |OBJECT|执行对象的`hashCode()`，注意，曾经有人误认为是对象在JVM中的无力内存地址，但很遗憾他不是。但他能帮助你简单的标记当前执行方法的类实体|
+  |CLASS|执行的类名|
+  |METHOD|执行的方法名|
+
+- 条件表达式
+
+  不知道大家是否有在使用过程中遇到以下困惑
+  
+  > 1. greys似乎很难区分出重载的方法
+  > 1. 我只需要观察特定参数，但是tt却全部都给我记录了下来
+  
+  从`1.6.0.6`版本之后，应广大妇女群众的要求，我增加了条件表达式，这样你可以通过简单的条件表达式解决上边的困惑。
+  
+  条件表达式也是用`groovy`来编写，核心的判断对象依然是`Advice`对象。
+  
+  > 除了`tt`命令之外，`watch`、`trace`、`stack`命令也都支持条件表达式
+  
+  - 解决方法重载
+
+     `tt -t *Test print params[0].length==1`
+     
+     通过制定参数个数的形式解决不同的方法签名，如果参数个数一样，你还可以这样写
+     
+     `tt -t *Test print 'params[1].class == Integer.class'`
+  
+  - 解决指定参数
+
+     `tt -t *Test print params[0].mobile=="13989838402"`
+
+- 构成条件表达式的`Advice`对象
+
+  前边看到了很多条件表达式中，都适用了`params[0]`，但这个变量的含义是什么呢？又都有多少个这种变量呢？
+  
+  其实这个变量的表达式的所有参数都来自于一个greys中通用的通知对象`Advice`，它的代码结构如下
+  
+  ```java
+  public class Advice {
+
+        private final ClassLoader loader;
+        private final Class<?> clazz;
+        private final GaMethod method;
+        private final Object target;
+        private final Object[] params;
+        private final Object returnObj;
+        private final Throwable throwExp;
+        private final boolean isBefore;
+        private final boolean isThrow;
+        private final boolean isReturn;
+    
+        // getter/setter  
+  }  
+  ```
+  
+  这里列一个表格来说明不同变量的含义
+  
+  |变量名|变量解释|
+  |---|---|
+  |loader|本次调用类所在的ClassLoader|
+  |clazz|本次调用类的Class引用|
+  |method|本次调用方法反射引用|
+  |target|本次调用类的实例|
+  |params|本次调用参数列表，这是一个数组，如果方法是无参方法则为空数组|
+  |returnObj|本次调用返回的对象。当且仅当`isReturn==true`成立时候有效，表明方法调用是以正常返回的方式结束。如果当前方法无返回值`void`，则值为null|
+  |throwExp|本次调用抛出的异常。当且仅当`isThrow==true`成立时有效，表明方法调用是以抛出异常的方式结束。|
+  |isBefore|辅助判断标记，当前的通知节点有可能是在方法一开始就通知，此时`isBefore==true`成立，同时`isThrow==false`和`isReturn==false`，因为在方法刚开始时，还无法确定方法调用将会如何结束。|
+  |isThrow|辅助判断标记，当前的方法调用以抛异常的形式结束。|
+  |isReturn|辅助判断标记，当前的方法调用以正常返回的形式结束。|
+  
+  所有变量都可以在表达式中直接使用，如果在表达式中编写了不符合Groovy脚本语法或者引入了不在表格中的变量，则一律当成`false`来处理。
+
+- 特别提醒
+
+  因为在默认的Console实现上采用了JLine的原因，JLine对`!`当成了特殊字符来处理，所以在greys默认控制台的输入中，如果需要输入`!`的地方，需要替换成`\!`
+  
+  例如
+  
+  ```
+  tt -t *Test print params[0]\!=null
+  ```
+  
+  但如果是telnet上去的，则不受此影响，你可以照常书写
+  
+  ```
+  tt -t *Test print params[0]!=null
+  ```
+
+### 检索调用记录
+
+当你用`tt`记录了一大片的时间片段之后，你希望能从中筛选出自己需要的时间片段，这个时候你就需要对现有记录进行检索。
+
+假设我们有这些记录
+
+```
+ga?>tt -l
++----------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|    INDEX |            TIMESTAMP |   COST(ms) |   IS-RET |   IS-EXP |          OBJECT |                          CLASS |                         METHOD |
++----------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1000 |  2015-07-26 01:16:27 |        130 |     true |    false |      0x42cc13a0 |                GaOgnlUtilsTest |                          print |
++----------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1001 |  2015-07-26 01:16:27 |          0 |    false |     true |      0x42cc13a0 |                GaOgnlUtilsTest |                   printAddress |
++----------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1002 |  2015-07-26 01:16:28 |        119 |     true |    false |      0x42cc13a0 |                GaOgnlUtilsTest |                          print |
++----------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1003 |  2015-07-26 01:16:28 |          0 |    false |     true |      0x42cc13a0 |                GaOgnlUtilsTest |                   printAddress |
++----------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1004 |  2015-07-26 12:21:56 |        130 |     true |    false |      0x42cc13a0 |                GaOgnlUtilsTest |                          print |
++----------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1005 |  2015-07-26 12:21:57 |        138 |     true |    false |      0x42cc13a0 |                GaOgnlUtilsTest |                          print |
++----------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1006 |  2015-07-26 12:21:58 |        130 |     true |    false |      0x42cc13a0 |                GaOgnlUtilsTest |                          print |
++----------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+Affect(row-cnt:7) cost in 2 ms.
+ga?>
+```
+
+我需要筛选出`printAddress`方法的调用信息
+
+```
+ga?>tt -s method.name=="printAddress"
++----------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|    INDEX |            TIMESTAMP |   COST(ms) |   IS-RET |   IS-EXP |          OBJECT |                          CLASS |                         METHOD |
++----------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1001 |  2015-07-26 01:16:27 |          0 |    false |     true |      0x42cc13a0 |                GaOgnlUtilsTest |                   printAddress |
++----------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1003 |  2015-07-26 01:16:28 |          0 |    false |     true |      0x42cc13a0 |                GaOgnlUtilsTest |                   printAddress |
++----------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+Affect(row-cnt:2) cost in 55 ms.
+ga?>
+```
+
+你需要一个`-s`参数。<span style="color:red;">同样的，搜索表达式的核心对象依旧是`Advice`对象。</span>
+
+### 查看调用信息
+
+对于具体一个时间片的信息而言，你可以通过`-i`参数后边跟着对应的`INDEX`编号查看到他的详细信息。
+
+```
+ga?>
+ga?>tt -i 1003
++-----------------+------------------------------------------------------------------------------------------------------+
+|           INDEX | 1003                                                                                                 |
++-----------------+------------------------------------------------------------------------------------------------------+
+|      GMT-CREATE | 2015-07-26 01:16:28                                                                                  |
++-----------------+------------------------------------------------------------------------------------------------------+
+|        COST(ms) | 0                                                                                                    |
++-----------------+------------------------------------------------------------------------------------------------------+
+|          OBJECT | 0x42cc13a0                                                                                           |
++-----------------+------------------------------------------------------------------------------------------------------+
+|           CLASS | GaOgnlUtilsTest                                                                                      |
++-----------------+------------------------------------------------------------------------------------------------------+
+|          METHOD | printAddress                                                                                         |
++-----------------+------------------------------------------------------------------------------------------------------+
+|       IS-RETURN | false                                                                                                |
++-----------------+------------------------------------------------------------------------------------------------------+
+|    IS-EXCEPTION | true                                                                                                 |
++-----------------+------------------------------------------------------------------------------------------------------+
+|   PARAMETERS[0] | Address@53448f87                                                                                     |
++-----------------+------------------------------------------------------------------------------------------------------+
+| THROW-EXCEPTION | java.lang.RuntimeException: test                                                                     |
+|                 |     at GaOgnlUtilsTest.printAddress(Unknown Source)                                                  |
+|                 |     at GaOgnlUtilsTest.<init>(Unknown Source)                                                        |
+|                 |     at GaOgnlUtilsTest.main(Unknown Source)                                                          |
++-----------------+------------------------------------------------------------------------------------------------------+
+Affect(row-cnt:1) cost in 1 ms.
+ga?>
+```
+
+### 重做一次调用
+
+当你少少做了一些调整之后，你可能需要前端系统重新触发一次你的调用，此时得求爷爷告奶奶的需要前端配合联调的同学再次发起一次调用。而有些场景下，这个调用不是这么好触发的。
+
+`tt`命令由于保存了当时调用的所有现场信息，所以我们可以自己主动对一个`INDEX`编号的时间片自主发起一次调用，从而解放你的沟通成本。此时你需要`-p`参数。
+
+```
+ga?>tt -i 1003 -p
++-----------------+---------------------------------------------------------------------------------------------------------+
+|        RE-INDEX | 1003                                                                                                    |
++-----------------+---------------------------------------------------------------------------------------------------------+
+|      GMT-REPLAY | 2015-07-26 17:29:51                                                                                     |
++-----------------+---------------------------------------------------------------------------------------------------------+
+|          OBJECT | 0x42cc13a0                                                                                              |
++-----------------+---------------------------------------------------------------------------------------------------------+
+|           CLASS | GaOgnlUtilsTest                                                                                         |
++-----------------+---------------------------------------------------------------------------------------------------------+
+|          METHOD | printAddress                                                                                            |
++-----------------+---------------------------------------------------------------------------------------------------------+
+|   PARAMETERS[0] | Address@53448f87                                                                                        |
++-----------------+---------------------------------------------------------------------------------------------------------+
+|       IS-RETURN | false                                                                                                   |
++-----------------+---------------------------------------------------------------------------------------------------------+
+|    IS-EXCEPTION | true                                                                                                    |
++-----------------+---------------------------------------------------------------------------------------------------------+
+| THROW-EXCEPTION | java.lang.RuntimeException: test                                                                        |
+|                 |     at GaOgnlUtilsTest.printAddress(GaOgnlUtilsTest.java:78)                                            |
+|                 |     at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)                                      |
+|                 |     at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)                    |
+|                 |     at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)            |
+|                 |     at java.lang.reflect.Method.invoke(Method.java:483)                                                 |
+|                 |     at com.github.ompc.greys.util.GaMethod.invoke(GaMethod.java:81)                                     |
+|                 |     at com.github.ompc.greys.command.TimeTunnelCommand$6.action(TimeTunnelCommand.java:592)             |
+|                 |     at com.github.ompc.greys.server.DefaultCommandHandler.execute(DefaultCommandHandler.java:175)       |
+|                 |     at com.github.ompc.greys.server.DefaultCommandHandler.executeCommand(DefaultCommandHandler.java:83) |
+|                 |     at com.github.ompc.greys.server.GaServer$4.run(GaServer.java:329)                                   |
+|                 |     at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)                  |
+|                 |     at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)                  |
+|                 |     at java.lang.Thread.run(Thread.java:745)                                                            |
++-----------------+---------------------------------------------------------------------------------------------------------+
+replay time fragment[1003] success.
+Affect(row-cnt:1) cost in 3 ms.
+ga?>
+```
+
+你会发现结果虽然一样，但调用的路径发生了变化，有原来的程序发起变成了greys自己的内部线程发起的调用了。
+
+- 需要强调的点
+
+  1. **ThreadLocal信息丢失**
+
+     很多框架偷偷的将一些环境变量信息塞到了发起调用线程的ThreadLocal中，由于调用线程发生了变化，这些ThreadLocal线程信息无法通过greys保存，所以这些信息将会丢失。
+     
+     一些常见的CASE比如：鹰眼的TraceId等。
+  
+  2. **引用的对象**
+
+     需要强调的是，`tt`命令是将当前环境的对象引用保存起来，但仅仅也只能保存一个引用而已。如果方法内部对入参进行了变更，或者返回的对象经过了后续的处理，那么在`tt`查看的时候将无法看到当时最准确的值。这也是为什么`watch`命令存在的意义。
 
 
 
-### sm
 
-### monitor
+## <span id="command-stack">stack命令</span>
 
-### trace
+很多时候我们都知道一个方法被执行，但这个方法被执行的路径非常多。或者你根本就不知道这个方法是从那里被执行了，正在郁闷，正在彷徨。此时你需要的是jstack命令。
 
-### watch
+### 参数说明
 
-### tt
+ * `[S]`：参考`sc`命令的同名参数
+ * `class-pattern`：类匹配表达式
+ * `method-pattern`：方法匹配表达式
 
-### stack
+### 使用例子
 
-### version
+```
+ga?>stack *Test printAddress
+Press Ctrl+D or Ctrl+X to abort.
+Affect(class-cnt:1 , method-cnt:1) cost in 51 ms.
+Thread Info:main
+    at com.github.ompc.greys.advisor.AdviceWeaver.methodOnBegin(AdviceWeaver.java:112)
+    at sun.reflect.GeneratedMethodAccessor1.invoke(null:-1)
+    at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    at java.lang.reflect.Method.invoke(Method.java:483)
+    at AgentTest.printAddress(AgentTest.java:-1)
+    at AgentTest.<init>(AgentTest.java:66)
+    at sun.reflect.NativeConstructorAccessorImpl.newInstance0(NativeConstructorAccessorImpl.java:-2)
+    at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62)
+    at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+    at java.lang.reflect.Constructor.newInstance(Constructor.java:408)
+    at java.lang.Class.newInstance(Class.java:438)
+    at AgentTest.main(AgentTest.java:112)
+```
 
-### quit
+## <span id="command-groovy">groovy命令</span>
 
-### shutdown
+Greys支持groovy脚本增强，允许像BTrace一样编写脚本来解决问题，可以在groovy脚本中进行if/for/switch/while等控制语句，不受限制，但相比BTrace而言拥有更多的限制范围。
 
-### reset
+### 限制内容
 
-### jvm
+ 1. 禁止改变原有逻辑，与watch等命令一样，重点保证的是监听和观察。
+ 1. 只允许在方法的before/success/exception/finish四个环节进行监听。
+
+### 参数说明
+
+ * 需要说明的是，第三个输入参数是脚本的绝对路径，比如`/tmp/test.js`，不建议输入相对路径，比如`./test.js`
+ 
+### 五个关键函数声明
+
+```java
+/**
+ * 增强脚本监听器
+ */
+interface ScriptListener {
+
+    /**
+     * 脚本创建
+     *
+     * @param output 输出器
+     */
+    void create(Output output);
+
+    /**
+     * 脚本销毁
+     *
+     * @param output 输出器
+     */
+    void destroy(Output output);
+
+    /**
+     * 方法执行前
+     *
+     * @param output 输出器
+     * @param advice 通知点
+     */
+    void before(Output output, Advice advice);
+
+    /**
+     * 方法正常返回
+     *
+     * @param output 输出器
+     * @param advice 通知点
+     */
+    void afterReturning(Output output, Advice advice);
+
+    /**
+     * 方法异常返回
+     *
+     * @param output 输出器
+     * @param advice 通知点
+     */
+    void afterThrowing(Output output, Advice advice);
+
+}
+```
+
+### 参数`Advice`说明
+
+`Advice`参数最主要是封装了通知节点的所有信息。参考[表达式核心变量](#advice-class)中关于该节点的描述。
+
+### 参数`Output`说明
+
+`Output`参数只拥有三个方法，主要的工作还是输出对应的文本信息
+
+```java
+/**
+ * 输出器
+ */
+interface Output {
+
+    /**
+     * 输出字符串(不换行)
+     *
+     * @param string 待输出字符串
+     * @return this
+     */
+    Output print(String string);
+
+    /**
+     * 输出字符串(换行)
+     *
+     * @param string 待输出字符串
+     * @return this
+     */
+    Output println(String string);
+
+    /**
+     * 结束当前脚本
+     *
+     * @return this
+     */
+    Output finish();
+
+}
+```
+
+### <span id="command-version">version命令</span>
+
+这估计是最好理解的一个命令了，输出当前Greys的版本号，这里输出的版本号不是Client的版本，而是当前加载到目标Java进程中的Greys版本。
+
+### <span id="command-quit">quit命令</span>
+
+这里说明下与`shutdown`命令的区别，`quit`命令仅仅是将客户端关闭，而不会将目标Java进程中的与Greys的Server关闭。所以如果仅仅是希望简单的推出Greys控制台，则使用`quit`命令足矣。
+
+一旦Greys控制台退出，控制台所绑定的Session将会被关闭，Session上所有存活的事务也都会被中止并释放。
+
+### <span id="command-shutdown">shutdown命令</span>
+
+命令执行后将会完成两件事：
+
+- 关闭Greys在目标Java所加载的Socket服务，所占用的端口将会被释放，同时，本地的Greys控制台也因为远程Socket关闭而主动退出。
+
+- 重置所有被Greys所增强的类。同`reset`命令。
+
+### <span id="command-reset">reset命令</span>
+
+重置指定被Greys所增强的类。
+
+### <span id="command-session">session命令</span>
+
+会话命令是在1.6版本之后新增，整个命令的定位是维护好会话级的参数。目前可修改的就一个字符集。
+
+### 参数说明
+
+ * `[c]`：指定会话字符集
+
+### 使用例子
+
+- 直接查看会话信息
+
+  ```
+ga?>session
++------------+------------------+
+|   JAVA_PID | 25428            |
++------------+------------------+
+| SESSION_ID | 4                |
++------------+------------------+
+|   DURATION | 300000           |
++------------+------------------+
+|    CHARSET | UTF-8            |
++------------+------------------+
+|     PROMPT | ga?>             |
++------------+------------------+
+|       FROM | /127.0.0.1:59910 |
++------------+------------------+
+|         TO | /127.0.0.1:3658  |
++------------+------------------+
+Affect(row-cnt:1) cost in 1 ms.
+```
+
+- 修改字符集
+
+  ```
+ga?>session -c GBK
+change charset before[UTF-8] -> new[GBK]
+Affect(row-cnt:1) cost in 26 ms.
+```
+
+### <span id="command-jvm">jvm命令</span>
+
+查看当前JVM的信息，无参数。
+
+```
+ga?>jvm
++--------------------+-----------------------------------------------------------------------------------------------------+
+|           CATEGORY | INFO                                                                                                |
++--------------------+-----------------------------------------------------------------------------------------------------+
+|            RUNTIME |              MACHINE-NAME : 25428@vlinux-air.local                                                  |
+|                    |            JVM-START-TIME : 2015-06-16 22:12:20                                                     |
+|                    |   MANAGEMENT-SPEC-VERSION : 1.2                                                                     |
+|                    |                 SPEC-NAME : Java Virtual Machine Specification                                      |
+|                    |               SPEC-VENDOR : Oracle Corporation                                                      |
+|                    |              SPEC-VERSION : 1.8                                                                     |
+|                    |                   VM-NAME : Java HotSpot(TM) 64-Bit Server VM                                       |
+|                    |                 VM-VENDOR : Oracle Corporation                                                      |
+|                    |                VM-VERSION : 25.25-b02                                                               |
+|                    |           INPUT-ARGUMENTS : []                                                                      |
+|                    |                CLASS-PATH : .                                                                       |
+|                    |           BOOT-CLASS-PATH : /Library/Java/JavaVirtualMachines/jdk1.8.0_25.jdk/Contents/Home/jre/li  |
+|                    |                             b/resources.jar:/Library/Java/JavaVirtualMachines/jdk1.8.0_25.jdk/Conte |
+|                    |                             nts/Home/jre/lib/rt.jar:/Library/Java/JavaVirtualMachines/jdk1.8.0_25.j |
+|                    |                             dk/Contents/Home/jre/lib/sunrsasign.jar:/Library/Java/JavaVirtualMachin |
+|                    |                             es/jdk1.8.0_25.jdk/Contents/Home/jre/lib/jsse.jar:/Library/Java/JavaVir |
+|                    |                             tualMachines/jdk1.8.0_25.jdk/Contents/Home/jre/lib/jce.jar:/Library/Jav |
+|                    |                             a/JavaVirtualMachines/jdk1.8.0_25.jdk/Contents/Home/jre/lib/charsets.ja |
+|                    |                             r:/Library/Java/JavaVirtualMachines/jdk1.8.0_25.jdk/Contents/Home/jre/l |
+|                    |                             ib/jfr.jar:/Library/Java/JavaVirtualMachines/jdk1.8.0_25.jdk/Contents/H |
+|                    |                             ome/jre/classes                                                         |
+|                    |              LIBRARY-PATH : /Users/vlinux/Library/Java/Extensions:/Library/Java/Extensions:/Networ  |
+|                    |                             k/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java |
+|                    |                             :.                                                                      |
++--------------------+-----------------------------------------------------------------------------------------------------+
+|      CLASS-LOADING |        LOADED-CLASS-COUNT : 3045                                                                    |
+|                    |  TOTAL-LOADED-CLASS-COUNT : 3045                                                                    |
+|                    |      UNLOADED-CLASS-COUNT : 0                                                                       |
+|                    |                IS-VERBOSE : false                                                                   |
++--------------------+-----------------------------------------------------------------------------------------------------+
+|        COMPILATION |                      NAME : HotSpot 64-Bit Tiered Compilers                                         |
+|                    |        TOTAL-COMPILE-TIME : 8903(ms)                                                                |
++--------------------+-----------------------------------------------------------------------------------------------------+
+| GARBAGE-COLLECTORS |               PS Scavenge : 4/40(ms)                                                                |
+|                    |              [count/time]                                                                           |
+|                    |              PS MarkSweep : 0/0(ms)                                                                 |
+|                    |              [count/time]                                                                           |
++--------------------+-----------------------------------------------------------------------------------------------------+
+|    MEMORY-MANAGERS |          CodeCacheManager : Code Cache                                                              |
+|                    |         Metaspace Manager : Metaspace                                                               |
+|                    |                             Compressed Class Space                                                  |
+|                    |               PS Scavenge : PS Eden Space                                                           |
+|                    |                             PS Survivor Space                                                       |
+|                    |              PS MarkSweep : PS Eden Space                                                           |
+|                    |                             PS Survivor Space                                                       |
+|                    |                             PS Old Gen                                                              |
++--------------------+-----------------------------------------------------------------------------------------------------+
+|             MEMORY |         HEAP-MEMORY-USAGE : 163053568/134217728/1908932608/54796080                                 |
+|                    | [committed/init/max/used]                                                                           |
+|                    |      NO-HEAP-MEMORY-USAGE : 32571392/2555904/-1/31757608                                            |
+|                    | [committed/init/max/used]                                                                           |
+|                    |    PENDING-FINALIZE-COUNT : 0                                                                       |
++--------------------+-----------------------------------------------------------------------------------------------------+
+|   OPERATING-SYSTEM |                        OS : Mac OS X                                                                |
+|                    |                      ARCH : x86_64                                                                  |
+|                    |          PROCESSORS-COUNT : 4                                                                       |
+|                    |              LOAD-AVERAGE : 2.50634765625                                                           |
+|                    |                   VERSION : 10.10.3                                                                 |
++--------------------+-----------------------------------------------------------------------------------------------------+
+|             THREAD |                     COUNT : 8                                                                       |
+|                    |              DAEMON-COUNT : 7                                                                       |
+|                    |                LIVE-COUNT : 9                                                                       |
+|                    |             STARTED-COUNT : 19                                                                      |
++--------------------+-----------------------------------------------------------------------------------------------------+
+Affect cost in 22 ms.
+```
 
 
+# 写在后边
+
+有问题阿里同事可以通过旺旺找到我，阿里外的同事可以通过微博联系。
 
