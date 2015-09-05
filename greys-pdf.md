@@ -9,16 +9,12 @@
 
 ## 最新版本
 
-### **VERSION :** 1.7.0.1
+### **VERSION :** 1.7.0.3
 
 ## 维护者
 
 * [李夏驰](http://www.weibo.com/vlinux)
 * [姜小逸又胖了](http://weibo.com/chengtd)
-
-
-
-
 
 ## 安装
 
@@ -40,7 +36,7 @@ Greys支持在线安装和本地安装两种安装方案，安装即可用，推
 
   1. 下载最新版本的Greys
 
-     http://ompc.oss.aliyuncs.com/greys/greys-<span style="color:red">[VERSION]</span>.zip
+     http://ompc.oss.aliyuncs.com/greys/greys-<span style="color:red">VERSION</span>-bin.zip
    
      最新的**VERSION**版本请参考[主页信息](https://github.com/oldmanpushcart/greys-anatomy)
    
@@ -248,13 +244,46 @@ Greys是一个C/S架构的程序，所以当Client访问到Server时，Server会
 
 Greys相对于HouseMD、BTrace而言最灵活的地方就是在用表达式来灵活的支持不同的问题排查、分析场景。
 
-一共有三个场景需要用到表达式。
+表达式分两种：`条件表达式`与`观察表达式`
 
-1. 条件表达式
-2. 观察表达式
-3. 搜索表达式
+### 条件表达式
 
-在接下来的详细命令介绍中会重点提及这些表达式的使用。
+条件表达式用在**使用表达式表达TRUE或FALSE**的场景，从`1.6.0.6`版本开始，`trace`、`stack`、`tt`、`watch`命令都增加了条件表达式支持。
+
+条件表达式将会使用greys内置的Groovy引擎解析，识别Groovy语法。特别指出的是，如果你书写了一个错误的条件表达式，greys为了兼容错误会解析为FALSE。
+
+以下是一些条件表达式使用的例子和预测结果
+
+|条件表达式|预测结果|解析结果说明|
+|---:|---:|:---|
+|1==1|TRUE|条件表达式为真|
+|true|TRUE|条件表达式为真|
+|@@@|FALSE|非法的条件表达式|
+|params==null|FALSE|条件表达式为假|
+|false|FALSE|条件表达式为假|
+|1\\!=1|FALSE|条件表达式为假<br/>注意这里jLine的情况下需要输入`\`作转义符|
+
+### 观察表达式
+
+观察表达式用在**使用表达式表达输出内容**的场景，尤其在`watch`和`tt`命令中，观察表达式非常至关重要。
+
+观察表达式将会使用greys内置的Groovy引擎解析，职别Groovy语法，将表达式转换为待输出的对象。
+
+以下是一些观察表达式使用的例子
+
+- 字符串拼接
+
+  ```
+  'clazz.name+"."+method.name'
+  ```
+  
+- 数字运算
+
+  ``` 
+  'clazz.name.length()+method.name.length()'
+  ```
+  
+**这里非常注意的是，一般建议将表达式放置在两个单引号之内，避免不必要的解析冲突。**
 
 ### 特别提醒
 
@@ -274,9 +303,9 @@ tt -t *Test print params[0]!=null
   
 ### <span id="advice-class">表达式核心变量</span>
 
-从`1.6.0.6`版本开始，`trace`、`stack`、`tt`、`watch`命令都增加了匹配表达式支持，无论是匹配表达式也好、观察表达式也罢，他们核心判断变量都是围绕着一个greys中的通用通知对象`Advice`进行。
+无论是匹配表达式也好、观察表达式也罢，他们核心判断变量都是围绕着一个greys中的通用通知对象`Advice`进行。
 
-它的代码结构如下
+它的简略代码结构如下
   
 ```java
 public class Advice {
