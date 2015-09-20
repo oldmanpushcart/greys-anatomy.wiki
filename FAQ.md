@@ -163,6 +163,14 @@ Affect(class-cnt:1 , method-cnt:2) cost in 35 ms.
    但我话就放在这里，随意增强系统类。<span style="color:red;">后果自负！</span>
 
 ## 其他问题
+
+1. **Greys支持将信息输出到文件中么？**
+     
+     支持，不过要做一些小命令。
+     
+     ```shell
+     ./greys.sh 4567|tee -a ./greys.log
+     ```
      
 1. **Greys必须使用在Sun JDK6+的版本么？**
 
