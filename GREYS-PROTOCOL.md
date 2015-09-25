@@ -28,7 +28,6 @@ GREYS-PROTOCOL（以下简称GP协议）定义了一套用于GREYS软件C/S模�
   |---:|:---:|
   |请求序列|4 Byte|
   |应答序列|4 Byte|
-  |应答任务|4 Byte|
   |返回码|4 Byte|
   |长度|4 Byte|
   |数据|n Byte|
@@ -122,8 +121,12 @@ GREYS-PROTOCOL（以下简称GP协议）定义了一套用于GREYS软件C/S模�
   |类型值|类型说明|
   |---:|:---|
   |0x01|[心跳](#心跳)|
-  |0x02|获取服务端版本|
-  |0x03|监控方法调用|
+  |0x02|[获取服务端版本](#获取服务端版本)|
+  |0x03|[监控方法调用](#监控方法调用)|
+  |0x04|[重置增强类](#重置增强类)|
+  |0x05|[搜索已加载类](#搜索已加载类)|
+  |0x06|[搜索已经加载的类方法](#搜索已经加载的类方法)|
+  
 
 - ###返回码###
 
@@ -193,7 +196,7 @@ GREYS-PROTOCOL（以下简称GP协议）定义了一套用于GREYS软件C/S模�
       "class-pattern":"com.taobao.*",
       "method-pattern":"query*",
       "cycle":"120",
-      "is-regex":"true"
+      "is-regex":"false"
   }
   ```
 
@@ -201,7 +204,12 @@ GREYS-PROTOCOL（以下简称GP协议）定义了一套用于GREYS软件C/S模�
 
   ```json
   {
-      "segments":
+      "affect":
+      {
+          "class-count":"100",
+          "method-count":"50"
+      },
+      "items":
       [
           {
               "timestamp":"1443108198994",
@@ -217,4 +225,168 @@ GREYS-PROTOCOL（以下简称GP协议）定义了一套用于GREYS软件C/S模�
   }
   ```
   
-### 
+### 重置增强类
+
+> 对应`reset`命令
+
+- 请求
+
+  ```json
+  {
+      "class-pattern":"com.taobao.*",
+      "is-regex":"false"
+  }
+  ```
+
+- 应答
+
+  ```json
+  {
+      "affect":
+      {
+          "row-count":"100"
+      }
+  }
+  ```
+
+### 搜索已加载类
+
+> 对应`sc`命令
+
+- 请求
+
+  ```json
+  {
+      "class-pattern":"com.alibaba.AgentTest",
+      "is-regex":"false",
+      "is-display-fields":"true",
+      "is-display-detail":"true"
+  }
+  ```
+
+- 应答
+
+  ```json
+  {
+      "affect":
+      {
+          "row-count":"1"
+      },
+      "items":
+      [
+          {
+              "classname":"com.alibaba.AgentTest",
+              "detail":
+              {
+                  "code-source":"/Users/vlinux/temp/agent-test/target/",
+                  "is-interface":"false",
+                  "is-annotation":"false",
+                  "is-enum":"false",
+                  "is-anonymous-class":"false",
+                  "is-array":"false",
+                  "is-local-class":"false",
+                  "is-member-class":"false",
+                  "is-primitive":"false",
+                  "is-synthetic":"false",
+                  "modifier":"1",
+                  "annotations":
+                  [
+                      "com.github.ompc.greys.core.command.annotation.Cmd"
+                  ],
+                  "interfaces":
+                  [
+                      "com.github.ompc.greys.core.command.Command"
+                  ],
+                  "super-class":"java.lang.Object",
+                  "class-loader":
+                  [
+                      "com.github.ompc.greys.agent.GreysClassLoader@7d64a7f2",
+                      "sun.misc.Launcher$AppClassLoader@58644d46",
+                      "sun.misc.Launcher$ExtClassLoader@7ea987ac"
+                  ]
+              },
+              "fields":
+              [
+                  {
+                      "modifier":"5",
+                      "type":"java.lang.String",
+                      "name":"DEFAULT_PROMPT",
+                      "value":"ga?>"
+                  },
+                  {
+                      "modifier":"5",
+                      "type":"java.lang.String",
+                      "name":"ABORT_MSG",
+                      "value":"Press Ctrl+D to abort."
+                  },
+                  {
+                      "modifier":"5",
+                      "type":"java.lang.String",
+                      "name":"SPY_CLASSNAME",
+                      "value":"com.github.ompc.greys.agent.Spy"
+                  }
+              ]
+          },
+      ]
+  }
+  ```
+  
+### 搜索已经加载的类方法
+
+> 对应`sm`命令
+
+- 请求
+
+  ```json
+  {
+      "class-pattern":"com.github.ompc.greys.core.util.GaStringUtils",
+      "method-pattern":"*",
+      "is-regex":"false",
+      "is-display-fields":"true",
+      "is-display-detail":"true"
+  }
+  ```
+
+- 应答
+
+  ```json
+  {
+      "affect":
+      {
+          "class-count":"1",
+          "method-count":"2"
+      },
+      "items":
+      [
+          {
+              "classname":"com.github.ompc.greys.core.util.GaStringUtils",
+              "methods":
+              [
+                  {
+                      "method-name":"tranModifier",
+                      "modifier","5",
+                      "annotation":[],
+                      "exception":[],
+                      "parameters":
+                      [
+                          "int"
+                      ],
+                      "return":"java.lang.String"
+                  },
+                  {
+                      "method-name":"getLogo",
+                      "modifier","5",
+                      "annotation":[],
+                      "exception":
+                      [
+                          "java.io.IOException"
+                      ],
+                      "parameters":[],
+                      "return":"java.lang.String"
+                  }
+              ]
+          }
+      ]
+  }
+  ```
+  
