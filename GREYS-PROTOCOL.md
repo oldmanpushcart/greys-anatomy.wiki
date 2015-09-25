@@ -30,57 +30,57 @@ GREYS-PROTOCOL（以下简称GP协议）定义了一套用于GREYS软件C/S模�
 - ###协议交互流程###
 
   ```
-+--------+                        +--------+
-| Client |                        | Server |
-+--------+                        +--------+ 
-     |                                 |
-     |                                 |
-     + > > > > > > > > > > > > > > > > +
-     |    [REQ.send_id=1]              |
-     |    [REQ.exec_type='monitor']    |
-     |                                 |
-     |                                 |
-     |                                 |
-     + < < < < < < < < < < < < < < < < +
-     |    [RSP.send_id=1]              |
-     |    [RSP.resp_id=1]              |
-     |    [RSP.resp_type=/CONTINUE/]   |
-     |    [RSP.resp_data=/DATA/]       |
-     |                                 |
-     |                                 |
-     |                                 |
-     + > > > > > > > > > > > > > > > > +
-     |    [REQ.send_id=2]              |
-     |    [REQ.exec_type='version']    |
-     |                                 |
-     |                                 |
-     |                                 |     
-     + < < < < < < < < < < < < < < < < +
-     |    [RSP.send_id=1]              |
-     |    [RSP.resp_id=2]              |
-     |    [RSP.resp_type=/CONTINUE/]   |
-     |    [RSP.resp_data=/DATA/]       |
-     |                                 |
-     |                                 |
-     |                                 |
-     + < < < < < < < < < < < < < < < < +
-     |    [RSP.send_id=1]              |
-     |    [RSP.resp_id=3]              |
-     |    [RSP.resp_type=/END/]        |
-     |    [RSP.resp_data=/DATA/]       |
-     |                                 |
-     |                                 |
-     |                                 |
-     + < < < < < < < < < < < < < < < < +
-     |    [RSP.send_id=2]              |
-     |    [RSP.resp_id=4]              |
-     |    [RSP.resp_type=/END/]        |
-     |    [RSP.resp_data=/DATA/]       |
-     |                                 |
-     |                                 |
-     |                                 |
-     -                                 -
-```
+  +--------+                        +--------+
+  | Client |                        | Server |
+  +--------+                        +--------+ 
+         |                                 |
+         |                                 |
+         + > > > > > > > > > > > > > > > > +
+         |    [REQ.send_id=1]              |
+         |    [REQ.exec_type='monitor']    |
+         |                                 |
+         |                                 |
+         |                                 |
+         + < < < < < < < < < < < < < < < < +
+         |    [RSP.send_id=1]              |
+         |    [RSP.resp_id=1]              |
+         |    [RSP.resp_type=/CONTINUE/]   |
+         |    [RSP.resp_data=/DATA/]       |
+         |                                 |
+         |                                 |
+         |                                 |
+         + > > > > > > > > > > > > > > > > +
+         |    [REQ.send_id=2]              |
+         |    [REQ.exec_type='version']    |
+         |                                 |
+         |                                 |
+         |                                 |     
+         + < < < < < < < < < < < < < < < < +
+         |    [RSP.send_id=1]              |
+         |    [RSP.resp_id=2]              |
+         |    [RSP.resp_type=/CONTINUE/]   |
+         |    [RSP.resp_data=/DATA/]       |
+         |                                 |
+         |                                 |
+         |                                 |
+         + < < < < < < < < < < < < < < < < +
+         |    [RSP.send_id=1]              |
+         |    [RSP.resp_id=3]              |
+         |    [RSP.resp_type=/END/]        |
+         |    [RSP.resp_data=/DATA/]       |
+         |                                 |
+         |                                 |
+         |                                 |
+         + < < < < < < < < < < < < < < < < +
+         |    [RSP.send_id=2]              |
+         |    [RSP.resp_id=4]              |
+         |    [RSP.resp_type=/END/]        |
+         |    [RSP.resp_data=/DATA/]       |
+         |                                 |
+         |                                 |
+         |                                 |
+         -                                 -
+  ```
 
 
 - ###协议版本###
