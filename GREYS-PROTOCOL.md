@@ -125,7 +125,7 @@ GREYS-PROTOCOL（以下简称GP协议）定义了一套用于GREYS软件C/S模�
   |0x03|[监控方法调用](#监控方法调用)|
   |0x04|[重置增强类](#重置增强类)|
   |0x05|[搜索已加载类](#搜索已加载类)|
-  |0x06|[搜索已经加载的类方法](#搜索已经加载的类方法)|
+  |0x06|[搜索已经加载类方法](#搜索已经加载类方法)|
   
 
 - ###返回码###
@@ -331,7 +331,7 @@ GREYS-PROTOCOL（以下简称GP协议）定义了一套用于GREYS软件C/S模�
   }
   ```
   
-### 搜索已经加载的类方法
+### 搜索已经加载类方法
 
 > 对应`sm`命令
 
@@ -390,3 +390,108 @@ GREYS-PROTOCOL（以下简称GP协议）定义了一套用于GREYS软件C/S模�
   }
   ```
   
+### 会话状态
+
+返回服务端所有会话状态
+
+> 对应`session`命令
+
+- 请求
+
+  ```json
+  {}
+  ```
+
+- 应答
+
+  ```json
+  {
+      "affect":
+      {
+          "row-count":"1",
+      },
+      "pid":"79321",
+      "items":
+      [
+          {
+              "session-id":"1",
+              "duration":"300000",
+              "charset":"utf-8",
+              "client-address":"127.0.0.1:64702",
+              "server-address":"127.0.0.1:3658"
+          }
+      ]
+  }
+  ```    
+
+### 方法调用堆栈
+
+返回指定方法调用堆栈
+
+- 请求
+
+  ```json
+  {
+      "class-pattern":"com.github.ompc.greys.core.util.GaStringUtils",
+      "method-pattern":"*",
+      "condition-express":"true",
+      "is-regex":"false",
+      "limit":"-1"
+  }
+  ```
+
+- 应答
+
+  ```json
+  {
+      "thread-name":"main",
+      "thread-id":"0x1",
+      "is-daemon":"false",
+      "priority":"5",
+      "items":
+      [
+          {
+              "classname":"com.alibaba.AgentTest",
+              "method-name":"print",
+              "filename":"AgentTest.java",
+              "line-number":"-1"
+          },
+          {
+              "classname":"sun.reflect.NativeConstructorAccessorImpl",
+              "method-name":"newInstance0",
+              "filename":"NativeConstructorAccessorImpl.java",
+              "line-number":"-2"
+          },
+          {
+              "classname":"sun.reflect.NativeConstructorAccessorImpl",
+              "method-name":"newInstance",
+              "filename":"NativeConstructorAccessorImpl.java",
+              "line-number":"62"
+          },
+          {
+              "classname":"sun.reflect.DelegatingConstructorAccessorImpl",
+              "method-name":"newInstance",
+              "filename":"DelegatingConstructorAccessorImpl.java",
+              "line-number":"45"
+          },
+          {
+              "classname":"java.lang.reflect.Constructor",
+              "method-name":"newInstance",
+              "filename":"Constructor.java",
+              "line-number":"408"
+          },
+          {
+              "classname":"java.lang.Class",
+              "method-name":"newInstance",
+              "filename":"Class.java",
+              "line-number":"438"
+          },
+          {
+              "classname":"com.alibaba.AgentTest",
+              "method-name":"main",
+              "filename":"AgentTest.java",
+              "line-number":"122"
+          }
+      ]
+  }
+  ```
