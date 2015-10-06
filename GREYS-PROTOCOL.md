@@ -268,10 +268,6 @@ GREYS-PROTOCOL（以下简称GP协议）定义了一套用于GREYS软件C/S模�
 
   ```json
   {
-      "affect":
-      {
-          "row-count":"1"
-      },
       "items":
       [
           {
@@ -351,11 +347,6 @@ GREYS-PROTOCOL（以下简称GP协议）定义了一套用于GREYS软件C/S模�
 
   ```json
   {
-      "affect":
-      {
-          "class-count":"1",
-          "method-count":"2"
-      },
       "items":
       [
           {
@@ -364,7 +355,7 @@ GREYS-PROTOCOL（以下简称GP协议）定义了一套用于GREYS软件C/S模�
               [
                   {
                       "method-name":"tranModifier",
-                      "modifier","5",
+                      "modifier":"5",
                       "annotation":[],
                       "exception":[],
                       "parameters":
@@ -375,7 +366,7 @@ GREYS-PROTOCOL（以下简称GP协议）定义了一套用于GREYS软件C/S模�
                   },
                   {
                       "method-name":"getLogo",
-                      "modifier","5",
+                      "modifier":"5",
                       "annotation":[],
                       "exception":
                       [
@@ -406,10 +397,6 @@ GREYS-PROTOCOL（以下简称GP协议）定义了一套用于GREYS软件C/S模�
 
   ```json
   {
-      "affect":
-      {
-          "row-count":"1",
-      },
       "pid":"79321",
       "items":
       [
@@ -493,5 +480,85 @@ GREYS-PROTOCOL（以下简称GP协议）定义了一套用于GREYS软件C/S模�
               "line-number":"122"
           }
       ]
+  }
+  ```
+  
+### 命令调用记录:搜索调用记录
+
+> 对应`tt -l`和`tt -s`命令
+
+- 请求
+
+  ```json
+  {
+      "condition-express":"true"
+  }
+  ```
+
+- 应答
+
+  ```json
+  {
+      "items":
+      [
+          {
+              "index":"1000",
+              "timestamp":"2015-09-27 10:17:25",
+              "cost":"1",
+              "is-return":"true",
+              "is-exception":"false",
+              "object":"0x4b1210ee",
+              "classname":"com.alibaba.AgentTest",
+              "method-name":"print"
+          },
+          {
+              "index":"1001",
+              "timestamp":"2015-09-27 10:17:26",
+              "cost":"2",
+              "is-return":"true",
+              "is-exception":"false",
+              "object":"0x4b1210ee",
+              "classname":"com.alibaba.AgentTest",
+              "method-name":"print"
+          }
+      ]
+  }
+  ```
+  
+### 命令调用记录:调用记录详情
+
+> 对应`tt -i`命令
+
+- 请求
+  
+  ```json
+  {
+      "index":"1003",
+      "expend":
+      {
+          "level":"1",
+          "format":"json"
+      }
+  }
+  ```
+
+- 应答
+
+  ```json
+  {
+      "index":"1003",
+      "timestamp":"2015-09-27 22:22:56",
+      "cost":"1",
+      "object":"0x4b1210ee",
+      "classname":"com.alibaba.AgentTest",
+      "method-name":"printAddress",
+      "is-return":"false",
+      "is-exception":"true",
+      "parameters":
+      [
+          '{"addressId":20808,"addressName":"ADDRESS","avg":2.0}',
+          "null"
+      ],
+      "exception":'{"detailMessage":"test","stackTrace":[{"declaringClass":"com.alibaba.AgentTest","methodName":"printAddress","fileName":"AgentTest.java","lineNumber":86},{"declaringClass":"com.alibaba.AgentTest","methodName":"\u003cinit\u003e","fileName":"AgentTest.java","lineNumber":68},{"declaringClass":"sun.reflect.NativeConstructorAccessorImpl","methodName":"newInstance0","fileName":"NativeConstructorAccessorImpl.java","lineNumber":-2},{"declaringClass":"sun.reflect.NativeConstructorAccessorImpl","methodName":"newInstance","fileName":"NativeConstructorAccessorImpl.java","lineNumber":62},{"declaringClass":"sun.reflect.DelegatingConstructorAccessorImpl","methodName":"newInstance","fileName":"DelegatingConstructorAccessorImpl.java","lineNumber":45},{"declaringClass":"java.lang.reflect.Constructor","methodName":"newInstance","fileName":"Constructor.java","lineNumber":408},{"declaringClass":"java.lang.Class","methodName":"newInstance","fileName":"Class.java","lineNumber":438},{"declaringClass":"com.alibaba.AgentTest","methodName":"main","fileName":"AgentTest.java","lineNumber":122}],"suppressedExceptions":[]}'
   }
   ```
