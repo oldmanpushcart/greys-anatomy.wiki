@@ -9,7 +9,7 @@
 
 ## 最新版本
 
-### **VERSION :** 1.7.0.6
+### **VERSION :** 1.7.1.0
 
 ## 维护者
 
@@ -404,9 +404,10 @@ ga?>
 |[sm](#command-sm)|查看已加载的方法信息|
 |[monitor](#command-monitor)|方法执行监控|
 |[trace](#command-trace)|渲染方法内部调用路径，并输出方法路径上的每个节点上耗时|
+|[ptrace](#command-trace)|强化版的`trace`命令。通过指定渲染路径，并可记录下路径中所有方法的入参、返值；与`tt`命令联动。|
 |[watch](#command-watch)|方法执行数据观测|
 |[tt](#command-tt)|方法执行数据的时空隧道，记录下指定方法每次调用的入参和返回信息，并能对这些不同的时间下调用进行观测|
-|[watch](#command-stack)|输出当前方法被调用的调用路径|
+|[stack](#command-stack)|输出当前方法被调用的调用路径|
 |[version](#command-version)|输出当前目标Java进程所加载的Greys版本号|
 |[quit](#command-quit)|退出greys客户端|
 |[shutdown](#command-shutdown)|关闭greys服务端|
@@ -750,6 +751,52 @@ Affect(class-cnt:1 , method-cnt:1) cost in 48 ms.
 - 是不是很眼熟，没错，在JProfiler等收费软件中你曾经见识类似的功能，这里你将可以通过命令就能打印出指定调用路径。 友情提醒下，`trace`在执行的过程中本身是会有一定的性能开销，在统计的报告中并未像jprofiler一样预先减去其自身的统计开销。所以这统计出来有些许的不准，渲染路径上调用的类、方法越多，性能偏差越大。但还是能让你看清一些事情的。
 
 - [10,1ms]的含义，`10`所代表的含义是：当前节点的整体耗时；`1`的含义是：当前节点在当前步骤的耗时；两者之间用逗号分割，单位为毫秒。
+
+
+## <span id="command-ptrace">ptrace命令</span>
+
+### 命令解释
+
+命令为`trace`命令的强化版，通过指定渲染路径来完成对方法执行路径的渲染过程
+
+命令能主动搜索`tracing-path-pattern`所渲染的路径，渲染和统计整个调用链路上的所有性能开销和追踪调用链路。
+
+### 参数说明
+
+命令有以下参数
+
+ * `class-pattern`：类名表达式匹配
+ * `method-pattern`：方法名表达式匹配
+ * `tracing-path-pattern`：渲染路径表达式匹配
+ * `condition-express`：渲染条件表达式
+ * `[t]`：记录下渲染路径上所有方法的入参与返回值，记录下的返回值可以与`tt`命令联动
+
+### 使用例子
+
+```
+ga?>ptrace *Test printAddress com.alibaba* -t
+Press Ctrl+D to abort.
+Affect(class-cnt:4 , method-cnt:18) cost in 201 ms.
+`---pTracing for : thread_name="main" thread_id=0x1;is_daemon=false;priority=5;process=21296;
+    `---[21,21ms] com.alibaba.AgentTest:printAddress(); index=1011;
+        +---[0,0ms] com.alibaba.Address:getAddressId(); index=1008;
+        +---[21,21ms] com.alibaba.AgentTest:print$1(); index=1010;
+        |   +---[21,21ms] com.alibaba.AgentTest:printThrowException(); index=1009;
+        |   |   `---[21,0ms] throw:java.lang.RuntimeException
+        |   `---[21,0ms] throw:java.lang.RuntimeException
+        `---[21,0ms] throw:java.lang.RuntimeException
++----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|    INDEX | PROCESS-ID |            TIMESTAMP |   COST(ms) |   IS-RET |   IS-EXP |          OBJECT |                          CLASS |                         METHOD |
++----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1008 |      21296 |  2015-10-06 16:15:45 |          0 |     true |    false |      0x74bfdd66 |                        Address |                   getAddressId |
++----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1009 |      21296 |  2015-10-06 16:15:45 |         21 |    false |     true |       0x6646153 |                      AgentTest |            printThrowException |
++----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1010 |      21296 |  2015-10-06 16:15:45 |         21 |    false |     true |       0x6646153 |                      AgentTest |                        print$1 |
++----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1011 |      21296 |  2015-10-06 16:15:45 |         21 |    false |     true |       0x6646153 |                      AgentTest |                   printAddress |
++----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+```
 
 
 ## <span id="command-watch">watch命令</span>

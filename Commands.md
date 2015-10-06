@@ -67,37 +67,39 @@ ga?>
 
 ```
 ga?>help
-+----------+-----------------------------------------------------------------+
-|       sc | Search all have been loaded by the JVM class.                   |
-+----------+-----------------------------------------------------------------+
-|       sm | Search all have been class method JVM loading.                  |
-+----------+-----------------------------------------------------------------+
-|  monitor | Buried point method for monitoring the operation.               |
-+----------+-----------------------------------------------------------------+
-|    watch | The call context information buried point observation methods.  |
-+----------+-----------------------------------------------------------------+
-|       tt | TimeTunnel the method call.                                     |
-+----------+-----------------------------------------------------------------+
-|    stack | The call stack output buried point method callback each thread. |
-+----------+-----------------------------------------------------------------+
-|    trace | The call stack output buried point method callback each thread. |
-+----------+-----------------------------------------------------------------+
-|   groovy | The groovy script enhance.                                      |
-+----------+-----------------------------------------------------------------+
-|  session | Show the session state.                                         |
-+----------+-----------------------------------------------------------------+
-|     quit | Quit the Greys console.                                         |
-+----------+-----------------------------------------------------------------+
-|  version | Output the target's greys version                               |
-+----------+-----------------------------------------------------------------+
-|      jvm | Show the target JVM info                                        |
-+----------+-----------------------------------------------------------------+
-|    reset | Reset all the enhancer class.                                   |
-+----------+-----------------------------------------------------------------+
-| shutdown | Shutdown the greys server, and exit the console.                |
-+----------+-----------------------------------------------------------------+
-|     help | List of the Greys command list.                                 |
-+----------+-----------------------------------------------------------------+
++----------+----------------------------------------------------------------------+
+|       sc | Search all the classes loaded by JVM                                 |
++----------+----------------------------------------------------------------------+
+|       sm | Search the method of classes loaded by JVM                           |
++----------+----------------------------------------------------------------------+
+|  monitor | Monitor the execution of specified Class and its method              |
++----------+----------------------------------------------------------------------+
+|    watch | Display the details of specified class and method                    |
++----------+----------------------------------------------------------------------+
+|       tt | Time Tunnel                                                          |
++----------+----------------------------------------------------------------------+
+|    stack | Display the stack trace of specified class and method                |
++----------+----------------------------------------------------------------------+
+|   ptrace | Display the detailed thread path stack of specified class and method |
++----------+----------------------------------------------------------------------+
+|    trace | Display the detailed thread stack of specified class and method      |
++----------+----------------------------------------------------------------------+
+|   groovy | Enhanced Groovy                                                      |
++----------+----------------------------------------------------------------------+
+|  session | Display current session information                                  |
++----------+----------------------------------------------------------------------+
+|     quit | Quit Greys console                                                   |
++----------+----------------------------------------------------------------------+
+|  version | Display Greys version                                                |
++----------+----------------------------------------------------------------------+
+|      jvm | Display the target JVM information                                   |
++----------+----------------------------------------------------------------------+
+|    reset | Reset all the enhanced classes                                       |
++----------+----------------------------------------------------------------------+
+| shutdown | Shut down Greys server and exit the console                          |
++----------+----------------------------------------------------------------------+
+|     help | Display Greys Help                                                   |
++----------+----------------------------------------------------------------------+
 Affect(row-cnt:1) cost in 18 ms.
 ```
 
@@ -105,44 +107,66 @@ help命令同时也支持对其他命令的一个解释说明，比如我们键�
 
 ```
 ga?>help watch
-+---------+---------------------------------------------------------------------+
-|   USAGE | -[bfesx:SE] class-pattern method-pattern express                    |
-|         | The call context information buried point observation methods.      |
-+---------+---------------------------------------------------------------------+
-| OPTIONS |            [b] : is watch on before                                 |
-|         |            [f] : is watch on finish                                 |
-|         |            [e] : is watch on exception                              |
-|         |            [s] : is watch on success                                |
-|         |           [x:] : expend level of object. Default level-0            |
-|         |            [S] : including sub class                                |
-|         |            [E] : enable the regex pattern matching                  |
-|         |  class-pattern : pattern matching of classpath.classname            |
-|         | method-pattern : pattern matching of method name                    |
-|         |        express : express, write by groovy.                          |
-|         |                                                                     |
-|         |                  For example                                        |
-|         |                      : params[0]                                    |
-|         |                      : params[0]+params[1]                          |
-|         |                      : returnObj                                    |
-|         |                      : throwExp                                     |
-|         |                      : target                                       |
-|         |                      : clazz                                        |
-|         |                      : method                                       |
-|         |                                                                     |
-|         |                  The structure of 'advice'                          |
-|         |                            target : the object entity               |
-|         |                             clazz : the object's class              |
-|         |                            method : the constructor or method       |
-|         |                      params[0..n] : the parameters of methods       |
-|         |                         returnObj : the return object of methods    |
-|         |                          throwExp : the throw exception of methods  |
-+---------+---------------------------------------------------------------------+
-| EXAMPLE | watch -Eb org\.apache\.commons\.lang\.StringUtils isBlank params[0] |
-|         | watch -b org.apache.commons.lang.StringUtils isBlank params[0]      |
-|         | watch -f org.apache.commons.lang.StringUtils isBlank returnObj      |
-|         | watch -bf *StringUtils isBlank params[0]                            |
-|         | watch *StringUtils isBlank params[0]                                |
-+---------+---------------------------------------------------------------------+
++---------+---------------------------------------------------------------------------------------+
+|   USAGE | -[bfesx:En:] class-pattern method-pattern express condition-express                   |
+|         | Display the details of specified class and method                                     |
++---------+---------------------------------------------------------------------------------------+
+| OPTIONS |               [b] : Watch before invocation                                           |
+|         |               [f] : Watch after invocation                                            |
+|         |               [e] : Watch after throw exception                                       |
+|         |               [s] : Watch after successful invocation                                 |
+|         |              [x:] : Expand level of object (0 by default)                             |
+|         |               [E] : Enable regular expression to match (wildcard matching by default) |
+|         |              [n:] : Threshold of execution times                                      |
+|         |     class-pattern : Path and classname of Pattern Matching                            |
+|         |    method-pattern : Method of Pattern Matching                                        |
+|         |           express : express, write by groovy.                                         |
+|         |                     For example                                                       |
+|         |                         params[0]                                                     |
+|         |                         params[0]+params[1]                                           |
+|         |                         returnObj                                                     |
+|         |                         throwExp                                                      |
+|         |                         target                                                        |
+|         |                         clazz                                                         |
+|         |                         method                                                        |
+|         |                                                                                       |
+|         |                     The structure                                                     |
+|         |                                                                                       |
+|         |                               target : the object                                     |
+|         |                                clazz : the object's class                             |
+|         |                               method : the constructor or method                      |
+|         |                         params[0..n] : the parameters of method                       |
+|         |                            returnObj : the returned object of method                  |
+|         |                             throwExp : the throw exception of method                  |
+|         |                             isReturn : the method ended by return                     |
+|         |                              isThrow : the method ended by throwing exception         |
+|         | condition-express : Conditional expression by groovy                                  |
+|         |                     For example                                                       |
+|         |                                                                                       |
+|         |                         TRUE  : 1==1                                                  |
+|         |                         TRUE  : true                                                  |
+|         |                         FALSE : false                                                 |
+|         |                         TRUE  : params.length>=0                                      |
+|         |                         FALSE : 1==2                                                  |
+|         |                                                                                       |
+|         |                     The structure                                                     |
+|         |                                                                                       |
+|         |                               target : the object                                     |
+|         |                                clazz : the object's class                             |
+|         |                               method : the constructor or method                      |
+|         |                         params[0..n] : the parameters of method                       |
+|         |                            returnObj : the returned object of method                  |
+|         |                             throwExp : the throw exception of method                  |
+|         |                             isReturn : the method ended by return                     |
+|         |                              isThrow : the method ended by throwing exception         |
++---------+---------------------------------------------------------------------------------------+
+| EXAMPLE | watch -Eb org\.apache\.commons\.lang\.StringUtils isBlank params[0]                   |
+|         | watch -b org.apache.commons.lang.StringUtils isBlank params[0]                        |
+|         | watch -f org.apache.commons.lang.StringUtils isBlank returnObj                        |
+|         | watch -bf *StringUtils isBlank params[0]                                              |
+|         | watch *StringUtils isBlank params[0]                                                  |
+|         | watch *StringUtils isBlank params[0] params[0].length==1                              |
++---------+---------------------------------------------------------------------------------------+
 Affect(row-cnt:1) cost in 21 ms.
 ```
 
@@ -152,9 +176,8 @@ BTW：我的英语不怎么好，所以这里的解释我都尽量用百度翻�
 
 ## **sc**
 
-“Search-Class”的简写，这个命令能搜索出所有已经加载到JVM中的Class信息，这个命令有两个参数`[S]`和`[d]`，
+“Search-Class”的简写，这个命令能搜索出所有已经加载到JVM中的Class信息。
 
- * -S : 如果当前被搜索中的类是接口、普通类等，sc命令会将其下所有的子类全部搜素出来。
  * -d : 输出当前类的详细信息，详细的信息会包括这个类所加载的原始文件来源、类的声明、加载的ClassLoader等详细信息，如果一个类被多个ClassLoader所加载，则会出现多次。
 
 ### 命令使用参考
@@ -347,6 +370,51 @@ Affect(class-cnt:1 , method-cnt:1) cost in 48 ms.
 
 - [10,1ms]的含义，`10`所代表的含义是：当前节点的整体耗时；`1`的含义是：当前节点在当前步骤的耗时；两者之间用逗号分割，单位为毫秒。
 
+## **ptrace**
+
+### 命令解释
+
+命令为`trace`命令的强化版，通过指定渲染路径来完成对方法执行路径的渲染过程
+
+命令能主动搜索`tracing-path-pattern`所渲染的路径，渲染和统计整个调用链路上的所有性能开销和追踪调用链路。
+
+### 参数说明
+
+命令有以下参数
+
+ * `class-pattern`：类名表达式匹配
+ * `method-pattern`：方法名表达式匹配
+ * `tracing-path-pattern`：渲染路径表达式匹配
+ * `condition-express`：渲染条件表达式
+ * `[t]`：记录下渲染路径上所有方法的入参与返回值，记录下的返回值可以与`tt`命令联动
+
+### 使用例子
+
+```
+ga?>ptrace *Test printAddress com.alibaba* -t
+Press Ctrl+D to abort.
+Affect(class-cnt:4 , method-cnt:18) cost in 201 ms.
+`---pTracing for : thread_name="main" thread_id=0x1;is_daemon=false;priority=5;process=21296;
+    `---[21,21ms] com.alibaba.AgentTest:printAddress(); index=1011;
+        +---[0,0ms] com.alibaba.Address:getAddressId(); index=1008;
+        +---[21,21ms] com.alibaba.AgentTest:print$1(); index=1010;
+        |   +---[21,21ms] com.alibaba.AgentTest:printThrowException(); index=1009;
+        |   |   `---[21,0ms] throw:java.lang.RuntimeException
+        |   `---[21,0ms] throw:java.lang.RuntimeException
+        `---[21,0ms] throw:java.lang.RuntimeException
++----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|    INDEX | PROCESS-ID |            TIMESTAMP |   COST(ms) |   IS-RET |   IS-EXP |          OBJECT |                          CLASS |                         METHOD |
++----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1008 |      21296 |  2015-10-06 16:15:45 |          0 |     true |    false |      0x74bfdd66 |                        Address |                   getAddressId |
++----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1009 |      21296 |  2015-10-06 16:15:45 |         21 |    false |     true |       0x6646153 |                      AgentTest |            printThrowException |
++----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1010 |      21296 |  2015-10-06 16:15:45 |         21 |    false |     true |       0x6646153 |                      AgentTest |                        print$1 |
++----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+|     1011 |      21296 |  2015-10-06 16:15:45 |         21 |    false |     true |       0x6646153 |                      AgentTest |                   printAddress |
++----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+```
+
 ## **watch**
 
 ### 命令解释
@@ -361,7 +429,6 @@ watch的参数比较多，主要是因为它能在4个不同的场景观察对�
  * `[e]`：在**方法抛出异常之后**环节观察
  * `[s]`：在**方法正常返回之后**环节观察
  * `[f]`：在**方法结束之后**(正常返回和异常返回)环节观察
- * `[S]`：参考`sc`命令的同名参数
  
 watch同是需要输入3个隐性参数
 
@@ -411,7 +478,6 @@ Affect(class-cnt:1 , method-cnt:1) cost in 43 ms.
  * `[i:]`：指定调用记录，若单独使用时，则会输出指定时间片段内的方法调用信息。一般与`[p]`、`[d]`、`[w:]`命令共同使用
  * `[w:]`：查看当前时间片段下的方法调用，其所承载的是一个groovy表达式，表达式的拼接内容同`watch`命令中的`p`参数
  * `[s:]`：搜索当前记录下的时间片段，过滤出符合搜索要求的时间片段集合。使用groovy表达式
- * `[S]`：参考`sc`命令的同名参数
  * `class-pattern`：类匹配表达式
  * `method-pattern`：方法匹配表达式
 
@@ -529,7 +595,6 @@ Affect(row-cnt:8) cost in 6 ms.
 
 ### 参数说明
 
- * `[S]`：参考`sc`命令的同名参数
  * `class-pattern`：类匹配表达式
  * `method-pattern`：方法匹配表达式
 
