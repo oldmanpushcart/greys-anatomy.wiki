@@ -767,14 +767,15 @@ Affect(class-cnt:1 , method-cnt:1) cost in 48 ms.
 
  * `class-pattern`：类名表达式匹配
  * `method-pattern`：方法名表达式匹配
- * `tracing-path-pattern`：渲染路径表达式匹配
  * `condition-express`：渲染条件表达式
  * `[t]`：记录下渲染路径上所有方法的入参与返回值，记录下的返回值可以与`tt`命令联动
+
+* `--path`和`--Epath`：渲染路径表达式匹配，该参数可多次使用
 
 ### 使用例子
 
 ```
-ga?>ptrace *Test printAddress com.alibaba* -t
+ga?>ptrace *Test printAddress --path com.alibaba* -t
 Press Ctrl+D to abort.
 Affect(class-cnt:4 , method-cnt:18) cost in 201 ms.
 `---pTracing for : thread_name="main" thread_id=0x1;is_daemon=false;priority=5;process=21296;

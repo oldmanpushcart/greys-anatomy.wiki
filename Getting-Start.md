@@ -59,6 +59,7 @@ Greys是一个C/S架构的程序，所以当Client访问到Server时，Server会
 |[sm](Commands#sm)|查看已加载的方法信息|
 |[monitor](Commands#monitor)|方法执行监控|
 |[trace](Commands#trace)|渲染方法内部调用路径，并输出方法路径上的每个节点上耗时|
+|[ptrace](Commands#ptrace)|强化版的`trace`命令。通过指定渲染路径，并可记录下路径中所有方法的入参、返值；与`tt`命令联动。|
 |[watch](Commands#watch)|方法执行数据观测|
 |[tt](Commands#tt)<br/>[详细用法](TimeTunnel)|方法执行数据的时空隧道，记录下指定方法每次调用的入参和返回信息，并能对这些不同的时间下调用进行观测|
 |[stack](Commands#stack)|输出当前方法被调用的调用路径|
