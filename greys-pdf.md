@@ -427,7 +427,7 @@ ga?>
 
 |命令|说明|
 |--:|:--|
-|[help](#command-help)|查看命令的帮助文档，每个命令和参数都有很详细的说明|
+|[help](#help命令)|查看命令的帮助文档，每个命令和参数都有很详细的说明|
 |[sc](#command-sc)|查看JVM已加载的类信息|
 |[sm](#command-sm)|查看已加载的方法信息|
 |[monitor](#command-monitor)|方法执行监控|
@@ -444,7 +444,7 @@ ga?>
 |[options](#command-options)|隐藏命令，控制greys的核心开关|
 
 
-### <span id="command-help">help命令</span>
+### help命令
 
 `help`命令会是你第一个在Greys中使用的命令，也会是今后使用最频繁的命令之一，当你在使用的过程中有任何不熟悉的疑问，请直接`help`吧～
 
