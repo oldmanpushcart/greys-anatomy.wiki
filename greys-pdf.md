@@ -183,7 +183,7 @@ Greys支持在线安装和本地安装两种安装方案，安装即可用，推
 
   1. 下载最新版本的GREYS
 
-     > http://ompc.oss.aliyuncs.com/greys/greys-VERSION-bin.zip
+     > http://ompc.oss.aliyuncs.com/greys/release/greys-VERSION-bin.zip
          
      最新的***VERSION***版本请参考[主页信息](https://github.com/oldmanpushcart/greys-anatomy)
 
