@@ -1424,7 +1424,7 @@ download file failed!
      我在启动Greys的时候报这样的错误
 
      ```shell
-     $:> ./greys  11063
+     $:> ./greys.sh 11063
      start greys failed, because : No such process
      ```
 
@@ -1440,7 +1440,7 @@ download file failed!
      我在启动Greys的时候报这样的错误
 
      ```shell
-     $:> sudo -u admin ./greys  12592
+     $:> sudo -u admin ./greys.sh 12592
      密码：
      start greys failed, because : Unable to open socket file: target process not responding or HotSpot VM not loaded
      ```
