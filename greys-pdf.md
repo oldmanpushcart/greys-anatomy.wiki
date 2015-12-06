@@ -428,20 +428,20 @@ ga?>
 |命令|说明|
 |--:|:--|
 |[help](#help命令)|查看命令的帮助文档，每个命令和参数都有很详细的说明|
-|[sc](#command-sc)|查看JVM已加载的类信息|
-|[sm](#command-sm)|查看已加载的方法信息|
-|[monitor](#command-monitor)|方法执行监控|
-|[trace](#command-trace)|渲染方法内部调用路径，并输出方法路径上的每个节点上耗时|
-|[ptrace](#command-trace)|强化版的`trace`命令。通过指定渲染路径，并可记录下路径中所有方法的入参、返值；与`tt`命令联动。|
-|[watch](#command-watch)|方法执行数据观测|
-|[tt](#command-tt)|方法执行数据的时空隧道，记录下指定方法每次调用的入参和返回信息，并能对这些不同的时间下调用进行观测|
-|[stack](#command-stack)|输出当前方法被调用的调用路径|
-|[version](#command-version)|输出当前目标Java进程所加载的Greys版本号|
-|[quit](#command-quit)|退出greys客户端|
-|[shutdown](#command-shutdown)|关闭greys服务端|
-|[reset](#command-reset)|重置增强类，将被greys增强过的类全部还原|
-|[jvm](#command-jvm)|查看当前JVM的信息|
-|[options](#command-options)|隐藏命令，控制greys的核心开关|
+|[sc](#sc命令)|查看JVM已加载的类信息|
+|[sm](#sm命令)|查看已加载的方法信息|
+|[monitor](#monitor命令)|方法执行监控|
+|[trace](#trace命令)|渲染方法内部调用路径，并输出方法路径上的每个节点上耗时|
+|[ptrace](#ptrace命令)|强化版的`trace`命令。通过指定渲染路径，并可记录下路径中所有方法的入参、返值；与`tt`命令联动。|
+|[watch](#watch命令)|方法执行数据观测|
+|[tt](#tt命令)|方法执行数据的时空隧道，记录下指定方法每次调用的入参和返回信息，并能对这些不同的时间下调用进行观测|
+|[stack](#stack命令)|输出当前方法被调用的调用路径|
+|[version](#version命令)|输出当前目标Java进程所加载的Greys版本号|
+|[quit](#quit命令)|退出greys客户端|
+|[shutdown](#shutdown命令)|关闭greys服务端|
+|[reset](#reset命令)|重置增强类，将被greys增强过的类全部还原|
+|[session](#session命令)|查看当前会话|
+|[jvm](#jvm命令)|查看当前JVM的信息|
 
 
 ### help命令
@@ -598,7 +598,7 @@ ga?>
 
   - `class-pattern`／`method-pattern`，这两个参数为隐性参数，即在输入的时候不需要特意声明参数。`class-pattern`为`类路径.类名称`的表达式匹配，`method-pattern`则为方法名的表达式匹配。
 
-### <span id="command-sc">sc命令</span>
+### sc命令
 
 “Search-Class”的简写，这个命令能搜索出所有已经加载到JVM中的Class信息。
 
@@ -672,7 +672,7 @@ Affect(row-cnt:1) cost in 9 ms.
 ga?>
 ```
 
-### <span id="command-sm">sm命令</span>
+### sm命令
 
 “Search-Method”的简写，这个命令能搜索出所有已经加载了Class信息的方法信息。
 
@@ -728,7 +728,7 @@ Affect(row-cnt:4) cost in 9 ms.
 ga?>
 ```
 
-### <span id="command-monitor">monitor命令</span>
+### monitor命令
 
 对匹配`class-pattern`／`method-pattern`的类.方法的调用进行监控。
 
@@ -781,7 +781,7 @@ Affect(class-cnt:1 , method-cnt:1) cost in 22 ms.
 
   ```
 
-### <span id="command-trace">trace命令</span>
+### trace命令
 
 命令能主动搜索`class-pattern`／`method-pattern`所渲染的方法调用路径，渲染和统计整个调用链路上的所有性能开销和追踪调用链路。
 
@@ -821,7 +821,7 @@ Affect(class-cnt:1 , method-cnt:1) cost in 19 ms.
   `[10,1ms]`的含义，`10`所代表的含义是：当前节点的整体耗时；`1`的含义是：当前节点在当前步骤的耗时；两者之间用逗号分割，单位为毫秒。
 
 
-### <span id="command-ptrace">ptrace命令</span>
+### ptrace命令
 
 - **命令解释**
 
@@ -890,7 +890,7 @@ Affect(class-cnt:10 , method-cnt:36) cost in 148 ms.
 ```
 
 
-### <span id="command-watch">watch命令</span>
+### watch命令
 
 能方便的让你观察到指定方法的调用情况。能观察到的范围为：`返回值`、`抛出异常`、`入参`，通过编写OGNL表达式进行对应变量的查看。
 
@@ -939,7 +939,7 @@ Affect(class-cnt:1 , method-cnt:1) cost in 34 ms.
 ]
 ```
 
-### <span id="command-tt">tt命令</span>
+### tt命令
 
 时间隧道命令是我在使用`watch`命令进行问题排查的时候衍生出来的想法。`watch`虽然很方便和灵活，但需要提前想清楚观察表达式的拼写，这对排查问题而言要求太高，因为很多时候我们并不清楚问题出自于何方，只能靠蛛丝马迹进行猜测。
 
@@ -1183,7 +1183,7 @@ ga?>
      需要强调的是，`tt`命令是将当前环境的对象引用保存起来，但仅仅也只能保存一个引用而已。如果方法内部对入参进行了变更，或者返回的对象经过了后续的处理，那么在`tt`查看的时候将无法看到当时最准确的值。这也是为什么`watch`命令存在的意义。
 
 
-### <span id="command-stack">stack命令</span>
+### stack命令
 
 很多时候我们都知道一个方法被执行，但这个方法被执行的路径非常多。或者你根本就不知道这个方法是从那里被执行了，正在郁闷，正在彷徨。此时你需要的是stack命令。
 
@@ -1211,17 +1211,17 @@ thread_name="agent-test-address-printer" thread_id=0xb;is_daemon=false;priority=
         at com.alibaba.AgentTest$3.null(null:-1)
 ```
 
-### <span id="command-version">version命令</span>
+### version命令
 
 这估计是最好理解的一个命令了，输出当前Greys的版本号，这里输出的版本号不是Client的版本，而是当前加载到目标Java进程中的Greys版本。
 
-### <span id="command-quit">quit命令</span>
+### quit命令
 
 这里说明下与`shutdown`命令的区别，`quit`命令仅仅是将客户端关闭，而不会将目标Java进程中的与Greys的Server关闭。所以如果仅仅是希望简单的推出Greys控制台，则使用`quit`命令足矣。
 
 一旦Greys控制台退出，控制台所绑定的Session将会被关闭，Session上所有存活的事务也都会被中止并释放。
 
-### <span id="command-shutdown">shutdown命令</span>
+### shutdown命令
 
 命令执行后将会完成两件事：
 
@@ -1229,11 +1229,11 @@ thread_name="agent-test-address-printer" thread_id=0xb;is_daemon=false;priority=
 
 - 重置所有被Greys所增强的类。同`reset`命令。
 
-### <span id="command-reset">reset命令</span>
+### reset命令
 
 重置指定被Greys所增强的类。
 
-### <span id="command-session">session命令</span>
+### session命令
 
 会话命令是在1.6版本之后新增，整个命令的定位是维护好会话级的参数。目前可修改的就一个字符集。
 
@@ -1276,7 +1276,7 @@ change charset before[UTF-8] -> new[GBK]
 Affect(row-cnt:1) cost in 26 ms.
 ```
 
-### <span id="command-jvm">jvm命令</span>
+### jvm命令
 
 查看当前JVM的信息，无参数。
 
