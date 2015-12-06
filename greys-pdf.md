@@ -201,7 +201,7 @@ Greys支持在线安装和本地安装两种安装方案，安装即可用，推
 
   通常这样的原因你需要检查你的网络是否畅通，核对是否能正确访问这个网址
 
-  [http://ompc.oss.aliyuncs.com/greys/greys.zip](http://ompc.oss.aliyuncs.com/greys/greys.sh)
+  [http://ompc.oss.aliyuncs.com/greys/greys.sh](http://ompc.oss.aliyuncs.com/greys/greys.sh)
 
   ```shell
   downloading...
