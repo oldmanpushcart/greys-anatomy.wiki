@@ -1381,12 +1381,13 @@ download file failed!
 
    - **答：**
 
-     安装在`/tmp/greys/`目录下，该目录下一共有两个重要文件
+     安装在`/tmp/greys/`目录下，该目录下一共有三个重要文件
 
-     - /tmp/greys/greys.jar
+     - /tmp/greys/greys-agent.jar
+     - /tmp/greys/greys-core.jar
      - /tmp/greys/greys.sh
 
-     其中`greys.jar`为greys的程序主体，启动类、加载类都在这个jar包当中。`greys.sh`为一个可执行脚本，为Greys的入口。
+     其中`greys-core.jar`为greys的程序主体，启动类、加载类都在这个jar包当中；`greys-agent.jar`则为目标JVM的加载引导程序；`greys.sh`为一个可执行脚本，为Greys的启动脚本。
 
 1. **如何删除**
 
@@ -1407,7 +1408,7 @@ download file failed!
      我在启动Greys的时候报这样的错误
 
      ```shell
-     $:> ./greys  11064
+     $:> ./greys.sh 11064
      start greys failed, because : Operation not permitted
      ```
 
