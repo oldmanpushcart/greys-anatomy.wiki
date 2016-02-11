@@ -272,7 +272,7 @@ function throwing(output, advice, context){
 
 - **执行结果**
 
-  ```shell
+  ```
   ga?>js *Test printAddress https://raw.githubusercontent.com/oldmanpushcart/images/master/greys/logger.js
   Press Ctrl+D to abort.
   Affect(class-cnt:1 , method-cnt:1) cost in 50 ms.
@@ -293,5 +293,3 @@ Caused by: java.lang.RuntimeException: test
   2016-02-11 14:35:54.292 com.alibaba.AgentTest printAddress : cost=0ms;params[8145];return[1];
   2016-02-11 14:35:55.310 com.alibaba.AgentTest printAddress : cost=0ms;params[8146];return[2];
   ```
-   
-- **脚本分析**
