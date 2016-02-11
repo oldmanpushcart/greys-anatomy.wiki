@@ -277,7 +277,7 @@ function throwing(output, advice, context){
   Press Ctrl+D to abort.
   Affect(class-cnt:1 , method-cnt:1) cost in 50 ms.
   2016-02-11 14:35:52.101 com.alibaba.AgentTest printAddress : cost=1ms;params[8142];return[2];
-2016-02-11 14:35:53.229 com.alibaba.AgentTest printAddress : cost=0ms;params[8144];throwing[com.alibaba.AddressException: java.lang.RuntimeException: test];
+  2016-02-11 14:35:53.229 com.alibaba.AgentTest printAddress : cost=0ms;params[8144];throwing[com.alibaba.AddressException: java.lang.RuntimeException: test];
   com.alibaba.AddressException: java.lang.RuntimeException: test
       at com.alibaba.manager.DefaultAddressManager.toStringPass1(DefaultAddressManager.java:22)
       at com.alibaba.manager.DefaultAddressManager.toString(DefaultAddressManager.java:15)
@@ -292,6 +292,6 @@ Caused by: java.lang.RuntimeException: test
 
   2016-02-11 14:35:54.292 com.alibaba.AgentTest printAddress : cost=0ms;params[8145];return[1];
   2016-02-11 14:35:55.310 com.alibaba.AgentTest printAddress : cost=0ms;params[8146];return[2];
-```
+  ```
    
 - **脚本分析**
