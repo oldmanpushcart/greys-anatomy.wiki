@@ -279,11 +279,11 @@ function throwing(output, advice, context){
   2016-02-11 14:35:52.101 com.alibaba.AgentTest printAddress : cost=1ms;params[8142];return[2];
   2016-02-11 14:35:53.229 com.alibaba.AgentTest printAddress : cost=0ms;params[8144];throwing[com.alibaba.AddressException: java.lang.RuntimeException: test];
   com.alibaba.AddressException: java.lang.RuntimeException: test
-      at com.alibaba.manager.DefaultAddressManager.toStringPass1(DefaultAddressManager.java:22)
-      at com.alibaba.manager.DefaultAddressManager.toString(DefaultAddressManager.java:15)
-      at com.alibaba.AgentTest.printAddress(AgentTest.java:80)
-      at com.alibaba.AgentTest.access$300(AgentTest.java:7)
-      at com.alibaba.AgentTest$3.run(AgentTest.java:53)
+    at com.alibaba.manager.DefaultAddressManager.toStringPass1(DefaultAddressManager.java:22)
+    at com.alibaba.manager.DefaultAddressManager.toString(DefaultAddressManager.java:15)
+    at com.alibaba.AgentTest.printAddress(AgentTest.java:80)
+    at com.alibaba.AgentTest.access$300(AgentTest.java:7)
+    at com.alibaba.AgentTest$3.run(AgentTest.java:53)
 Caused by: java.lang.RuntimeException: test
       at com.alibaba.manager.DefaultAddressManager.throwRuntimeException(DefaultAddressManager.java:39)
       at com.alibaba.manager.DefaultAddressManager.toStringPass2(DefaultAddressManager.java:29)
