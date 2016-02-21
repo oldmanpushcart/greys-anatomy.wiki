@@ -436,6 +436,7 @@ ga?>
 |[watch](#watch命令)|方法执行数据观测|
 |[tt](#tt命令)|方法执行数据的时空隧道，记录下指定方法每次调用的入参和返回信息，并能对这些不同的时间下调用进行观测|
 |[stack](#stack命令)|输出当前方法被调用的调用路径|
+|[js](#js命令)|支持使用JavaScript脚本；支持CommonJS部分规范模块化（BMD规范）|
 |[version](#version命令)|输出当前目标Java进程所加载的Greys版本号|
 |[quit](#quit命令)|退出greys客户端|
 |[shutdown](#shutdown命令)|关闭greys服务端|
@@ -470,6 +471,7 @@ ga?>help
 |   ptrace | Display the detailed thread path stack of specified class and method             |
 +----------+----------------------------------------------------------------------------------+
 |    trace | Display the detailed thread stack of specified class and method                  |
+|       js | Enhanced JavaScript                                                              |
 +----------+----------------------------------------------------------------------------------+
 |  session | Display current session information                                              |
 +----------+----------------------------------------------------------------------------------+
@@ -1209,6 +1211,108 @@ thread_name="agent-test-address-printer" thread_id=0xb;is_daemon=false;priority=
         at com.alibaba.AgentTest.access$300(AgentTest.java:7)
         at com.alibaba.AgentTest$3.null(null:-1)
 ```
+
+### js命令
+
+`js`命令几经波折，几乎在两个重要版本中绝迹，所以我不得不先介绍这个命令的历史背景。
+
+在GREYS的`1.5`版本时代，字节码增强使用的是`javassist`进行，里面的黑盒严重，我比较难介入和调试其中的字节码生成过程。在这种情况下我们发现了一个[JavaScript引擎rhino与Javassist结合存在严重漏洞](https://github.com/oldmanpushcart/greys-anatomy/issues/27)的问题却没有更多调试的手段。
+
+考虑到性能、后续扩展的发展，GREYS从`1.6`开始替换成`asm`，之后我拥有了最精细的字节码控制权限。在`1.7.4.0`版本中我恢复了GREYS对JavaScript的支持，并通过了之前BUG的测试。一切正常。
+
+现有的GREYS命令不能完全满足所有人的需求，有一些需要根据业务场景进行个性化处理的场景，现有的GREYS命令就比较难支持了。
+
+> 比如我需要查看目标JVM中所有SQL的执行情况，因为`java.sql.PreparedStatement`在不同的JDBC协议实现下，存储的原生SQL获取的方式也不尽相同，JDBC规范中并未提供标准的API获取原生的SQL。这个时候需要对原生SQL进行统计就必须进行个性化开发。
+
+- **参数说明**
+
+  |参数名称|参数说明|
+|---:|:---|
+|[c:]|指定脚本字符编码|
+|[E]|支持正则表达式匹配|
+|*class-pattern*|类名表达式匹配|
+|*method-pattern*|方法名表达式匹配|
+|*script-path*|脚本存放位置，支持`HTTP`/`HTTPS`|
+
+- **使用例子**
+
+  - 运行第一个JavaScript
+
+     - 目标
+
+         我们编写一个`watch.js`脚本，这个脚本的主要是在方法运行之前输出方法的大概信息。类似于
+
+         ```
+         watch -b *Test print* clazz.name+"."+method.name+"()"
+         ```
+
+     - 步骤
+
+          1. 首先我们先生成一个脚本文件
+
+              ```
+              touch /tmp/watch.js
+              ```
+    
+              然后往里面写入以下内容
+    
+              ```javascript
+              require(['greys'], function (greys) {
+                  greys.watching({
+     
+                      before: function (o, a) {
+                          o.println(a.clazz.name+"."+a.method.name+"()");
+                      },
+     
+                  });
+              })
+              ```
+    
+         1. 接下来启动GREYS之行命令运行
+
+               ```
+               js *Test print* /tmp/watch.js
+               ```
+        
+               执行效果
+        
+               ```
+               ga?>js *Test print* /tmp/watch.js
+       Press Ctrl+D to abort.
+       Affect(class-cnt:1 , method-cnt:2) cost in 35 ms.
+       com.alibaba.AgentTest.printAddress()
+       com.alibaba.AgentTest.printUser()
+       com.alibaba.AgentTest.printAddress()
+       com.alibaba.AgentTest.printUser()
+       com.alibaba.AgentTest.printUser()
+       com.alibaba.AgentTest.printAddress()
+             ```
+    
+  - 运行一个远程的JavaScript
+
+     除了本地临时写代码之外，你也可以将平时积累好的脚本代码放在远程服务端（比如Github），可以使用远程加载的方式运行。
+
+     我在Github上提前准备了一个`watch.js`文件，内容和原来差不多
+
+     - 执行命令
+
+         ```
+         js *Test print* https://raw.githubusercontent.com/oldmanpushcart/images/master/greys/watch.js
+         ```
+  
+       - 执行效果
+
+         ```
+         ga?>js *Test print* https://raw.githubusercontent.com/oldmanpushcart/images/master/greys/watch.js
+       Press Ctrl+D to abort.
+       Affect(class-cnt:1 , method-cnt:2) cost in 43 ms.
+       call from remote script: com.alibaba.AgentTest.printUser()
+       call from remote script: com.alibaba.AgentTest.printAddress()
+       call from remote script: com.alibaba.AgentTest.printUser()
+       call from remote script: com.alibaba.AgentTest.printAddress()
+       ``` 
+
+更详细的命令帮助可以见[JavaScriptSupport](https://github.com/oldmanpushcart/greys-anatomy/wiki/JavaScriptSupport)
 
 ### version命令
 
