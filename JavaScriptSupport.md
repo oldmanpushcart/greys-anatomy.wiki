@@ -396,7 +396,7 @@ define(['json'],function(json){
 
 套用上边的解释格式说就是，BMD是`gblocking.js`在推广过程中对模块定义的规范化产出。`gblocking.js`是我为了在GREYS上支持CJS所重复造的半个轮子。
 
-代码见Github[gblocking.js](https://github.com/oldmanpushcart/greys-anatomy/blob/master/core/src/main/resources/com/github/ompc/greys/core/res/javascript/gblocking.js)
+代码见[gblocking.js](https://github.com/oldmanpushcart/greys-anatomy/blob/master/core/src/main/resources/com/github/ompc/greys/core/res/javascript/gblocking.js)
 
 ### 重复造的半个轮子
 
