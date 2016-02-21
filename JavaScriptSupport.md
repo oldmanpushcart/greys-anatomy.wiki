@@ -408,9 +408,9 @@ BMD全称是`BlockingModuleDefine`，很明显，这里对模块的加载是同�
 
 Rhino在1.7-RC3之后才支持CommonJS，Nashorn也能支持（测试通过），但我的目标是跨JVM6+版本中完美运行，所以我需要考虑到JVM之间的兼容性问题。
 
-当然我也可以让GREYS自己带一个Rhino的实现，只增加2M的空间。但Rhino相比Nashorn而言，性能差了好几个数量级。究其原因就在于Nashorn使用了JVM7中新的字节码`invokedynamics`，所以能玩的花样和性能都不可同日而语。
+当然我也可以让GREYS自己带一个Rhino的实现，只增加2M的空间(GREYS才3M)。但Rhino相比Nashorn而言，性能差了好几个数量级。究其原因就在于Nashorn使用了JVM7中新的字节码`invokedynamics`，所以能玩的花样和性能都不可同日而语。
 
-同样的，因为Nashorn依赖了JVM7的规范，而GREYS需要支持JVM6的版本，在这个上边最终权衡下，我基于JVM6所带的Rhino引擎支持的ES5规范下，自己实现和造了这个轮子。
+同样的，因为Nashorn依赖了JVM7的规范，所以并不能在JVM6中依赖上Nashorn的Jar包（他也没打）。而GREYS需要支持JVM6的版本。在这个上边最终权衡下，我基于JVM6所带的Rhino引擎支持的ES5规范下，自己实现和造了这个轮子。
 
 > 关键是，这个轮子并不难，我就花了1个通宵。
 > 
