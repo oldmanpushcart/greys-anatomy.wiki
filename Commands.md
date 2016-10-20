@@ -7,7 +7,7 @@
 帮助文档分成**Useage**、**Options**、**Example**三个区域，分别是**用途说明**、**参数列表**、**实际例子**
 
 ```
-ga?>help session
+ga?>help sessioncc
 +---------+--------------------------------------+
 |   USAGE | -[c:]                                |
 |         | Show the session state.              |
