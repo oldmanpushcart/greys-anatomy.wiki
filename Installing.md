@@ -20,7 +20,7 @@ curl -sLk http://ompc.oss.aliyuncs.com/greys/install.sh|sh
 
    http://ompc.oss.aliyuncs.com/greys/release/greys-VERSION-bin.zip
    
-   最新的***VERSION***版本请参考[主页信息](https://github.com/oldmanpushcart/greys-anatomy)
+   最新的***VERSION***版本请参考[主页信息](https://raw.githubusercontent.com/oldmanpushcart/greys-anatomy/master/core/src/main/resources/com/github/ompc/greys/core/res/version)
    
 1. 解压zip文件后，执行以下命令
 
