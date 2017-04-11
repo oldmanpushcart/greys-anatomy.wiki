@@ -452,42 +452,42 @@ ga?>
   进入Greys的欢迎界面后，所有命令都可以通过`help`获取帮助。此时你直接输入一个help，Greys则会返回所有命令的大概用途介绍。
 
   ```
-ga?>help
-+----------+----------------------------------------------------------------------------------+
-|       sc | Search all the classes loaded by JVM                                             |
-+----------+----------------------------------------------------------------------------------+
-|       sm | Search the method of classes loaded by JVM                                       |
-+----------+----------------------------------------------------------------------------------+
-|  monitor | Monitor the execution of specified Class and its method                          |
-+----------+----------------------------------------------------------------------------------+
-|    watch | Display the details of specified class and method                                |
-+----------+----------------------------------------------------------------------------------+
-|       tt | Time Tunnel                                                                      |
-+----------+----------------------------------------------------------------------------------+
-|    stack | Display the stack trace of specified class and method                            |
-+----------+----------------------------------------------------------------------------------+
-|   ptrace | Display the detailed thread path stack of specified class and method             |
-+----------+----------------------------------------------------------------------------------+
-|    trace | Display the detailed thread stack of specified class and method                  |
-|       js | Enhanced JavaScript                                                              |
-+----------+----------------------------------------------------------------------------------+
-|  session | Display current session information                                              |
-+----------+----------------------------------------------------------------------------------+
-|     quit | Quit Greys console                                                               |
-+----------+----------------------------------------------------------------------------------+
-|  version | Display Greys version                                                            |
-+----------+----------------------------------------------------------------------------------+
-|      jvm | Display the target JVM information                                               |
-+----------+----------------------------------------------------------------------------------+
-|    reset | Reset all the enhanced classes                                                   |
-+----------+----------------------------------------------------------------------------------+
-| shutdown | Shut down Greys server and exit the console                                      |
-+----------+----------------------------------------------------------------------------------+
-|     help | Display Greys Help                                                               |
-+----------+----------------------------------------------------------------------------------+
-Affect(row-cnt:1) cost in 9 ms.
-ga?>
-```
+  ga?>help
+  +----------+----------------------------------------------------------------------------------+
+  |       sc | Search all the classes loaded by JVM                                             |
+  +----------+----------------------------------------------------------------------------------+
+  |       sm | Search the method of classes loaded by JVM                                       |
+  +----------+----------------------------------------------------------------------------------+
+  |  monitor | Monitor the execution of specified Class and its method                          |
+  +----------+----------------------------------------------------------------------------------+
+  |    watch | Display the details of specified class and method                                |
+  +----------+----------------------------------------------------------------------------------+
+  |       tt | Time Tunnel                                                                      |
+  +----------+----------------------------------------------------------------------------------+
+  |    stack | Display the stack trace of specified class and method                            |
+  +----------+----------------------------------------------------------------------------------+
+  |   ptrace | Display the detailed thread path stack of specified class and method             |
+  +----------+----------------------------------------------------------------------------------+
+  |    trace | Display the detailed thread stack of specified class and method                  |
+  |       js | Enhanced JavaScript                                                              |
+  +----------+----------------------------------------------------------------------------------+
+  |  session | Display current session information                                              |
+  +----------+----------------------------------------------------------------------------------+
+  |     quit | Quit Greys console                                                               |
+  +----------+----------------------------------------------------------------------------------+
+  |  version | Display Greys version                                                            |
+  +----------+----------------------------------------------------------------------------------+
+  |      jvm | Display the target JVM information                                               |
+  +----------+----------------------------------------------------------------------------------+
+  |    reset | Reset all the enhanced classes                                                   |
+  +----------+----------------------------------------------------------------------------------+
+  | shutdown | Shut down Greys server and exit the console                                      |
+  +----------+----------------------------------------------------------------------------------+
+  |     help | Display Greys Help                                                               |
+  +----------+----------------------------------------------------------------------------------+
+  Affect(row-cnt:1) cost in 9 ms.
+  ga?>
+  ```
 
   > *嗯，囋囋，我知道我的英文翻译很烂，就不用吐槽了。期望能有人能帮我重新打理英文的帮助界面和英文xwiki，小生感激不尽！*
 
@@ -496,99 +496,99 @@ ga?>
   help命令同时也支持对其他命令的一个解释说明，比如我们键入`help watch`，greys将会返回`watch`命令的所有参数解释、用法介绍等详细信息。
 
   ```
-ga?>help watch
-+---------+----------------------------------------------------------------------------------+
-|   USAGE | -[bfesx:En:] class-pattern method-pattern express condition-express              |
-|         | Display the details of specified class and method                                |
-+---------+----------------------------------------------------------------------------------+
-| OPTIONS |              [b] | Watch before invocation                                       |
-|         | -----------------+-------------------------------------------------------------- |
-|         |              [f] | Watch after invocation                                        |
-|         | -----------------+-------------------------------------------------------------- |
-|         |              [e] | Watch after throw exception                                   |
-|         | -----------------+-------------------------------------------------------------- |
-|         |              [s] | Watch after successful invocation                             |
-|         | -----------------+-------------------------------------------------------------- |
-|         |             [x:] | Expand level of object (0 by default)                         |
-|         | -----------------+-------------------------------------------------------------- |
-|         |              [E] | Enable regular expression to match (wildcard matching by def  |
-|         |                  | ault)                                                         |
-|         | -----------------+-------------------------------------------------------------- |
-|         |             [n:] | Threshold of execution times                                  |
-|         | -----------------+-------------------------------------------------------------- |
-|         |    class-pattern | Path and classname of Pattern Matching                        |
-|         | -----------------+-------------------------------------------------------------- |
-|         |   method-pattern | Method of Pattern Matching                                    |
-|         | -----------------+-------------------------------------------------------------- |
-|         |          express | express, write by OGNL.                                       |
-|         |                  |                                                               |
-|         |                  | FOR EXAMPLE    params[0]                                      |
-|         |                  |     params[0]+params[1]                                       |
-|         |                  |     returnObj                                                 |
-|         |                  |     throwExp                                                  |
-|         |                  |     target                                                    |
-|         |                  |     clazz                                                     |
-|         |                  |     method                                                    |
-|         |                  |                                                               |
-|         |                  | THE STRUCTURE                                                 |
-|         |                  |           target : the object                                 |
-|         |                  |            clazz : the object's class                         |
-|         |                  |           method : the constructor or method                  |
-|         |                  |     params[0..n] : the parameters of method                   |
-|         |                  |        returnObj : the returned object of method              |
-|         |                  |         throwExp : the throw exception of method              |
-|         |                  |         isReturn : the method ended by return                 |
-|         |                  |          isThrow : the method ended by throwing exception     |
-|         | -----------------+-------------------------------------------------------------- |
-|         |  condition-expre | Conditional expression by OGNL                                |
-|         |               ss |                                                               |
-|         |                  | FOR EXAMPLE                                                   |
-|         |                  |      TRUE : 1==1                                              |
-|         |                  |      TRUE : true                                              |
-|         |                  |     FALSE : false                                             |
-|         |                  |      TRUE : params.length>=0                                  |
-|         |                  |     FALSE : 1==2                                              |
-|         |                  |                                                               |
-|         |                  | THE STRUCTURE                                                 |
-|         |                  |           target : the object                                 |
-|         |                  |            clazz : the object's class                         |
-|         |                  |           method : the constructor or method                  |
-|         |                  |     params[0..n] : the parameters of method                   |
-|         |                  |        returnObj : the returned object of method              |
-|         |                  |         throwExp : the throw exception of method              |
-|         |                  |         isReturn : the method ended by return                 |
-|         |                  |          isThrow : the method ended by throwing exception     |
-+---------+----------------------------------------------------------------------------------+
-| EXAMPLE | watch -Eb org\.apache\.commons\.lang\.StringUtils isBlank params[0]              |
-|         | watch -b org.apache.commons.lang.StringUtils isBlank params[0]                   |
-|         | watch -f org.apache.commons.lang.StringUtils isBlank returnObj                   |
-|         | watch -bf *StringUtils isBlank params[0]                                         |
-|         | watch *StringUtils isBlank params[0]                                             |
-|         | watch *StringUtils isBlank params[0] params[0].length==1                         |
-+---------+----------------------------------------------------------------------------------+
-Affect(row-cnt:1) cost in 15 ms.
-ga?>
-```
+  ga?>help watch
+  +---------+----------------------------------------------------------------------------------+
+  |   USAGE | -[bfesx:En:] class-pattern method-pattern express condition-express              |
+  |         | Display the details of specified class and method                                |
+  +---------+----------------------------------------------------------------------------------+
+  | OPTIONS |              [b] | Watch before invocation                                       |
+  |         | -----------------+-------------------------------------------------------------- |
+  |         |              [f] | Watch after invocation                                        |
+  |         | -----------------+-------------------------------------------------------------- |
+  |         |              [e] | Watch after throw exception                                   |
+  |         | -----------------+-------------------------------------------------------------- |
+  |         |              [s] | Watch after successful invocation                             |
+  |         | -----------------+-------------------------------------------------------------- |
+  |         |             [x:] | Expand level of object (0 by default)                         |
+  |         | -----------------+-------------------------------------------------------------- |
+  |         |              [E] | Enable regular expression to match (wildcard matching by def  |
+  |         |                  | ault)                                                         |
+  |         | -----------------+-------------------------------------------------------------- |
+  |         |             [n:] | Threshold of execution times                                  |
+  |         | -----------------+-------------------------------------------------------------- |
+  |         |    class-pattern | Path and classname of Pattern Matching                        |
+  |         | -----------------+-------------------------------------------------------------- |
+  |         |   method-pattern | Method of Pattern Matching                                    |
+  |         | -----------------+-------------------------------------------------------------- |
+  |         |          express | express, write by OGNL.                                       |
+  |         |                  |                                                               |
+  |         |                  | FOR EXAMPLE    params[0]                                      |
+  |         |                  |     params[0]+params[1]                                       |
+  |         |                  |     returnObj                                                 |
+  |         |                  |     throwExp                                                  |
+  |         |                  |     target                                                    |
+  |         |                  |     clazz                                                     |
+  |         |                  |     method                                                    |
+  |         |                  |                                                               |
+  |         |                  | THE STRUCTURE                                                 |
+  |         |                  |           target : the object                                 |
+  |         |                  |            clazz : the object's class                         |
+  |         |                  |           method : the constructor or method                  |
+  |         |                  |     params[0..n] : the parameters of method                   |
+  |         |                  |        returnObj : the returned object of method              |
+  |         |                  |         throwExp : the throw exception of method              |
+  |         |                  |         isReturn : the method ended by return                 |
+  |         |                  |          isThrow : the method ended by throwing exception     |
+  |         | -----------------+-------------------------------------------------------------- |
+  |         |  condition-expre | Conditional expression by OGNL                                |
+  |         |               ss |                                                               |
+  |         |                  | FOR EXAMPLE                                                   |
+  |         |                  |      TRUE : 1==1                                              |
+  |         |                  |      TRUE : true                                              |
+  |         |                  |     FALSE : false                                             |
+  |         |                  |      TRUE : params.length>=0                                  |
+  |         |                  |     FALSE : 1==2                                              |
+  |         |                  |                                                               |
+  |         |                  | THE STRUCTURE                                                 |
+  |         |                  |           target : the object                                 |
+  |         |                  |            clazz : the object's class                         |
+  |         |                  |           method : the constructor or method                  |
+  |         |                  |     params[0..n] : the parameters of method                   |
+  |         |                  |        returnObj : the returned object of method              |
+  |         |                  |         throwExp : the throw exception of method              |
+  |         |                  |         isReturn : the method ended by return                 |
+  |         |                  |          isThrow : the method ended by throwing exception     |
+  +---------+----------------------------------------------------------------------------------+
+  | EXAMPLE | watch -Eb org\.apache\.commons\.lang\.StringUtils isBlank params[0]              |
+  |         | watch -b org.apache.commons.lang.StringUtils isBlank params[0]                   |
+  |         | watch -f org.apache.commons.lang.StringUtils isBlank returnObj                   |
+  |         | watch -bf *StringUtils isBlank params[0]                                         |
+  |         | watch *StringUtils isBlank params[0]                                             |
+  |         | watch *StringUtils isBlank params[0] params[0].length==1                         |
+  +---------+----------------------------------------------------------------------------------+
+  Affect(row-cnt:1) cost in 15 ms.
+  ga?>
+  ```
 
 - **帮助信息组成**
 
   帮助文档分成**Usage**、**Options**、**Example**三个区域，分别是**用途说明**、**参数列表**、**实际例子**
 
   ```shell
-ga?>help session
-+---------+----------------------------------------------------------------------------------+
-|   USAGE | -[c:]                                                                            |
-|         | Display current session information                                              |
-+---------+----------------------------------------------------------------------------------+
-| OPTIONS |             [c:] | Modify the character set of session                           |
-+---------+----------------------------------------------------------------------------------+
-| EXAMPLE | session                                                                          |
-|         | session -c GBK                                                                   |
-|         | session -c UTF-8                                                                 |
-+---------+----------------------------------------------------------------------------------+
-Affect(row-cnt:1) cost in 2 ms.
-ga?>
-```
+  ga?>help session
+  +---------+----------------------------------------------------------------------------------+
+  |   USAGE | -[c:]                                                                            |
+  |         | Display current session information                                              |
+  +---------+----------------------------------------------------------------------------------+
+  | OPTIONS |             [c:] | Modify the character set of session                           |
+  +---------+----------------------------------------------------------------------------------+
+  | EXAMPLE | session                                                                          |
+  |         | session -c GBK                                                                   |
+  |         | session -c UTF-8                                                                 |
+  +---------+----------------------------------------------------------------------------------+
+  Affect(row-cnt:1) cost in 2 ms.
+  ga?>
+  ```
 
 - **参数选项说明**
 
@@ -605,72 +605,72 @@ ga?>
 - **参数说明**
 
   |参数名称|参数说明|
-|---:|:---|
-|*class-pattern*|类名表达式匹配|
-|*method-pattern*|方法名表达式匹配|
-|[d]|输出当前类的详细信息，包括这个类所加载的原始文件来源、类的声明、加载的e2ClassLoader等详细信息。<br/>如果一个类被多个ClassLoader所加载，则会出现多次|
-|[f]|输出当前类的成员变量信息|
-|[E]|支持正则表达式匹配|
+  |---:|:---|
+  |*class-pattern*|类名表达式匹配|
+  |*method-pattern*|方法名表达式匹配|
+  |[d]|输出当前类的详细信息，包括这个类所加载的原始文件来源、类的声明、加载的e2ClassLoader等详细信息。<br/>如果一个类被多个ClassLoader所加载，则会出现多次|
+  |[f]|输出当前类的成员变量信息|
+  |[E]|支持正则表达式匹配|
 
 - **使用参考**
 
   ```shell
-ga?>sc -df *alibaba.Address
-+------------------+-----------------------------------------------+
-|       class-info | com.alibaba.Address                           |
-+------------------+-----------------------------------------------+
-|      code-source | /Users/vlinux/temp/agent-test/target/         |
-+------------------+-----------------------------------------------+
-|             name | com.alibaba.Address                           |
-+------------------+-----------------------------------------------+
-|      isInterface | false                                         |
-+------------------+-----------------------------------------------+
-|     isAnnotation | false                                         |
-+------------------+-----------------------------------------------+
-|           isEnum | false                                         |
-+------------------+-----------------------------------------------+
-| isAnonymousClass | false                                         |
-+------------------+-----------------------------------------------+
-|          isArray | false                                         |
-+------------------+-----------------------------------------------+
-|     isLocalClass | false                                         |
-+------------------+-----------------------------------------------+
-|    isMemberClass | false                                         |
-+------------------+-----------------------------------------------+
-|      isPrimitive | false                                         |
-+------------------+-----------------------------------------------+
-|      isSynthetic | false                                         |
-+------------------+-----------------------------------------------+
-|      simple-name | Address                                       |
-+------------------+-----------------------------------------------+
-|         modifier | public                                        |
-+------------------+-----------------------------------------------+
-|       annotation |                                               |
-+------------------+-----------------------------------------------+
-|       interfaces |                                               |
-+------------------+-----------------------------------------------+
-|      super-class | com.alibaba.CountObject                       |
-|                  |   `-java.lang.Object                          |
-+------------------+-----------------------------------------------+
-|     class-loader | sun.misc.Launcher$AppClassLoader@2a139a55     |
-|                  |   `-sun.misc.Launcher$ExtClassLoader@5fb20bfd |
-+------------------+-----------------------------------------------+
-|           fields | modifier : private                            |
-|                  |     type : java.lang.String                   |
-|                  |     name : username                           |
-|                  |                                               |
-|                  | modifier : private                            |
-|                  |     type : int                                |
-|                  |     name : addressId                          |
-|                  |                                               |
-|                  | modifier : private                            |
-|                  |     type : java.lang.String                   |
-|                  |     name : addressName                        |
-|                  |                                               |
-+------------------+-----------------------------------------------+
-Affect(row-cnt:1) cost in 9 ms.
-ga?>
-```
+  ga?>sc -df *alibaba.Address
+  +------------------+-----------------------------------------------+
+  |       class-info | com.alibaba.Address                           |
+  +------------------+-----------------------------------------------+
+  |      code-source | /Users/vlinux/temp/agent-test/target/         |
+  +------------------+-----------------------------------------------+
+  |             name | com.alibaba.Address                           |
+  +------------------+-----------------------------------------------+
+  |      isInterface | false                                         |
+  +------------------+-----------------------------------------------+
+  |     isAnnotation | false                                         |
+  +------------------+-----------------------------------------------+
+  |           isEnum | false                                         |
+  +------------------+-----------------------------------------------+
+  | isAnonymousClass | false                                         |
+  +------------------+-----------------------------------------------+
+  |          isArray | false                                         |
+  +------------------+-----------------------------------------------+
+  |     isLocalClass | false                                         |
+  +------------------+-----------------------------------------------+
+  |    isMemberClass | false                                         |
+  +------------------+-----------------------------------------------+
+  |      isPrimitive | false                                         |
+  +------------------+-----------------------------------------------+
+  |      isSynthetic | false                                         |
+  +------------------+-----------------------------------------------+
+  |      simple-name | Address                                       |
+  +------------------+-----------------------------------------------+
+  |         modifier | public                                        |
+  +------------------+-----------------------------------------------+
+  |       annotation |                                               |
+  +------------------+-----------------------------------------------+
+  |       interfaces |                                               |
+  +------------------+-----------------------------------------------+
+  |      super-class | com.alibaba.CountObject                       |
+  |                  |   `-java.lang.Object                          |
+  +------------------+-----------------------------------------------+
+  |     class-loader | sun.misc.Launcher$AppClassLoader@2a139a55     |
+  |                  |   `-sun.misc.Launcher$ExtClassLoader@5fb20bfd |
+  +------------------+-----------------------------------------------+
+  |           fields | modifier : private                            |
+  |                  |     type : java.lang.String                   |
+  |                  |     name : username                           |
+  |                  |                                               |
+  |                  | modifier : private                            |
+  |                  |     type : int                                |
+  |                  |     name : addressId                          |
+  |                  |                                               |
+  |                  | modifier : private                            |
+  |                  |     type : java.lang.String                   |
+  |                  |     name : addressName                        |
+  |                  |                                               |
+  +------------------+-----------------------------------------------+
+  Affect(row-cnt:1) cost in 9 ms.
+  ga?>
+  ```
 
 ### sm命令
 
@@ -679,54 +679,54 @@ ga?>
 - **参数说明**
 
   |参数名称|参数说明|
-|---:|:---|
-|*class-pattern*|类名表达式匹配|
-|*method-pattern*|方法名表达式匹配|
-|[d]|展示每个方法的详细信息|
-|[E]|支持正则表达式匹配|
+  |---:|:---|
+  |*class-pattern*|类名表达式匹配|
+  |*method-pattern*|方法名表达式匹配|
+  |[d]|展示每个方法的详细信息|
+  |[E]|支持正则表达式匹配|
 
 - **使用参考**
 
   ```shell
-ga?>sm -d *alibaba.Address *
-+-----------------------------+-------------------------------------------------+
-| DECLARED-CLASS              | VISIBLE-METHOD                                  |
-+-----------------------------+-------------------------------------------------+
-| com.alibaba.Address         | declaring-class : class com.alibaba.Address     |
-|                             |     method-name : getAddressId                  |
-|                             |        modifier : public                        |
-|                             |      annotation :                               |
-|                             |      parameters :                               |
-|                             |          return : int                           |
-|                             |      exceptions :                               |
-+-----------------------------+-------------------------------------------------+
-| com.alibaba.Address         | declaring-class : class com.alibaba.Address     |
-|                             |     method-name : getAddressName                |
-|                             |        modifier : public                        |
-|                             |      annotation :                               |
-|                             |      parameters :                               |
-|                             |          return : java.lang.String              |
-|                             |      exceptions :                               |
-+-----------------------------+-------------------------------------------------+
-| com.alibaba.Address         | declaring-class : class com.alibaba.CountObject |
-|   `-com.alibaba.CountObject |     method-name : finalize                      |
-|                             |        modifier : protected                     |
-|                             |      annotation :                               |
-|                             |      parameters :                               |
-|                             |          return : void                          |
-|                             |      exceptions : java.lang.Throwable           |
-+-----------------------------+-------------------------------------------------+
-| com.alibaba.Address         | declaring-class : class com.alibaba.CountObject |
-|   `-com.alibaba.CountObject |     method-name : count                         |
-|                             |        modifier : public                        |
-|                             |      annotation :                               |
-|                             |      parameters :                               |
-|                             |          return : int                           |
-|                             |      exceptions :                               |
-+-----------------------------+-------------------------------------------------+
-Affect(row-cnt:4) cost in 9 ms.
-ga?>
-```
+  ga?>sm -d *alibaba.Address *
+  +-----------------------------+-------------------------------------------------+
+  | DECLARED-CLASS              | VISIBLE-METHOD                                  |
+  +-----------------------------+-------------------------------------------------+
+  | com.alibaba.Address         | declaring-class : class com.alibaba.Address     |
+  |                             |     method-name : getAddressId                  |
+  |                             |        modifier : public                        |
+  |                             |      annotation :                               |
+  |                             |      parameters :                               |
+  |                             |          return : int                           |
+  |                             |      exceptions :                               |
+  +-----------------------------+-------------------------------------------------+
+  | com.alibaba.Address         | declaring-class : class com.alibaba.Address     |
+  |                             |     method-name : getAddressName                |
+  |                             |        modifier : public                        |
+  |                             |      annotation :                               |
+  |                             |      parameters :                               |
+  |                             |          return : java.lang.String              |
+  |                             |      exceptions :                               |
+  +-----------------------------+-------------------------------------------------+
+  | com.alibaba.Address         | declaring-class : class com.alibaba.CountObject |
+  |   `-com.alibaba.CountObject |     method-name : finalize                      |
+  |                             |        modifier : protected                     |
+  |                             |      annotation :                               |
+  |                             |      parameters :                               |
+  |                             |          return : void                          |
+  |                             |      exceptions : java.lang.Throwable           |
+  +-----------------------------+-------------------------------------------------+
+  | com.alibaba.Address         | declaring-class : class com.alibaba.CountObject |
+  |   `-com.alibaba.CountObject |     method-name : count                         |
+  |                             |        modifier : public                        |
+  |                             |      annotation :                               |
+  |                             |      parameters :                               |
+  |                             |          return : int                           |
+  |                             |      exceptions :                               |
+  +-----------------------------+-------------------------------------------------+
+  Affect(row-cnt:4) cost in 9 ms.
+  ga?>
+  ```
 
 ### monitor命令
 
@@ -737,48 +737,47 @@ ga?>
 - **监控的维度说明**
 
   |监控项|说明|
-|---:|:---|
-|timestamp|时间戳|
-|class|Java类|
-|method|方法（构造方法、普通方法）|
-|total|调用次数|
-|success|成功次数|
-|fail|失败次数|
-|rt|平均RT|
-|fail-rate|失败率|
+  |---:|:---|
+  |timestamp|时间戳|
+  |class|Java类|
+  |method|方法（构造方法、普通方法）|
+  |total|调用次数|
+  |success|成功次数|
+  |fail|失败次数|
+  |rt|平均RT|
+  |fail-rate|失败率|
 
 - **参数说明**
 
   方法拥有一个命名参数`[c:]`，意思是统计周期（cycle of output），拥有一个整形的参数值
 
   |参数名称|参数说明|
-|---:|:---|
-|[c:]|统计周期，默认值为120秒|
+  |---:|:---|
+  |[c:]|统计周期，默认值为120秒|
 
 - **使用参考**
 
   ```shell
   ga?>monitor -c 5 *alibaba*Test printAddress
-Press Ctrl+D to abort.
-Affect(class-cnt:1 , method-cnt:1) cost in 22 ms.
-+-----------+-------+--------+-------+---------+------+-----------+------------+------------+------------+
-| TIMESTAMP | CLASS | METHOD | TOTAL | SUCCESS | FAIL | FAIL-RATE | AVG-RT(ms) | MIN-RT(ms) | MAX-RT(ms) |
-+-----------+-------+--------+-------+---------+------+-----------+------------+------------+------------+
-
+  Press Ctrl+D to abort.
+  Affect(class-cnt:1 , method-cnt:1) cost in 22 ms.
+  +-----------+-------+--------+-------+---------+------+-----------+------------+------------+------------+
+  | TIMESTAMP | CLASS | METHOD | TOTAL | SUCCESS | FAIL | FAIL-RATE | AVG-RT(ms) | MIN-RT(ms) | MAX-RT(ms) |
+  +-----------+-------+--------+-------+---------+------+-----------+------------+------------+------------+
+  
   +---------------------+-----------------------+--------------+-------+---------+------+-----------+------------+------------+------------+
-| TIMESTAMP           | CLASS                 | METHOD       | TOTAL | SUCCESS | FAIL | FAIL-RATE | AVG-RT(ms) | MIN-RT(ms) | MAX-RT(ms) |
-+---------------------+-----------------------+--------------+-------+---------+------+-----------+------------+------------+------------+
-| 2015-12-06 16:34:56 | com.alibaba.AgentTest | printAddress | 5     | 3       | 2    | 40.00%    | 0.20       | 0          | 1          |
-+---------------------+-----------------------+--------------+-------+---------+------+-----------+------------+------------+------------+
-
+  | TIMESTAMP           | CLASS                 | METHOD       | TOTAL | SUCCESS | FAIL | FAIL-RATE | AVG-RT(ms) | MIN-RT(ms) | MAX-RT(ms) |
   +---------------------+-----------------------+--------------+-------+---------+------+-----------+------------+------------+------------+
-| TIMESTAMP           | CLASS                 | METHOD       | TOTAL | SUCCESS | FAIL | FAIL-RATE | AVG-RT(ms) | MIN-RT(ms) | MAX-RT(ms) |
-+---------------------+-----------------------+--------------+-------+---------+------+-----------+------------+------------+------------+
-| 2015-12-06 16:35:01 | com.alibaba.AgentTest | printAddress | 5     | 3       | 2    | 40.00%    | 0.00       | 0          | 0          |
-+---------------------+-----------------------+--------------+-------+---------+------+-----------+------------+------------+------------+
-
+  | 2015-12-06 16:34:56 | com.alibaba.AgentTest | printAddress | 5     | 3       | 2    | 40.00%    | 0.20       | 0          | 1          |
+  +---------------------+-----------------------+--------------+-------+---------+------+-----------+------------+------------+------------+
+  
+  +---------------------+-----------------------+--------------+-------+---------+------+-----------+------------+------------+------------+
+  | TIMESTAMP           | CLASS                 | METHOD       | TOTAL | SUCCESS | FAIL | FAIL-RATE | AVG-RT(ms) | MIN-RT(ms) | MAX-RT(ms) |
+  +---------------------+-----------------------+--------------+-------+---------+------+-----------+------------+------------+------------+
+  | 2015-12-06 16:35:01 | com.alibaba.AgentTest | printAddress | 5     | 3       | 2    | 40.00%    | 0.00       | 0          | 0          |
+  +---------------------+-----------------------+--------------+-------+---------+------+-----------+------------+------------+------------+
+  
   ga?>
-
   ```
 
 ### trace命令
@@ -788,12 +787,12 @@ Affect(class-cnt:1 , method-cnt:1) cost in 22 ms.
 - **参数说明**
 
   |参数名称|参数说明|
-|---:|:---|
-|*class-pattern*|类名表达式匹配|
-|*method-pattern*|方法名表达式匹配|
-|*condition-express*|条件表达式|
-|[n:]|命令执行次数|
-|[E]|支持正则表达式匹配|
+  |---:|:---|
+  |*class-pattern*|类名表达式匹配|
+  |*method-pattern*|方法名表达式匹配|
+  |*condition-express*|条件表达式|
+  |[n:]|命令执行次数|
+  |[E]|支持正则表达式匹配|
 
 - **注意事项**
 
@@ -802,19 +801,19 @@ Affect(class-cnt:1 , method-cnt:1) cost in 22 ms.
 - **使用参考**
 
   ```
-ga?>trace com.alibaba.manager.DefaultAddressManager toStringPass2
-Press Ctrl+D to abort.
-Affect(class-cnt:1 , method-cnt:1) cost in 19 ms.
-`---+Tracing for : thread_name="agent-test-address-printer" thread_id=0xb;is_daemon=false;priority=5;
-    `---+[0,0ms]com.alibaba.manager.DefaultAddressManager:toStringPass2()
-        +---[0,0ms]com.alibaba.Address:getAddressId()
-        +---[0,0ms]com.alibaba.Address:getAddressId()
-        +---[0,0ms]java.lang.Integer:valueOf()
-        +---[0,0ms]com.alibaba.Address:getAddressName()
-        +---[0,0ms]com.alibaba.Address:count()
-        +---[0,0ms]java.lang.Integer:valueOf()
-        `---[0,0ms]java.lang.String:format()
-```
+  ga?>trace com.alibaba.manager.DefaultAddressManager toStringPass2
+  Press Ctrl+D to abort.
+  Affect(class-cnt:1 , method-cnt:1) cost in 19 ms.
+  `---+Tracing for : thread_name="agent-test-address-printer" thread_id=0xb;is_daemon=false;priority=5;
+      `---+[0,0ms]com.alibaba.manager.DefaultAddressManager:toStringPass2()
+          +---[0,0ms]com.alibaba.Address:getAddressId()
+          +---[0,0ms]com.alibaba.Address:getAddressId()
+          +---[0,0ms]java.lang.Integer:valueOf()
+          +---[0,0ms]com.alibaba.Address:getAddressName()
+          +---[0,0ms]com.alibaba.Address:count()
+          +---[0,0ms]java.lang.Integer:valueOf()
+          `---[0,0ms]java.lang.String:format()
+  ```
 
   > 是不是很眼熟，没错，在JProfiler等收费软件中你曾经见识类似的功能，这里你将可以通过命令就能打印出指定调用路径。 
 
@@ -831,63 +830,63 @@ Affect(class-cnt:1 , method-cnt:1) cost in 19 ms.
 
 - **参数说明**
 
-    |参数名称|参数说明|
-|---:|:---|
-|*class-pattern*|类名表达式匹配|
-|*method-pattern*|方法名表达式匹配|
-|*condition-express*|条件表达式|
-|[t]|记录下渲染路径上所有方法的入参与返回值，记录下的返回值可以与`tt`命令联动|
-|[n:]|命令执行次数|
-|[E]|支持正则表达式匹配|
-|[path:]|渲染路径表达式匹配，该参数可多次使用|
-|[Epath:]|正则表达式渲染路径表达式匹配，该参数可多次使用|
+  |参数名称|参数说明|
+  |---:|:---|
+  |*class-pattern*|类名表达式匹配|
+  |*method-pattern*|方法名表达式匹配|
+  |*condition-express*|条件表达式|
+  |[t]|记录下渲染路径上所有方法的入参与返回值，记录下的返回值可以与`tt`命令联动|
+  |[n:]|命令执行次数|
+  |[E]|支持正则表达式匹配|
+  |[path:]|渲染路径表达式匹配，该参数可多次使用|
+  |[Epath:]|正则表达式渲染路径表达式匹配，该参数可多次使用|
 
 - **使用例子**
 
   ```
-ga?>ptrace -t *alibaba*Test printAddress --path=*alibaba*
-Press Ctrl+D to abort.
-Affect(class-cnt:10 , method-cnt:36) cost in 148 ms.
-`---+pTracing for : thread_name="agent-test-address-printer" thread_id=0xb;is_daemon=false;priority=5;process=1004;
-    `---+[2,2ms]com.alibaba.AgentTest:printAddress(); index=1021;
-        +---+[1,1ms]com.alibaba.manager.DefaultAddressManager:newAddress(); index=1014;
-        |   +---[1,1ms]com.alibaba.CountObject:<init>(); index=1012;
-        |   `---[1,0ms]com.alibaba.Address:<init>(); index=1013;
-        +---+[2,1ms]com.alibaba.manager.DefaultAddressManager:toString(); index=1020;
-        |   +---+[2,1ms]com.alibaba.manager.DefaultAddressManager:toStringPass1(); index=1019;
-        |   |   +---+[2,1ms]com.alibaba.manager.DefaultAddressManager:toStringPass2(); index=1017;
-        |   |   |   +---[1,0ms]com.alibaba.Address:getAddressId(); index=1015;
-        |   |   |   +---+[1,0ms]com.alibaba.manager.DefaultAddressManager:throwRuntimeException(); index=1016;
-        |   |   |   |   `---[1,0ms]throw:java.lang.RuntimeException
-        |   |   |   `---[1,0ms]throw:java.lang.RuntimeException
-        |   |   +---[2,0ms]com.alibaba.AddressException:<init>(); index=1018;
-        |   |   `---[2,0ms]throw:com.alibaba.AddressException
-        |   `---[2,0ms]throw:com.alibaba.AddressException
-        `---[2,0ms]throw:com.alibaba.AddressException
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|    INDEX | PROCESS-ID |            TIMESTAMP |   COST(ms) |   IS-RET |   IS-EXP |          OBJECT |                          CLASS |                         METHOD |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1012 |       1004 |  2015-12-06 16:46:49 |          0 |     true |    false |        0x943cff |                    CountObject |                         <init> |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1013 |       1004 |  2015-12-06 16:46:49 |          0 |     true |    false |        0x943cff |                        Address |                         <init> |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1014 |       1004 |  2015-12-06 16:46:49 |          1 |     true |    false |      0x6833b8a5 |          DefaultAddressManager |                     newAddress |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1015 |       1004 |  2015-12-06 16:46:49 |          0 |     true |    false |        0x943cff |                        Address |                   getAddressId |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1016 |       1004 |  2015-12-06 16:46:49 |          0 |    false |     true |      0x6833b8a5 |          DefaultAddressManager |          throwRuntimeException |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1017 |       1004 |  2015-12-06 16:46:49 |          0 |    false |     true |      0x6833b8a5 |          DefaultAddressManager |                  toStringPass2 |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1018 |       1004 |  2015-12-06 16:46:49 |          0 |     true |    false |      0x67e7a923 |               AddressException |                         <init> |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1019 |       1004 |  2015-12-06 16:46:49 |          1 |    false |     true |      0x6833b8a5 |          DefaultAddressManager |                  toStringPass1 |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1020 |       1004 |  2015-12-06 16:46:49 |          1 |    false |     true |      0x6833b8a5 |          DefaultAddressManager |                       toString |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1021 |       1004 |  2015-12-06 16:46:49 |          2 |    false |     true |       0x2062a3d |                      AgentTest |                   printAddress |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-```
+  ga?>ptrace -t *alibaba*Test printAddress --path=*alibaba*
+  Press Ctrl+D to abort.
+  Affect(class-cnt:10 , method-cnt:36) cost in 148 ms.
+  `---+pTracing for : thread_name="agent-test-address-printer" thread_id=0xb;is_daemon=false;priority=5;process=1004;
+      `---+[2,2ms]com.alibaba.AgentTest:printAddress(); index=1021;
+          +---+[1,1ms]com.alibaba.manager.DefaultAddressManager:newAddress(); index=1014;
+          |   +---[1,1ms]com.alibaba.CountObject:<init>(); index=1012;
+          |   `---[1,0ms]com.alibaba.Address:<init>(); index=1013;
+          +---+[2,1ms]com.alibaba.manager.DefaultAddressManager:toString(); index=1020;
+          |   +---+[2,1ms]com.alibaba.manager.DefaultAddressManager:toStringPass1(); index=1019;
+          |   |   +---+[2,1ms]com.alibaba.manager.DefaultAddressManager:toStringPass2(); index=1017;
+          |   |   |   +---[1,0ms]com.alibaba.Address:getAddressId(); index=1015;
+          |   |   |   +---+[1,0ms]com.alibaba.manager.DefaultAddressManager:throwRuntimeException(); index=1016;
+          |   |   |   |   `---[1,0ms]throw:java.lang.RuntimeException
+          |   |   |   `---[1,0ms]throw:java.lang.RuntimeException
+          |   |   +---[2,0ms]com.alibaba.AddressException:<init>(); index=1018;
+          |   |   `---[2,0ms]throw:com.alibaba.AddressException
+          |   `---[2,0ms]throw:com.alibaba.AddressException
+          `---[2,0ms]throw:com.alibaba.AddressException
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |    INDEX | PROCESS-ID |            TIMESTAMP |   COST(ms) |   IS-RET |   IS-EXP |          OBJECT |                          CLASS |                         METHOD |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1012 |       1004 |  2015-12-06 16:46:49 |          0 |     true |    false |        0x943cff |                    CountObject |                         <init> |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1013 |       1004 |  2015-12-06 16:46:49 |          0 |     true |    false |        0x943cff |                        Address |                         <init> |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1014 |       1004 |  2015-12-06 16:46:49 |          1 |     true |    false |      0x6833b8a5 |          DefaultAddressManager |                     newAddress |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1015 |       1004 |  2015-12-06 16:46:49 |          0 |     true |    false |        0x943cff |                        Address |                   getAddressId |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1016 |       1004 |  2015-12-06 16:46:49 |          0 |    false |     true |      0x6833b8a5 |          DefaultAddressManager |          throwRuntimeException |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1017 |       1004 |  2015-12-06 16:46:49 |          0 |    false |     true |      0x6833b8a5 |          DefaultAddressManager |                  toStringPass2 |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1018 |       1004 |  2015-12-06 16:46:49 |          0 |     true |    false |      0x67e7a923 |               AddressException |                         <init> |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1019 |       1004 |  2015-12-06 16:46:49 |          1 |    false |     true |      0x6833b8a5 |          DefaultAddressManager |                  toStringPass1 |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1020 |       1004 |  2015-12-06 16:46:49 |          1 |    false |     true |      0x6833b8a5 |          DefaultAddressManager |                       toString |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1021 |       1004 |  2015-12-06 16:46:49 |          2 |    false |     true |       0x2062a3d |                      AgentTest |                   printAddress |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  ```
 
 
 ### watch命令
@@ -899,15 +898,15 @@ Affect(class-cnt:10 , method-cnt:36) cost in 148 ms.
   watch的参数比较多，主要是因为它能在4个不同的场景观察对象
 
   |参数名称|参数说明|
-|---:|:---|
-|*class-pattern*|类名表达式匹配|
-|*method-pattern*|方法名表达式匹配|
-|*condition-express*|条件表达式|
-|*express*|观察表达式|
-|[b]|在**方法调用之前**观察|
-|[e]|在**方法异常之后**观察|
-|[s]|在**方法返回之后**观察|
-|[f]|在**方法结束之后**(正常返回和异常返回)观察|
+  |---:|:---|
+  |*class-pattern*|类名表达式匹配|
+  |*method-pattern*|方法名表达式匹配|
+  |*condition-express*|条件表达式|
+  |*express*|观察表达式|
+  |[b]|在**方法调用之前**观察|
+  |[e]|在**方法异常之后**观察|
+  |[s]|在**方法返回之后**观察|
+  |[f]|在**方法结束之后**(正常返回和异常返回)观察|
 
   这里重点要说明的是观察表达式，观察表达式的构成主要由OGNL表达式组成，所以你可以这样写`params[0]+"$"+target`，只要是一个合法的OGNL表达式，都能被正常支持。
 
@@ -916,27 +915,27 @@ Affect(class-cnt:10 , method-cnt:36) cost in 148 ms.
 - **使用参考**
 
   ```
-ga?>watch -b *Test printAddress '"params[0]="+params[0]'
-Press Ctrl+D to abort.
-Affect(class-cnt:1 , method-cnt:1) cost in 32 ms.
-params[0]=3163
-params[0]=3164
-params[0]=3165
-params[0]=3166
-```
+  ga?>watch -b *Test printAddress '"params[0]="+params[0]'
+  Press Ctrl+D to abort.
+  Affect(class-cnt:1 , method-cnt:1) cost in 32 ms.
+  params[0]=3163
+  params[0]=3164
+  params[0]=3165
+  params[0]=3166
+  ```
 
   这里需要说明的一个参数`x`，这个参数决定了输出的结果的层级遍历输出对象，当加上这个参数之后，greys会将输出的对象按照指定层级进行剥开。`-x 1`表明展开第1层级。
 
   ```
-ga?>watch -s com.alibaba.manager.DefaultAddressManager newAddress returnObj -x 1
-Press Ctrl+D to abort.
-Affect(class-cnt:1 , method-cnt:1) cost in 34 ms.
-@Address[
-    username=@String[dukun],
-    addressId=@Integer[3244],
-    addressName=@String[ADDRESS],
-]
-```
+  ga?>watch -s com.alibaba.manager.DefaultAddressManager newAddress returnObj -x 1
+  Press Ctrl+D to abort.
+  Affect(class-cnt:1 , method-cnt:1) cost in 34 ms.
+  @Address[
+      username=@String[dukun],
+      addressId=@Integer[3244],
+      addressName=@String[ADDRESS],
+  ]
+  ```
 
 ### tt命令
 
@@ -953,20 +952,20 @@ Affect(class-cnt:1 , method-cnt:1) cost in 34 ms.
      对于一个最基本的使用来说，就是记录下当前方法的每次调用环境现场。
 
      ```shell
-ga?>tt -t -n 3 *Test printAddress
-Press Ctrl+D to abort.
-Affect(class-cnt:1 , method-cnt:1) cost in 33 ms.
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|    INDEX | PROCESS-ID |            TIMESTAMP |   COST(ms) |   IS-RET |   IS-EXP |          OBJECT |                          CLASS |                         METHOD |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1036 |       1009 |  2015-12-06 16:57:06 |          1 |    false |     true |       0x2062a3d |                      AgentTest |                   printAddress |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1037 |       1010 |  2015-12-06 16:57:07 |          0 |    false |     true |       0x2062a3d |                      AgentTest |                   printAddress |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1038 |       1011 |  2015-12-06 16:57:08 |          0 |     true |    false |       0x2062a3d |                      AgentTest |                   printAddress |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-ga?>
-```
+     ga?>tt -t -n 3 *Test printAddress
+     Press Ctrl+D to abort.
+     Affect(class-cnt:1 , method-cnt:1) cost in 33 ms.
+     +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+     |    INDEX | PROCESS-ID |            TIMESTAMP |   COST(ms) |   IS-RET |   IS-EXP |          OBJECT |                          CLASS |                         METHOD |
+     +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+     |     1036 |       1009 |  2015-12-06 16:57:06 |          1 |    false |     true |       0x2062a3d |                      AgentTest |                   printAddress |
+     +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+     |     1037 |       1010 |  2015-12-06 16:57:07 |          0 |    false |     true |       0x2062a3d |                      AgentTest |                   printAddress |
+     +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+     |     1038 |       1011 |  2015-12-06 16:57:08 |          0 |     true |    false |       0x2062a3d |                      AgentTest |                   printAddress |
+     +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+     ga?>
+     ```
 
   - ***命令参数解析***
 
@@ -1026,50 +1025,50 @@ ga?>
   假设我们有这些记录
 
   ```
-ga?>tt -l
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|    INDEX | PROCESS-ID |            TIMESTAMP |   COST(ms) |   IS-RET |   IS-EXP |          OBJECT |                          CLASS |                         METHOD |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1047 |       1020 |  2015-12-06 17:03:00 |          1 |     true |    false |       0x2062a3d |                      AgentTest |                      printUser |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1048 |       1021 |  2015-12-06 17:03:01 |          0 |     true |    false |       0x2062a3d |                      AgentTest |                      printUser |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1049 |       1022 |  2015-12-06 17:03:01 |          1 |     true |    false |       0x2062a3d |                      AgentTest |                   printAddress |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1050 |       1023 |  2015-12-06 17:03:01 |          0 |     true |    false |       0x2062a3d |                      AgentTest |                      printUser |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1051 |       1024 |  2015-12-06 17:03:02 |          1 |     true |    false |       0x2062a3d |                      AgentTest |                      printUser |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1052 |       1025 |  2015-12-06 17:03:02 |          1 |    false |     true |       0x2062a3d |                      AgentTest |                   printAddress |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1053 |       1026 |  2015-12-06 17:03:02 |          0 |     true |    false |       0x2062a3d |                      AgentTest |                      printUser |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1054 |       1027 |  2015-12-06 17:03:03 |          0 |     true |    false |       0x2062a3d |                      AgentTest |                      printUser |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1055 |       1028 |  2015-12-06 17:03:03 |          0 |    false |     true |       0x2062a3d |                      AgentTest |                   printAddress |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1056 |       1029 |  2015-12-06 17:03:03 |          0 |     true |    false |       0x2062a3d |                      AgentTest |                      printUser |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-Affect(row-cnt:10) cost in 3 ms.
-ga?>
-```
+  ga?>tt -l
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |    INDEX | PROCESS-ID |            TIMESTAMP |   COST(ms) |   IS-RET |   IS-EXP |          OBJECT |                          CLASS |                         METHOD |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1047 |       1020 |  2015-12-06 17:03:00 |          1 |     true |    false |       0x2062a3d |                      AgentTest |                      printUser |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1048 |       1021 |  2015-12-06 17:03:01 |          0 |     true |    false |       0x2062a3d |                      AgentTest |                      printUser |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1049 |       1022 |  2015-12-06 17:03:01 |          1 |     true |    false |       0x2062a3d |                      AgentTest |                   printAddress |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1050 |       1023 |  2015-12-06 17:03:01 |          0 |     true |    false |       0x2062a3d |                      AgentTest |                      printUser |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1051 |       1024 |  2015-12-06 17:03:02 |          1 |     true |    false |       0x2062a3d |                      AgentTest |                      printUser |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1052 |       1025 |  2015-12-06 17:03:02 |          1 |    false |     true |       0x2062a3d |                      AgentTest |                   printAddress |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1053 |       1026 |  2015-12-06 17:03:02 |          0 |     true |    false |       0x2062a3d |                      AgentTest |                      printUser |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1054 |       1027 |  2015-12-06 17:03:03 |          0 |     true |    false |       0x2062a3d |                      AgentTest |                      printUser |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1055 |       1028 |  2015-12-06 17:03:03 |          0 |    false |     true |       0x2062a3d |                      AgentTest |                   printAddress |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1056 |       1029 |  2015-12-06 17:03:03 |          0 |     true |    false |       0x2062a3d |                      AgentTest |                      printUser |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  Affect(row-cnt:10) cost in 3 ms.
+  ga?>
+  ```
 
   我需要筛选出`printAddress`方法的调用信息
 
   ```
-ga?>tt -s method.name=="printAddress"
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|    INDEX | PROCESS-ID |            TIMESTAMP |   COST(ms) |   IS-RET |   IS-EXP |          OBJECT |                          CLASS |                         METHOD |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1049 |       1022 |  2015-12-06 17:03:01 |          1 |     true |    false |       0x2062a3d |                      AgentTest |                   printAddress |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1052 |       1025 |  2015-12-06 17:03:02 |          1 |    false |     true |       0x2062a3d |                      AgentTest |                   printAddress |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-|     1055 |       1028 |  2015-12-06 17:03:03 |          0 |    false |     true |       0x2062a3d |                      AgentTest |                   printAddress |
-+----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
-Affect(row-cnt:3) cost in 8 ms.
-ga?>
-```
+  ga?>tt -s method.name=="printAddress"
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |    INDEX | PROCESS-ID |            TIMESTAMP |   COST(ms) |   IS-RET |   IS-EXP |          OBJECT |                          CLASS |                         METHOD |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1049 |       1022 |  2015-12-06 17:03:01 |          1 |     true |    false |       0x2062a3d |                      AgentTest |                   printAddress |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1052 |       1025 |  2015-12-06 17:03:02 |          1 |    false |     true |       0x2062a3d |                      AgentTest |                   printAddress |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  |     1055 |       1028 |  2015-12-06 17:03:03 |          0 |    false |     true |       0x2062a3d |                      AgentTest |                   printAddress |
+  +----------+------------+----------------------+------------+----------+----------+-----------------+--------------------------------+--------------------------------+
+  Affect(row-cnt:3) cost in 8 ms.
+  ga?>
+  ```
 
   你需要一个`-s`参数。<span style="color:red;">同样的，搜索表达式的核心对象依旧是`Advice`对象。</span>
 
@@ -1078,47 +1077,47 @@ ga?>
   对于具体一个时间片的信息而言，你可以通过`-i`参数后边跟着对应的`INDEX`编号查看到他的详细信息。
 
   ```
-ga?>tt -i 1055
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|           INDEX | 1055                                                                                                                                                   |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|      PROCESS-ID | 1028                                                                                                                                                   |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|      GMT-CREATE | 2015-12-06 17:03:03                                                                                                                                    |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|        COST(ms) | 0                                                                                                                                                      |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|          OBJECT | 0x2062a3d                                                                                                                                              |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|           CLASS | com.alibaba.AgentTest                                                                                                                                  |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|          METHOD | printAddress                                                                                                                                           |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|       IS-RETURN | false                                                                                                                                                  |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|    IS-EXCEPTION | true                                                                                                                                                   |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|   PARAMETERS[0] | 3789                                                                                                                                                   |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-| THROW-EXCEPTION | com.alibaba.AddressException: java.lang.RuntimeException: test                                                                                         |
-|                 |     at com.alibaba.manager.DefaultAddressManager.toStringPass1(DefaultAddressManager.java:22)                                                          |
-|                 |     at com.alibaba.manager.DefaultAddressManager.toString(DefaultAddressManager.java:15)                                                               |
-|                 |     at com.alibaba.AgentTest.printAddress(AgentTest.java:80)                                                                                           |
-|                 |     at com.alibaba.AgentTest.access$300(AgentTest.java:7)                                                                                              |
-|                 |     at com.alibaba.AgentTest$3.null(Unknown Source)                                                                                                    |
-|                 | Caused by: java.lang.RuntimeException: test                                                                                                            |
-|                 |     at com.alibaba.manager.DefaultAddressManager.throwRuntimeException(DefaultAddressManager.java:39)                                                  |
-|                 |     at com.alibaba.manager.DefaultAddressManager.toStringPass2(DefaultAddressManager.java:29)                                                          |
-|                 |     at com.alibaba.manager.DefaultAddressManager.toStringPass1(DefaultAddressManager.java:20)                                                          |
-|                 |     ... 4 more                                                                                                                                         |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|           STACK | thread_name="agent-test-address-printer" thread_id=0xb;is_daemon=false;priority=5;                                                                     |
-|                 |     @com.alibaba.AgentTest.access$300()                                                                                                                |
-|                 |         at com.alibaba.AgentTest$3.null(null:-1)                                                                                                       |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-Affect(row-cnt:1) cost in 7 ms.
-ga?>
-```
+  ga?>tt -i 1055
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |           INDEX | 1055                                                                                                                                                   |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |      PROCESS-ID | 1028                                                                                                                                                   |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |      GMT-CREATE | 2015-12-06 17:03:03                                                                                                                                    |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |        COST(ms) | 0                                                                                                                                                      |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |          OBJECT | 0x2062a3d                                                                                                                                              |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |           CLASS | com.alibaba.AgentTest                                                                                                                                  |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |          METHOD | printAddress                                                                                                                                           |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |       IS-RETURN | false                                                                                                                                                  |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |    IS-EXCEPTION | true                                                                                                                                                   |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |   PARAMETERS[0] | 3789                                                                                                                                                   |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  | THROW-EXCEPTION | com.alibaba.AddressException: java.lang.RuntimeException: test                                                                                         |
+  |                 |     at com.alibaba.manager.DefaultAddressManager.toStringPass1(DefaultAddressManager.java:22)                                                          |
+  |                 |     at com.alibaba.manager.DefaultAddressManager.toString(DefaultAddressManager.java:15)                                                               |
+  |                 |     at com.alibaba.AgentTest.printAddress(AgentTest.java:80)                                                                                           |
+  |                 |     at com.alibaba.AgentTest.access$300(AgentTest.java:7)                                                                                              |
+  |                 |     at com.alibaba.AgentTest$3.null(Unknown Source)                                                                                                    |
+  |                 | Caused by: java.lang.RuntimeException: test                                                                                                            |
+  |                 |     at com.alibaba.manager.DefaultAddressManager.throwRuntimeException(DefaultAddressManager.java:39)                                                  |
+  |                 |     at com.alibaba.manager.DefaultAddressManager.toStringPass2(DefaultAddressManager.java:29)                                                          |
+  |                 |     at com.alibaba.manager.DefaultAddressManager.toStringPass1(DefaultAddressManager.java:20)                                                          |
+  |                 |     ... 4 more                                                                                                                                         |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |           STACK | thread_name="agent-test-address-printer" thread_id=0xb;is_daemon=false;priority=5;                                                                     |
+  |                 |     @com.alibaba.AgentTest.access$300()                                                                                                                |
+  |                 |         at com.alibaba.AgentTest$3.null(null:-1)                                                                                                       |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  Affect(row-cnt:1) cost in 7 ms.
+  ga?>
+  ```
 
 - **重做一次调用**
 
@@ -1127,43 +1126,43 @@ ga?>
   `tt`命令由于保存了当时调用的所有现场信息，所以我们可以自己主动对一个`INDEX`编号的时间片自主发起一次调用，从而解放你的沟通成本。此时你需要`-p`参数。
 
   ```
-ga?>tt -i 1055 -p
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|           INDEX | 1055                                                                                                                                                   |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|      PROCESS-ID | 1028                                                                                                                                                   |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|      GMT-CREATE | 2015-12-06 17:03:03                                                                                                                                    |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|        COST(ms) | 1                                                                                                                                                      |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|          OBJECT | 0x2062a3d                                                                                                                                              |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|           CLASS | com.alibaba.AgentTest                                                                                                                                  |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|          METHOD | printAddress                                                                                                                                           |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|       IS-RETURN | true                                                                                                                                                   |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|    IS-EXCEPTION | false                                                                                                                                                  |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|   PARAMETERS[0] | 3789                                                                                                                                                   |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|      RETURN-OBJ | 1                                                                                                                                                      |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-|           STACK | thread_name="ga-command-execute-daemon" thread_id=0x22;is_daemon=true;priority=9;                                                                      |
-|                 |     @com.github.ompc.greys.core.command.TimeTunnelCommand$6.action()                                                                                   |
-|                 |         at com.github.ompc.greys.core.server.DefaultCommandHandler.execute(DefaultCommandHandler.java:210)                                             |
-|                 |         at com.github.ompc.greys.core.server.DefaultCommandHandler.executeCommand(DefaultCommandHandler.java:87)                                       |
-|                 |         at com.github.ompc.greys.core.server.GaServer$4.run(GaServer.java:332)                                                                         |
-|                 |         at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)                                                             |
-|                 |         at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)                                                             |
-|                 |         at java.lang.Thread.run(Thread.java:745)                                                                                                       |
-+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
-Time fragment[1055] successfully replayed.
-Affect(row-cnt:1) cost in 2 ms.
-ga?>
-```
+  ga?>tt -i 1055 -p
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |           INDEX | 1055                                                                                                                                                   |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |      PROCESS-ID | 1028                                                                                                                                                   |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |      GMT-CREATE | 2015-12-06 17:03:03                                                                                                                                    |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |        COST(ms) | 1                                                                                                                                                      |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |          OBJECT | 0x2062a3d                                                                                                                                              |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |           CLASS | com.alibaba.AgentTest                                                                                                                                  |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |          METHOD | printAddress                                                                                                                                           |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |       IS-RETURN | true                                                                                                                                                   |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |    IS-EXCEPTION | false                                                                                                                                                  |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |   PARAMETERS[0] | 3789                                                                                                                                                   |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |      RETURN-OBJ | 1                                                                                                                                                      |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |           STACK | thread_name="ga-command-execute-daemon" thread_id=0x22;is_daemon=true;priority=9;                                                                      |
+  |                 |     @com.github.ompc.greys.core.command.TimeTunnelCommand$6.action()                                                                                   |
+  |                 |         at com.github.ompc.greys.core.server.DefaultCommandHandler.execute(DefaultCommandHandler.java:210)                                             |
+  |                 |         at com.github.ompc.greys.core.server.DefaultCommandHandler.executeCommand(DefaultCommandHandler.java:87)                                       |
+  |                 |         at com.github.ompc.greys.core.server.GaServer$4.run(GaServer.java:332)                                                                         |
+  |                 |         at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)                                                             |
+  |                 |         at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)                                                             |
+  |                 |         at java.lang.Thread.run(Thread.java:745)                                                                                                       |
+  +-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  Time fragment[1055] successfully replayed.
+  Affect(row-cnt:1) cost in 2 ms.
+  ga?>
+  ```
 
   你会发现结果虽然一样，但调用的路径发生了变化，有原来的程序发起变成了greys自己的内部线程发起的调用了。
   
@@ -1188,27 +1187,27 @@ ga?>
 
 - **参数说明**
 
-    |参数名称|参数说明|
-|---:|:---|
-|*class-pattern*|类名表达式匹配|
-|*method-pattern*|方法名表达式匹配|
-|*condition-express*|条件表达式|
-|[n:]|命令执行次数|
-|[E]|支持正则表达式匹配|
+  |参数名称|参数说明|
+  |---:|:---|
+  |*class-pattern*|类名表达式匹配|
+  |*method-pattern*|方法名表达式匹配|
+  |*condition-express*|条件表达式|
+  |[n:]|命令执行次数|
+  |[E]|支持正则表达式匹配|
 
 - **使用例子**
 
   ```shell
-ga?>stack com.alibaba.manager.DefaultAddressManager newAddress
-Press Ctrl+D to abort.
-Affect(class-cnt:1 , method-cnt:1) cost in 36 ms.
-thread_name="agent-test-address-printer" thread_id=0xb;is_daemon=false;priority=5;
-    @java.lang.reflect.Method.invoke()
-        at com.alibaba.manager.DefaultAddressManager.newAddress(DefaultAddressManager.java:-1)
-        at com.alibaba.AgentTest.printAddress(AgentTest.java:73)
-        at com.alibaba.AgentTest.access$300(AgentTest.java:7)
-        at com.alibaba.AgentTest$3.null(null:-1)
-```
+  ga?>stack com.alibaba.manager.DefaultAddressManager newAddress
+  Press Ctrl+D to abort.
+  Affect(class-cnt:1 , method-cnt:1) cost in 36 ms.
+  thread_name="agent-test-address-printer" thread_id=0xb;is_daemon=false;priority=5;
+      @java.lang.reflect.Method.invoke()
+          at com.alibaba.manager.DefaultAddressManager.newAddress(DefaultAddressManager.java:-1)
+          at com.alibaba.AgentTest.printAddress(AgentTest.java:73)
+          at com.alibaba.AgentTest.access$300(AgentTest.java:7)
+          at com.alibaba.AgentTest$3.null(null:-1)
+  ```
 
 ### js命令
 
@@ -1225,12 +1224,12 @@ thread_name="agent-test-address-printer" thread_id=0xb;is_daemon=false;priority=
 - **参数说明**
 
   |参数名称|参数说明|
-|---:|:---|
-|[c:]|指定脚本字符编码|
-|[E]|支持正则表达式匹配|
-|*class-pattern*|类名表达式匹配|
-|*method-pattern*|方法名表达式匹配|
-|*script-path*|脚本存放位置，支持`HTTP`/`HTTPS`|
+  |---:|:---|
+  |[c:]|指定脚本字符编码|
+  |[E]|支持正则表达式匹配|
+  |*class-pattern*|类名表达式匹配|
+  |*method-pattern*|方法名表达式匹配|
+  |*script-path*|脚本存放位置，支持`HTTP`/`HTTPS`|
 
 - **使用例子**
 
@@ -1276,15 +1275,15 @@ thread_name="agent-test-address-printer" thread_id=0xb;is_daemon=false;priority=
         
                ```
                ga?>js *Test print* /tmp/watch.js
-       Press Ctrl+D to abort.
-       Affect(class-cnt:1 , method-cnt:2) cost in 35 ms.
-       com.alibaba.AgentTest.printAddress()
-       com.alibaba.AgentTest.printUser()
-       com.alibaba.AgentTest.printAddress()
-       com.alibaba.AgentTest.printUser()
-       com.alibaba.AgentTest.printUser()
-       com.alibaba.AgentTest.printAddress()
-             ```
+               Press Ctrl+D to abort.
+               Affect(class-cnt:1 , method-cnt:2) cost in 35 ms.
+               com.alibaba.AgentTest.printAddress()
+               com.alibaba.AgentTest.printUser()
+               com.alibaba.AgentTest.printAddress()
+               com.alibaba.AgentTest.printUser()
+               com.alibaba.AgentTest.printUser()
+               com.alibaba.AgentTest.printAddress()
+               ```
     
   - 运行一个远程的JavaScript
 
@@ -1302,13 +1301,13 @@ thread_name="agent-test-address-printer" thread_id=0xb;is_daemon=false;priority=
 
          ```
          ga?>js *Test print* https://raw.githubusercontent.com/oldmanpushcart/images/master/greys/watch.js
-       Press Ctrl+D to abort.
-       Affect(class-cnt:1 , method-cnt:2) cost in 43 ms.
-       call from remote script: com.alibaba.AgentTest.printUser()
-       call from remote script: com.alibaba.AgentTest.printAddress()
-       call from remote script: com.alibaba.AgentTest.printUser()
-       call from remote script: com.alibaba.AgentTest.printAddress()
-       ``` 
+         Press Ctrl+D to abort.
+         Affect(class-cnt:1 , method-cnt:2) cost in 43 ms.
+         call from remote script: com.alibaba.AgentTest.printUser()
+         call from remote script: com.alibaba.AgentTest.printAddress()
+         call from remote script: com.alibaba.AgentTest.printUser()
+         call from remote script: com.alibaba.AgentTest.printAddress()
+         ``` 
 
 更详细的命令帮助可以见[JavaScriptSupport](https://github.com/oldmanpushcart/greys-anatomy/wiki/JavaScriptSupport)
 
@@ -1340,42 +1339,42 @@ thread_name="agent-test-address-printer" thread_id=0xb;is_daemon=false;priority=
 
 - **参数说明**
 
-    |参数名称|参数说明|
-|---:|:---|
-|[c:]|指定会话字符集|
+  |参数名称|参数说明|
+  |---:|:---|
+  |[c:]|指定会话字符集|
 
 - **使用例子**
 
   - ***直接查看会话信息***
 
      ```
-ga?>session 
-+------------+------------------+
-|   JAVA_PID | 8609             |
-+------------+------------------+
-| SESSION_ID | 2                |
-+------------+------------------+
-|   DURATION | 300000           |
-+------------+------------------+
-|    CHARSET | UTF-8            |
-+------------+------------------+
-|     PROMPT | ga?>             |
-+------------+------------------+
-|       FROM | /127.0.0.1:58186 |
-+------------+------------------+
-|         TO | /127.0.0.1:3658  |
-+------------+------------------+
-Affect(row-cnt:1) cost in 0 ms.
-ga?>
-```
+     ga?>session 
+     +------------+------------------+
+     |   JAVA_PID | 8609             |
+     +------------+------------------+
+     | SESSION_ID | 2                |
+     +------------+------------------+
+     |   DURATION | 300000           |
+     +------------+------------------+
+     |    CHARSET | UTF-8            |
+     +------------+------------------+
+     |     PROMPT | ga?>             |
+     +------------+------------------+
+     |       FROM | /127.0.0.1:58186 |
+     +------------+------------------+
+     |         TO | /127.0.0.1:3658  |
+     +------------+------------------+
+     Affect(row-cnt:1) cost in 0 ms.
+     ga?>
+     ```
 
   - ***修改字符集***
 
      ```
-ga?>session -c GBK
-change charset before[UTF-8] -> new[GBK]
-Affect(row-cnt:1) cost in 26 ms.
-```
+     ga?>session -c GBK
+     change charset before[UTF-8] -> new[GBK]
+     Affect(row-cnt:1) cost in 26 ms.
+     ```
 
 ### jvm命令
 
@@ -1461,10 +1460,10 @@ Affect cost in 22 ms.
 1. **安装失败**
 
    ```shell
-$:>curl -sLk http://ompc.oss.aliyuncs.com/greys/install.sh|ksh
-downloading... greys.zip.43678
-download file failed!
-```
+   $:>curl -sLk http://ompc.oss.aliyuncs.com/greys/install.sh|ksh
+   downloading... greys.zip.43678
+   download file failed!
+   ```
 
    - **问：**
 
@@ -1506,37 +1505,37 @@ download file failed!
 
    - **问：**
 
-     我在启动Greys的时候报这样的错误
+      我在启动Greys的时候报这样的错误
 
-     ```shell
-     $:> ./greys.sh 11064
-     start greys failed, because : Operation not permitted
-     ```
+      ```shell
+      $:> ./greys.sh 11064
+      start greys failed, because : Operation not permitted
+      ```
 
    - **答：**
 
-     Greys要求执行执行启动命令的用户必须拥有和目标进程ID同样的权限（在这个Case中，目标进程ID为`11064`），否则JVM将无法挂载Greys对应的jar包
+      Greys要求执行执行启动命令的用户必须拥有和目标进程ID同样的权限（在这个Case中，目标进程ID为`11064`），否则JVM将无法挂载Greys对应的jar包
 
 
 1. **启动报`No such process`错误**
 
    - **问：**
 
-     我在启动Greys的时候报这样的错误
+      我在启动Greys的时候报这样的错误
 
-     ```shell
-     $:> ./greys.sh 11063
-     start greys failed, because : No such process
-     ```
+      ```shell
+      $:> ./greys.sh 11063
+      start greys failed, because : No such process
+      ```
 
    - **答：**
 
-     目标进程ID不存在。报这样的错误，请核对你的目标进程是否存在。
+      目标进程ID不存在。报这样的错误，请核对你的目标进程是否存在。
 
 
 1. **启动报`Unable to open socket file: target process not responding or HotSpot VM not loaded`**
 
-      - **问：**
+   - **问：**
 
      我在启动Greys的时候报这样的错误
 
@@ -1594,25 +1593,25 @@ download file failed!
 
    ```
    ga?>options unsafe true
-+--------+--------------+-------------+
-| NAME   | BEFORE-VALUE | AFTER-VALUE |
-+--------+--------------+-------------+
-| unsafe | false        | true        |
-+--------+--------------+-------------+
-Affect(row-cnt:1) cost in 2 ms.
+   +--------+--------------+-------------+
+   | NAME   | BEFORE-VALUE | AFTER-VALUE |
+   +--------+--------------+-------------+
+   | unsafe | false        | true        |
+   +--------+--------------+-------------+
+   Affect(row-cnt:1) cost in 2 ms.
    ```
 
    接下来你可以尝试增强系统类了
 
    ```
    ga?>monitor -c 5 java.lang.String substring
-Press Ctrl+D or Ctrl+X to abort.
-Affect(class-cnt:1 , method-cnt:2) cost in 35 ms.
-+---------------------+------------------+-----------+-------+---------+------+------+-----------+
-| timestamp           | class            | method    | total | success | fail | rt   | fail-rate |
-+---------------------+------------------+-----------+-------+---------+------+------+-----------+
-| 2015-06-16 23:44:54 | java.lang.String | substring | 30    | 30      | 0    | 0.23 | 0.00%     |
-+---------------------+------------------+-----------+-------+---------+------+------+-----------+
+   Press Ctrl+D or Ctrl+X to abort.
+   Affect(class-cnt:1 , method-cnt:2) cost in 35 ms.
+   +---------------------+------------------+-----------+-------+---------+------+------+-----------+
+   | timestamp           | class            | method    | total | success | fail | rt   | fail-rate |
+   +---------------------+------------------+-----------+-------+---------+------+------+-----------+
+   | 2015-06-16 23:44:54 | java.lang.String | substring | 30    | 30      | 0    | 0.23 | 0.00%     |
+   +---------------------+------------------+-----------+-------+---------+------+------+-----------+
    ```
 
    但我话就放在这里，随意增强系统类。<span style="color:red;">后果自负！</span>
