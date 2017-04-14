@@ -50,9 +50,9 @@ curl -sLk http://ompc.oss.aliyuncs.com/greys/install.sh|bash
   [http://ompc.oss.aliyuncs.com/greys/greys.sh](http://ompc.oss.aliyuncs.com/greys/greys.sh)
 
   ```shell
-downloading...
-download failed!
-```
+  downloading...
+  download failed!
+  ```
 
 * **没有权限**
 
