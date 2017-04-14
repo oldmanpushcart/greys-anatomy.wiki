@@ -52,14 +52,14 @@
         
         ```
         ga?>js *Test print* /tmp/watch.js
-Press Ctrl+D to abort.
-Affect(class-cnt:1 , method-cnt:2) cost in 35 ms.
-com.alibaba.AgentTest.printAddress()
-com.alibaba.AgentTest.printUser()
-com.alibaba.AgentTest.printAddress()
-com.alibaba.AgentTest.printUser()
-com.alibaba.AgentTest.printUser()
-com.alibaba.AgentTest.printAddress()
+        Press Ctrl+D to abort.
+        Affect(class-cnt:1 , method-cnt:2) cost in 35 ms.
+        com.alibaba.AgentTest.printAddress()
+        com.alibaba.AgentTest.printUser()
+        com.alibaba.AgentTest.printAddress()
+        com.alibaba.AgentTest.printUser()
+        com.alibaba.AgentTest.printUser()
+        com.alibaba.AgentTest.printAddress()
         ```
     
 ### 运行一个远程的JavaScript
@@ -78,12 +78,12 @@ com.alibaba.AgentTest.printAddress()
 
   ```
   ga?>js *Test print* https://raw.githubusercontent.com/oldmanpushcart/images/master/greys/watch.js
-Press Ctrl+D to abort.
-Affect(class-cnt:1 , method-cnt:2) cost in 43 ms.
-call from remote script: com.alibaba.AgentTest.printUser()
-call from remote script: com.alibaba.AgentTest.printAddress()
-call from remote script: com.alibaba.AgentTest.printUser()
-call from remote script: com.alibaba.AgentTest.printAddress()
+  Press Ctrl+D to abort.
+  Affect(class-cnt:1 , method-cnt:2) cost in 43 ms.
+  call from remote script: com.alibaba.AgentTest.printUser()
+  call from remote script: com.alibaba.AgentTest.printAddress()
+  call from remote script: com.alibaba.AgentTest.printUser()
+  call from remote script: com.alibaba.AgentTest.printAddress()
   ```  
 
 ### 参数解析
@@ -325,7 +325,7 @@ watching: function (listener) {
       at com.alibaba.AgentTest.printAddress(AgentTest.java:80)
       at com.alibaba.AgentTest.access$300(AgentTest.java:7)
       at com.alibaba.AgentTest$3.run(AgentTest.java:53)
-Caused by: java.lang.RuntimeException: test
+  Caused by: java.lang.RuntimeException: test
         at com.alibaba.manager.DefaultAddressManager.throwRuntimeException(DefaultAddressManager.java:39)
         at com.alibaba.manager.DefaultAddressManager.toStringPass2(DefaultAddressManager.java:29)
         at com.alibaba.manager.DefaultAddressManager.toStringPass1(DefaultAddressManager.java:20)
