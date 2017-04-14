@@ -5,10 +5,10 @@
 1. **安装失败**
 
    ```shell
-$:>curl -sLk http://ompc.oss.aliyuncs.com/greys/install.sh|ksh
-downloading... greys.zip.43678
-download file failed!
-```
+   $:>curl -sLk http://ompc.oss.aliyuncs.com/greys/install.sh|ksh
+   downloading... greys.zip.43678
+   download file failed!
+   ```
 
    - **问：**
    
@@ -139,25 +139,25 @@ download file failed!
    
    ```
    ga?>options unsafe true
-+--------+--------------+-------------+
-| NAME   | BEFORE-VALUE | AFTER-VALUE |
-+--------+--------------+-------------+
-| unsafe | false        | true        |
-+--------+--------------+-------------+
-Affect(row-cnt:1) cost in 2 ms.
+   +--------+--------------+-------------+
+   | NAME   | BEFORE-VALUE | AFTER-VALUE |
+   +--------+--------------+-------------+
+   | unsafe | false        | true        |
+   +--------+--------------+-------------+
+   Affect(row-cnt:1) cost in 2 ms.
    ```
    
    接下来你可以尝试增强系统类了
    
    ```
    ga?>monitor -c 5 java.lang.String substring
-Press Ctrl+D or Ctrl+X to abort.
-Affect(class-cnt:1 , method-cnt:2) cost in 35 ms.
-+---------------------+------------------+-----------+-------+---------+------+------+-----------+
-| timestamp           | class            | method    | total | success | fail | rt   | fail-rate |
-+---------------------+------------------+-----------+-------+---------+------+------+-----------+
-| 2015-06-16 23:44:54 | java.lang.String | substring | 30    | 30      | 0    | 0.23 | 0.00%     |
-+---------------------+------------------+-----------+-------+---------+------+------+-----------+
+   Press Ctrl+D or Ctrl+X to abort.
+   Affect(class-cnt:1 , method-cnt:2) cost in 35 ms.
+   +---------------------+------------------+-----------+-------+---------+------+------+-----------+
+   | timestamp           | class            | method    | total | success | fail | rt   | fail-rate |
+   +---------------------+------------------+-----------+-------+---------+------+------+-----------+
+   | 2015-06-16 23:44:54 | java.lang.String | substring | 30    | 30      | 0    | 0.23 | 0.00%     |
+   +---------------------+------------------+-----------+-------+---------+------+------+-----------+
    ```
    
    但我话就放在这里，随意增强系统类。<span style="color:red;">后果自负！</span>
