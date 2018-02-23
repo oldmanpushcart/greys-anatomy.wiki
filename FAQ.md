@@ -174,7 +174,7 @@
      
 1. **Greys必须使用在Sun JDK6+的版本么？**
 
-   很遗憾抱歉的说，不行。
+   很遗憾抱歉的说，是的。
      
    Greys的原理和Btrace一样，依赖了JDK6+提供的`Instumentation`特性，所以必须要求目标的JDK环境是**JDK6及其以上的版本**。
      
