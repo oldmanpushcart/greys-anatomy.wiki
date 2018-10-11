@@ -1,5 +1,5 @@
 
-## example
+## Example
 
 Watch paramters , return value/exception.
 
@@ -11,7 +11,7 @@ ga?> watch -f com.your.XxxApi yyyMthod "{params, returnObj, throwExp}" -x 3
 - `"{params, returnObj, throwExp}"` : It's a ONGL [Collection Construction](https://commons.apache.org/proper/commons-ognl/language-guide.html) expression. When expression contains space, expression must be quoted. This example can also be written in `{params,returnObj,throwExp}` (without space and double quote).
 - `-x 3` : Display nested object at most 3 level. It's very useful for complex/nested/combined objects/collections.
 
-## help
+## Help
 
 ```txt
 ga?>help watch
