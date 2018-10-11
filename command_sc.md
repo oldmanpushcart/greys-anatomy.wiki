@@ -1,3 +1,4 @@
+# sc
 
 ## Example
 ```bash
