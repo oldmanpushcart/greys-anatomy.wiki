@@ -2,8 +2,10 @@
 - [Getting Started](Getting-Started)
 - [Installing](Installing)
 - [Greys PDF](greys-pdf)
-- Command
+- Commands
+    - [watch](command_sc)
     - [watch](command_watch)
+
 - [JavaScript support](JavaScriptSupport)
 - [Greys protocol](GREYS-PROTOCOL)
 - [Time Tunnel](TimeTunnel)
