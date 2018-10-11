@@ -1,7 +1,7 @@
-- [Home](Home.md)
+- [Home](Home)
 - [Getting Started](Getting-Started.md)
 - [Installing](Installing.md)
-- [Greys PDF](greys-pdf.md)
+- [Greys PDF](greys-pdf)
 - Command
     - [watch](command_watch.md)
 - [JavaScript support](JavaScriptSupport.md)
