@@ -1,7 +1,9 @@
 # Help
+
 ## Example
 
 ```bash
+ga?>help
 ga?>help watch
 ```
 
