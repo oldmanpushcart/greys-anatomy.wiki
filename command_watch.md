@@ -4,7 +4,7 @@
 Watch paramters , return value/exception.
 
 ```bash
-watch -f com.your.XxxApi yyyMthod "{params, returnObj, throwExp}" -x 3
+ga?> watch -f com.your.XxxApi yyyMthod "{params, returnObj, throwExp}" -x 3
 ```
 
 - `-f` : watch after method invocation, if not specified, `returnObj` and `throwExp` will be null.
