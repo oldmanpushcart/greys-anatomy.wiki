@@ -1,4 +1,5 @@
 # sc
+Search all the classes loaded by JVM .
 
 ## Example
 ```bash
