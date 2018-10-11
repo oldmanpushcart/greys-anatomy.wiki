@@ -3,8 +3,22 @@
 - [Installing](Installing)
 - [Greys PDF](greys-pdf)
 - Commands
+    - [help](command_help)
     - [sc](command_sc)
-    - [watch](command_watch)
+    - [sm](command_sm)
+    - [monitor](command_monitor)
+    - [trace](command_trace)
+    - [ptrace](command_ptrace)
+    - **[watch](command_watch)**
+    - [tt](command_tt)
+    - [stack](command_stack)
+    - [js](command_js)
+    - [version](command_version)
+    - [quit](command_quit)
+    - [shutdown](command_shutdown)
+    - [reset](command_reset)
+    - [session](command_session)
+    - [jvm](command_jvm)
 
 - [JavaScript support](JavaScriptSupport)
 - [Greys protocol](GREYS-PROTOCOL)
