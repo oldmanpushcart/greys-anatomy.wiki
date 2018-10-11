@@ -3,7 +3,7 @@
 - [Installing](Installing)
 - [Greys PDF](greys-pdf)
 - Commands
-    - [watch](command_sc)
+    - [sc](command_sc)
     - [watch](command_watch)
 
 - [JavaScript support](JavaScriptSupport)
