@@ -1,4 +1,18 @@
 
+## example
+
+Watch paramters , return value/exception.
+
+```bash
+watch -f com.your.XxxApi yyyMthod "{params, returnObj, throwExp}" -x 2
+```
+
+- `-f` : watch after method invocation, if not specified, `returnObj` and `throwExp` will be null.
+- `"{params, returnObj, throwExp}"` : It's a ONGL [Collection Construction](https://commons.apache.org/proper/commons-ognl/language-guide.html) expression. When expression contains space, expression must be quoted. This example can also be written in `{params,returnObj,throwExp}` (without space and double quote).
+
+
+## help
+
 ```txt
 ga?>help watch
 +---------+----------------------------------------------------------------------------------+
