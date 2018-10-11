@@ -1,4 +1,5 @@
 # watch
+Display the details of specified class and method .
 
 ## Example
 
