@@ -175,7 +175,7 @@ Greys支持在线安装和本地安装两种安装方案，安装即可用，推
   curl -sLk http://ompc.oss.aliyuncs.com/greys/install.sh|bash
   ```
 
-  命令将会下载的启动脚本文件`greys.sh`到当前目录，你可以放在任何地方或加入到`$PATH`中
+  命令将会下载启动脚本文件`greys.sh`到当前目录，你可以放在任何地方或加入到`$PATH`中
 
 - **本地安装**
 
