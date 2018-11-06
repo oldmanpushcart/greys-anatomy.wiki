@@ -1632,7 +1632,7 @@ Affect cost in 22 ms.
 
    Greys的原理和Btrace一样，依赖了JDK6+提供的`Instumentation`特性，所以必须要求目标的JDK环境是**JDK6及其以上的版本**。
 
-   理论上Greys应该能在各种实现了SUN标准的各种JVM实现中运行，比如`JRockit`、`Zing`等，但我自己没有机会尝试，若有朋友能提供环境能进行测试并反馈测，我将不胜感激。
+   理论上Greys应该能在各种实现了SUN标准的各种JVM实现中运行，比如`JRockit`、`Zing`等，但我自己没有机会尝试，若有朋友能提供环境能进行测试并反馈，我将不胜感激。
 
    JRE中由于缺少tools.jar，所以无法直接运行Greys，需要稍作一些修改。同样的也没有需求要在JRE中运行Greys，我这里也偷个懒，留给其他有需要的人来实现吧。
 
